@@ -1,7 +1,7 @@
 # E/P5 tổng hợp đầu vào cho A, C, D (trước mốc khóa `lock-d25`)
 
 - Người lập: **Bùi Văn Thắng** (`2A202603150`, `P5` — tiến độ, báo cáo chung, slide và bài nộp).
-- Ngày cập nhật: 11/12/2026 (GMT+7), đối chiếu tới commit `783f0fc` (**C/P3 đã xong T5, 4 ticket, Slide 2 và báo cáo cá nhân**).
+- Ngày cập nhật: 11/12/2026 (GMT+7), đối chiếu tới commit `c0a1601` (**C/P3 đã xong T5, 4 ticket, Slide 2; D/P4 đã xong V1 `lo5` và log V2 `lo4` 3 box**).
 - Mục đích: gom toàn bộ số liệu thật đã có trong repo thành đầu vào sẵn để **A/P1**, **C/P3**, **D/P4** hoàn thiện nhanh các tệp bắt buộc mà `python -m labkit --checkpoint lock` đang báo thiếu (không thay thế phần ghi nhận/mở box trực quan của từng người).
 
 ---
@@ -13,10 +13,10 @@ Kết quả chạy `python -m labkit --checkpoint lock`:
 | Tệp / Hạng mục thiếu | Phụ trách chính | Tình trạng hiện tại & đầu vào đã có sẵn |
 | --- | :--- | --- |
 | `TEAM.md` (cột MSSV + Họ tên) | **A, D** | Đã có **B** (`2A202603161`), **C** (`2A202603121`), **E** (`2A202603150`) và đều đã đổi tên báo cáo cá nhân. Chỉ còn thiếu **A và D**. **Cảnh báo:** `labkit/git_gate.py` đang dùng regex `[0-9]+` cho MSSV → nhóm cần chốt ngay với Coach cách xử lý MSSV có chữ `A`. |
-| `ket-qua/audit_plan.md` (T2) | **A/P1** (C cân ngân sách) | Đang chặn cả 3 mốc `plan`, `script`, `lock`. Ngân sách hiện đã dùng **`13 / 40`** lượt (`P2: 7`, `P5: 6`), còn **`27`** lượt. |
+| `ket-qua/audit_plan.md` (T2) | **A/P1** (C cân ngân sách) | Đang chặn cả 3 mốc `plan`, `script`, `lock`. Ngân sách hiện đã dùng **`16 / 40`** lượt (`P2: 7`, `P4: 3`, `P5: 6`), còn **`24`** lượt. |
 | `ket-qua/prelabel_report.md` (T1) | **A/P1** (B chạy cost) | Cần số giữ/sửa/xóa/thêm và 3 lệnh `prelabel.py cost` trên frame Day 24. |
 | `ket-qua/model_defect_report.md` + 4 `tickets/TK-*.md` (T5) | **C/P3** | **✅ ĐÃ XONG (`783f0fc`)**: có đủ `model_defect_report.md`, `TK-1..4.md`, `C_slide2_budget.md` và `2A202603121_TrinhXuanToan.md`. |
-| Hoàn tất T4 còn sót (`lo3` V2, `lo1` V3, log V2 `lo6`/`lo4`) | **C, D, A** | **E/P5 và B/P2 đã xong đủ 3 vòng T4**. Còn **C** mở CVAT cho V2 `lo3` + V3 `lo1`; **A** bổ sung log V2 `lo6` (nếu có); **D** bổ sung log V2 `lo4`. |
+| Hoàn tất T4 còn sót (`lo3` V2, `lo1` V3, log V2 `lo6`) | **C, A** | **E/P5, B/P2 đã xong đủ 3 vòng; D/P4 đã xong V1 `lo5` & V2 `lo4` (`c0a1601`, `lo4` đủ 3 vòng không trùng box)**. Còn **C** mở CVAT V2 `lo3` + V3 `lo1`; **A** bổ sung log V2 `lo6` (nếu có); **D** làm V3 `lo3` sau khi C chốt `lo3`. |
 | `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json` (T6) | **D/P4** (cả nhóm chia mẫu QC) | E tổng hợp bảng trạng thái 6 lô & mã SHA-256 ở mục 3 bên dưới. Ngay khi **C** chốt `lo3`, **D** rút `qc.csv` để cả nhóm chấm. |
 | `ket-qua/present.pdf` (5 slide, xuất sau T7–T8) | **E/P5** | Đã có 3/5 slide (**Slide 2 C**, **Slide 3 B**, **Slide 5 E**) và script dựng PDF tự động [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py); chỉ còn chờ **Slide 1 (A)** và **Slide 4 (D)**. |
 
@@ -63,7 +63,7 @@ Bảng đối chiếu trạng thái tệp cuối dự kiến của 6 lô tới c
 | `lo1` | `L-XY` (đã sửa `dx -0,35; dy +0,35`) | `lo1_fixed.json` | 220 | `ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c` | Hết `L-XY`; còn cờ `L-Z` Cyclist `+0,314 m` (B đã đối chứng khe hở dưới xe `-0,05 m`, ngang lô sạch) | Chờ C mở ≥ 2 box Vòng 3 xác minh trực quan |
 | `lo2` | `L-NONE` | `""` *(gốc)* | 114 | *(tính trên máy chung có `data/`)* | `L-NONE` | B đã kiểm 2 box (`1 E3 nhẹ`, `1 OK`), không sửa |
 | `lo3` | *Chờ C/P3 V2* | *Chưa chốt* | *(từ gốc)* | *(chờ C chốt `lo3`)* | `L-NONE` (dấu hiệu yếu `41%` Cyclist ngược Car, 7/17 cặp) | **Nút thắt:** C cần mở camera 2–3 Cyclist (`pp_id 802, 957, 787`) để chốt `L-YAW` hay `L-NONE` |
-| `lo4` | `L-SIZE` Car (đã sửa `scale 1,18 --keep-base`) | `lo4_fixed.json` | 170 | `adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca` | **`L-NONE`** (Car `65,2%` Bảng 4.3, `E3` `48 → 1`) | **E/P5 đã xác minh trực quan 2 box V3 (`s04f07/p6`, `s04f27/p7`) → GIỮ `lo4_fixed.json`**, sẵn sàng cho D rút QC |
+| `lo4` | `L-SIZE` Car (đã sửa `scale 1,18 --keep-base`) | `lo4_fixed.json` | 170 | `adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca` | **`L-NONE`** (Car `65,2%` Bảng 4.3, `E3` `48 → 1`) | **✅ Xong đủ 3 vòng:** `P4` mở 3 box V2 (`s02f06/p12`, `s03f52/p15`, `s04f07/p20`) + `P5` mở 2 box khác V3 (`s04f07/p6`, `s04f27/p7`) → **GIỮ `lo4_fixed.json`**, sẵn sàng cho D rút QC |
 | `lo5` | `L-NONE` | `""` *(gốc)* | 182 | *(tính trên máy chung có `data/`)* | Còn cờ `L-Z` & `L-SIZE` chỉ ở Pedestrian `n=10` | E đã mở 4 box (Job 75): 2 Pedestrian là box ma `E6` (thân cây/cọc), 2 Car `OK` → lỗi lẻ model, không phải lỗi cả lô |
 | `lo6` | `L-Z` (đã sửa `dz -0,40`) | `lo6_fixed.json` | 192 | `2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d` | Car `+0,118 m` & Cyclist `+0,155 m` đạt; còn cờ `L-Z` Pedestrian `n=5` (`+0,473 m`, nhưng khe hở dưới vật `-0,35 m`) | B đã xác minh V3 bằng số liệu LiDAR; **lưu ý QC `lo6`**: không dùng Job 76 cũ (đã hỏng/thiếu 135 box), cần đẩy `lo6_fixed.json` vào task mới |
 
