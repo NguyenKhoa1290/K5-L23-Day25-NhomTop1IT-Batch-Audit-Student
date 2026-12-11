@@ -1,18 +1,18 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p2,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s01f29,p35,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s01f59,p4,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s01f59,p6,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s01f59,p33,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s03f21,p3,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s03f21,p20,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s03f49,p21,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s05f39,p23,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s05f39,p24,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo1,s05f39,p26,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
+lo1,s01f29,p2,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,OK,,"pp_id 122, 12.2 m, file lo1_fixed: 4.48x1.71x1.47 m; đáy -1.73 khớp đất -1.77; đỉnh khớp; 934 điểm trong box, 14 ngoài"
+lo1,s01f29,p35,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E3,chinh,"pp_id 973, score 0.23, 34.7 m: điểm vật cao hơn đỉnh box 0.36 m (vật cao khoảng 2.1 m so với box 1.49 m), 82 điểm ngoài box so với 74 trong; có thể là van/xe tải (E4)"
+lo1,s01f59,p4,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,OK,,"pp_id 883, 25.4 m: đáy box -0.59 khớp điểm thấp nhất dưới vật -0.49; cờ E2 của script do vòng mặt đất thấp hơn 0.7 m (địa hình cao)"
+lo1,s01f59,p6,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E6,chinh,"pp_id 264, 24.8 m: chỉ 19 điểm trong box, đám điểm cao 0.9 m so với box 1.73 m; không thấy hình dạng người đi xe đạp"
+lo1,s01f59,p33,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E2,chinh,"pp_id 699, 15.2 m: điểm vượt đỉnh box 0.40 m, điểm thấp nhất cao hơn đáy 0.49 m -> box thấp hơn vật khoảng 0.45 m"
+lo1,s03f21,p3,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E3,chinh,"pp_id 247, score 0.33, 27.3 m: dài 2.98 m < 3.8 m (Bảng 4.3), lệch 32%; 42 điểm vật nằm ngoài box theo chiều dài"
+lo1,s03f21,p20,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E6,chinh,"pp_id 568, score 0.41, 20.5 m: đám điểm chỉ cao 0.8 m, không có mui xe; đáy box thấp hơn đất 0.2-0.4 m; nghi bờ rào/bụi cây"
+lo1,s03f49,p21,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,OK,,"pp_id 216, 14.2 m: đáy -1.11 và đỉnh +0.64 khớp điểm (-1.21/+0.48); cờ E2 do địa hình"
+lo1,s05f39,p23,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E2,chinh,"pp_id 676, 20.2 m: mặt đất dưới box -2.17, đáy box -1.06 -> box cao hơn đất 1.1 m; đám điểm vật bắt đầu sát đáy box, cần xác nhận có bậc/cầu"
+lo1,s05f39,p24,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,OK,,"pp_id 658, 10.5 m: đáy cách điểm thấp nhất 0.12 m, đỉnh cách 0.15 m; 345 điểm trong box"
+lo1,s05f39,p26,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E2,chinh,"pp_id 19, 29.5 m: đáy box thấp hơn đất 0.40-0.49 m theo cả vòng mặt đất và điểm dưới vật; chỉ 6 điểm trong box"
 lo2,s01f44,p23,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E7,chinh,"cam07: có người đi xe đạp; góc XY cục bộ cho thấy cụm điểm thân/người lệch sang cạnh +Y, phần lớn cụm nằm ngoài cạnh rộng +0,341 m; cần dịch tâm ngang khoảng 0,4 m. Có 85 điểm trong box; không kết luận box ma."
 lo2,s01f44,p24,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E3,nhe,"cam01: xe sedan trắng có thật, đuôi hướng về cảm biến; dài/rộng/cao 4,105/1,577/1,618 m. Rộng 1,577 m dưới khoảng Car 1,7–2,1 m của Bảng 4.3; 22 điểm, phần thân bị xe trước che. Không gán E6 vì ít điểm."
-lo2,s01f44,p25,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
+lo2,s01f44,p25,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,nhe,"pp_id trống, 43.2 m: Cyclist dài 1.20 m < 1.6 m (Bảng 4.3); 13 điểm, vật cao khoảng 1 m"
 lo2,s01f44,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
 lo2,s02f22,p18,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E6,nang,"CVAT #29560 (27.8m): cam03/cam07 cho thay thung rac xanh va cot bien bao tram xe buyt tren via he, khong phai nguoi di bo"
 lo2,s04f12,p9,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"CVAT #29582 (8.1m, 4.17x1.80x1.54m): sedan trang/bac lan phai, dau X dung huong cam01/cam07, day sat mat duong, 1860 diem khop than xe"
