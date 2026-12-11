@@ -342,7 +342,7 @@ def build_slide_5(out_dir: Path):
         ],
         [
             "lo6 · Bản xuất CVAT",
-            "Bản xuất tay e4e446e trông như đã sửa xong",
+            "Bản xuất tay 7921a23 trông như đã sửa xong",
             "Vòng 3 độc lập (P2, verify_fix.py) phát hiện xoay -90°, điểm Car 60→0, thiếu 135/192 box",
             "Hoàn tác ngay, thay bằng fix_lot.py --dz -0,40",
         ],

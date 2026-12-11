@@ -1,6 +1,6 @@
 # Slide 2 · Ngân sách đã dùng · Day 25
 
-> Người soạn: **Trịnh Xuân Toàn** (`2A202603121`, `P3`). Trạng thái số liệu: cập nhật theo [`ket-qua/audit_log.csv`](../../ket-qua/audit_log.csv) và `python scripts/audit_report.py ket-qua/audit_log.csv` sau khi **`D/P4` bổ sung `3` lượt `lo4` V2** (`c0a1601`) và **`C/P3` hoàn tất Vòng 2 `lo3` (`4` lượt) + Vòng 3 `lo1` (`2` lượt)** (**chưa bao gồm** lượt bổ sung nếu `P1` ghi thêm log V2 `lo6` hoặc `P4` ghi thêm V3 `lo3`). **Cập nhật lại bảng này trước khi xuất `ket-qua/present.pdf` ở T8.**
+> Người soạn: **Trịnh Xuân Toàn** (`2A202603121`, `P3`). Trạng thái số liệu: cập nhật theo [`ket-qua/audit_log.csv`](../../ket-qua/audit_log.csv) và `python scripts/audit_report.py ket-qua/audit_log.csv` sau khi **`D/P4` bổ sung `3` lượt `lo4` V2** (`2e591c5`) và **`C/P3` hoàn tất Vòng 2 `lo3` (`4` lượt) + Vòng 3 `lo1` (`2` lượt)** (**chưa bao gồm** lượt bổ sung nếu `P1` ghi thêm log V2 `lo6` hoặc `P4` ghi thêm V3 `lo3`). **Cập nhật lại bảng này trước khi xuất `ket-qua/present.pdf` ở T8.**
 
 **Tiêu đề slide:** Tiết kiệm ngân sách nhờ script đo cả lô — mới dùng 22/40 lượt (còn 18 lượt dự phòng)
 
