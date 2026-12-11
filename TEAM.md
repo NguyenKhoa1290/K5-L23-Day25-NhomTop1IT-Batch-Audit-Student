@@ -1,11 +1,11 @@
 # TEAM · Day 25
 
-- Mã nhóm: <điền>
-- Lớp / level: <theo Coach>
+- Mã nhóm: NhomTop1IT
+- Lớp / level: K5-L23
 - Máy chung giữ đủ 6 lô: máy hiện tại, CVAT tại `http://localhost:8080`
 - Task chung: [D25-NHOMTOP1IT-BATCH-AUDIT · #61](http://localhost:8080/tasks/61)
 - Tài khoản sở hữu và được giao task/job: `nguyenkhoa`
-- URL fork: <điền>
+- URL fork: https://github.com/NguyenKhoa1290/K5-L23-Day25-NhomTop1IT-Batch-Audit-Student
 
 ## Thành viên
 
@@ -17,7 +17,7 @@ A–E là ký hiệu tạm: A = P1, B = P2, C = P3, D = P4, E = P5. Dùng P1–P
 | <MSSV_B> | <Họ tên B> | P2 | B: Script đo cả lô và hỗ trợ sửa |
 | <MSSV_C> | <Họ tên C> | P3 | C: Nhật ký, ngân sách và báo cáo lỗi model |
 | <MSSV_D> | <Họ tên D> | P4 | D: QC và quyết định cho 6 lô |
-| <MSSV_E> | <Họ tên E> | P5 | E: Tiến độ, báo cáo chung, slide và bài nộp |
+| 2A202603150 | Bùi Văn Thắng | P5 | E: Tiến độ, báo cáo chung, slide và bài nộp |
 
 ## Chia vòng T4 — theo bảng nhóm 5 người của đề
 

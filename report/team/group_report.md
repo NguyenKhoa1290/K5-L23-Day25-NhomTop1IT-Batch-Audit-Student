@@ -4,11 +4,11 @@
 
 ## 1. Thông tin và mục tiêu
 
-- Mã nhóm / lớp / level: <điền>
+- Mã nhóm / lớp / level: `NhomTop1IT` / `K5-L23`
 - Thành viên, MSSV và lịch luân chuyển: [TEAM.md](../../TEAM.md).
-- URL fork: <điền>
-- Commit kế hoạch / thời điểm push: <điền>
-- Commit tag lock-d25 / submit-d25: <điền>
+- URL fork: https://github.com/NguyenKhoa1290/K5-L23-Day25-NhomTop1IT-Batch-Audit-Student
+- Commit kế hoạch / thời điểm push: *chờ A/P1 push `ket-qua/audit_plan.md` trước 15:00*
+- Commit tag lock-d25 / submit-d25: *chờ mốc khóa 17:25 và nộp sau T8*
 
 Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, sửa khi đủ bằng chứng, xác minh và quyết định Release / Hold / Rework trên phiên bản cuối. Ngân sách T1 thuộc 6 lô và T4 ≤ 40 lượt soi; QC T6 tính riêng.
 
@@ -16,11 +16,11 @@ Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, s�
 
 | Thành viên / vai | Phụ trách | Sản phẩm thực tế / commit | Báo cáo cá nhân |
 | --- | --- | --- | --- |
-| A / P1 | T1, kế hoạch và điều phối chuyên môn | <điền> | [Mẫu A](member_A.md) |
-| B / P2 | Script đo cả lô và hỗ trợ sửa | <điền> | [Mẫu B](member_B.md) |
-| C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | <điền> | [Mẫu C](member_C.md) |
-| D / P4 | QC và quyết định cho 6 lô | <điền> | [Mẫu D](member_D.md) |
-| E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | <điền> | [Mẫu E](member_E.md) |
+| A / P1 | T1, kế hoạch và điều phối chuyên môn | Vòng 1 `lo1`–`lo2` ([A_job71_72_round1.md](A_job71_72_round1.md)); *chờ T1, T2, T4–T8* | [Mẫu A](member_A.md) |
+| B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất: `src/batch_checks.py`, `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/script_note.md` (`9c52b50`); *chờ T4–T8* | [Mẫu B](member_B.md) |
+| C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | *chờ T2, T4–T5* | [Mẫu C](member_C.md) |
+| D / P4 | QC và quyết định cho 6 lô | *chờ T4, T6* | [Mẫu D](member_D.md) |
+| E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Cập nhật `TEAM.md`, Vòng 1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), khung `group_report.md` (T3); *chờ Vòng 2 `lo5`, Vòng 3 `lo4`, T6–T8* | [Mẫu E — Bùi Văn Thắng](member_E.md) |
 
 Đổi tên mẫu cá nhân thành `<MSSV>_<HoTen>.md` và cập nhật liên kết trước nộp. Phân biệt người đọc script, người sửa và người xác minh theo TEAM.
 
@@ -61,15 +61,15 @@ Nguồn: [audit_plan.md](../../ket-qua/audit_plan.md), [audit_log.csv](../../ket
 
 | Quy tắc thực hiện | Chỉ số theo class/lô | Ngưỡng / tham chiếu | Điều kiện đủ mẫu | Giới hạn / xác minh |
 | --- | --- | --- | --- | --- |
-| Kích thước | <trung vị dài/rộng/cao, tỷ lệ trong khoảng> | <Bảng 4.3, ngưỡng nhóm> | <điền> | <điền> |
-| Độ cao | <trung vị đáy, chênh ground_z> | <điền> | <điền> | <điền> |
-| Tâm box | <chênh tâm box và điểm LiDAR> | <điền> | <điền> | <điền> |
-| Hướng Cyclist | <tỷ lệ lệch >135° so với Car gần nhất trong 8 m> | <ngưỡng nhóm> | <điền> | Dấu hiệu cần ít nhất 2 lần xem camera xác nhận |
-| Mã lỗi E | <tỷ lệ theo E/class/lô> | <điền> | <điền> | <điền> |
+| Kích thước (`batch_rule_size`, `L-SIZE`) | Trung vị dài/rộng/cao và tỷ lệ box trong Bảng 4.3 | Car lệch > 15% so với `4,42 × 1,80 × 1,55 m`; trung vị ngoài Bảng 4.3 nới 15%; hoặc < 40% trong Bảng 4.3 | `n ≥ 5` trong bán kính ≤ 50 m | Mẫu nhỏ dễ nhạy ngưỡng (vd: Pedestrian `lo5`, `n=10`, dài `0,98 m`); cần xác minh trực quan |
+| Độ cao (`batch_rule_base`, `L-Z`) | Trung vị `base - ctx.ground_z` (fallback `REF_BASE` nếu < 5 box có mặt đất) và `share_e2` | `|trung vị| > 0,25 m` | `n ≥ 5` (≤ 50 m) | Khắc phục lỗi báo nhầm do địa hình của starter (loại bỏ cờ nhầm `L-Z` ở `lo1`); cần kiểm side view |
+| Tâm box (`batch_rule_center`, `L-XY`) | Độ lệch trung vị tâm box vs tâm điểm vật thể (bỏ lát đáy 0,15 m) và tỷ lệ đồng hướng | `shift > 0,25 m` **và** `same_direction ≥ 70%` | `n ≥ 5` box có ≥ 10 điểm vật thể | `suggest_dx_dy` là cận dưới (chỉ tính điểm còn nằm trong box lệch); cần sửa thử, chạy lại và lặp rồi mở ≥ 2 box xác minh |
+| Hướng (`batch_rule_yaw`, `L-YAW`) | (a) Tỷ lệ Cyclist lệch > 135° so với Car gần nhất trong 8 m; (b) trung vị góc trục Car vs PCA đám điểm | (a) > 50% với ≥ 5 cặp; (b) trung vị > 30° | `n ≥ 5` cặp hoặc ≥ 5 Car có ≥ 30 điểm rõ trục | LiDAR không thấy đầu/đuôi xe (chỉ bắt lỗi ~90°, không bắt Car quay ngược 180°); bắt buộc xem ảnh camera ≥ 2 box |
+| Mã lỗi E cấp box (`rule_base`, `rule_size`, `rule_points`) | Ghi vào `ket-qua/flags.csv` theo từng box (`E2`, `E3`, `E6`) | `E2`: `|base - ground| > 0,3 m`; `E3`: ngoài Bảng 4.3 nới 15%; `E6`: < 5 điểm trong box | Mọi box trong bán kính ≤ 50 m | `E6` không đồng nghĩa box ma (vật xa/bị che cũng ít điểm); script không bắt được `E4` (sai class) và `E5` (thiếu box) |
 
-- Lệnh, phiên bản code, kết quả chạy đủ 6 lô: <điền>.
-- Cảnh báo đúng, nhầm hoặc bỏ sót, kèm số và nguồn: <điền; chưa xác định thì ghi rõ>.
-- Nếu dùng AI khi Coach cho phép, nêu cách nhóm kiểm lại quy tắc: <điền>.
+- Lệnh, phiên bản code, kết quả chạy đủ 6 lô: `python src/batch_checks.py data --out ket-qua/batch_report.json --flags ket-qua/flags.csv` (commit `9c52b50`, B/P2 thực hiện). Tổng **516 cờ box** trong `flags.csv`; kết quả cấp lô: `lo1: L-XY` (Cyclist `n=63`, `0,284 m`, 95% đồng hướng; Pedestrian `n=5`, `0,371 m`), `lo2: L-NONE`, `lo3: L-NONE` (dấu hiệu yếu: 7/17 = 41% Cyclist ngược Car), `lo4: L-SIZE` (Car `n=135`, `3,54 × 1,49 × 1,27 m`, 0% trong Bảng 4.3), `lo5: L-Z` & `L-SIZE` (chỉ Pedestrian `n=10`: `+0,494 m` và dài `0,98 m`), `lo6: L-Z` (Car `+0,518 m`, Cyclist `+0,555 m`, Pedestrian `+0,873 m`). Đã kiểm unit test trên bộ 6 lô giả (`python -m unittest tests.test_tools` đạt).
+- Cảnh báo đúng, nhầm hoặc bỏ sót, kèm số và nguồn: Theo `script_note.md`, bản starter từng báo nhầm `L-Z` ở `lo1` (đã sửa bằng đối chiếu `ground_z`); `lo2` Car lệch tâm `0,457 m` nhưng chỉ `54%` đồng hướng nên loại trừ đúng khỏi `L-XY`; cờ `L-SIZE` ở Pedestrian `lo5` (`n=10`, dài `0,98 m`) nghi cảnh báo nhầm (chờ mở box ở Vòng 2 xác nhận); script bỏ sót Car quay ngược 180°, `E4`, `E5` và class < 5 box.
+- Nếu dùng AI khi Coach cho phép, nêu cách nhóm kiểm lại quy tắc: *Nhóm cập nhật phần kiểm lại quy tắc với unit test `tests.test_tools` và đối chiếu trực quan ở T4.*
 
 Nguồn: [batch_checks.py](../../src/batch_checks.py), [batch_report.json](../../ket-qua/batch_report.json), [script_note.md](../../ket-qua/script_note.md).
 
