@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Thành viên A / P1 · Day 25
 
-> Mẫu chưa có kết quả thực nghiệm. Điền số liệu thật và nguồn; phần chưa làm ghi “chưa kiểm”. Đổi tên thành `<MSSV>_<HoTen>.md` trước khi nộp, khớp [TEAM.md](../../TEAM.md).
+> Đã điền phần vòng 1 của lo1/Job 71 và lo2/Job 72 từ đối chiếu API CVAT và lần chạy starter ngày 11/12/2026. Phân tích được trợ lý thực hiện theo yêu cầu của A; A cần đọc lại và xác nhận trước khi nộp. Các phần khác chưa thực hiện vẫn để trống. Đổi tên thành `<MSSV>_<HoTen>.md` trước khi nộp, khớp [TEAM.md](../../TEAM.md).
 
 ## 1. Thông tin và nhiệm vụ
 
@@ -18,7 +18,8 @@ Chủ trì prelabel_report.md và audit_plan.md; phối hợp C cân 40 lượt;
 | --- | --- | --- | --- | --- |
 | Nhiệm vụ chuyên trách | <điền> | <điền> | <điền> | <điền> |
 | T1 · Frame Day 24 | <frame, thao tác> | <giữ/sửa/xóa/thêm, cost> | <prelabel_report.md / đầu ra cost> | <điền> |
-| T4 · Vòng 1: lo1, lo2 | <phân tích báo cáo> | <class, cỡ mẫu, chỉ số, tham chiếu> | <batch_report.json: lô/class/quy tắc> | <điền> |
+| T4 · Vòng 1: lo1 / Job 71 | Đối chiếu annotation CVAT với nguồn; phân tích starter theo class | 220 box tổng, 219 trong 50 m; nghi L-Z: Cyclist n=69, đáy trung vị -1,183 m, lệch +0,377 m; Pedestrian n=9, lệch +0,320 m | [Số liệu và bàn giao Job 71–72](A_job71_72_round1.md) | Xong phân tích vòng 1; chưa xác minh trực quan |
+| T4 · Vòng 1: lo2 / Job 72 | Đối chiếu annotation CVAT với nguồn; đọc giới hạn của starter | 145 box tổng, 114 trong 50 m; starter L-NONE; 21/114 box có ít nhất một cờ E2/E3/E6 | [Số liệu và bàn giao Job 71–72](A_job71_72_round1.md) | Xong phân tích vòng 1; chưa đủ kết luận lô đạt |
 | T4 · Vòng 2: lo6 | <mở box / sửa / giữ> | <tham số, phạm vi, số box> | <audit_log.csv, fix_log.csv> | <điền> |
 | T4 · Vòng 3: lo5 | <xác minh> | <trước/sau, box khác> | <log, batch_report_sau_sua.json> | <điền> |
 | T6 · QC phần được giao | <lô, tệp cuối, số box> | <OK, E1–E8, mức lỗi> | <qc.csv: dòng tôi xem> | <điền> |
@@ -33,7 +34,8 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 | Phần | Kết luận của tôi | Dấu hiệu / số đo / frame / box | Cần xem thêm hoặc làm tiếp |
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | <điền> | <điền> | <điền> |
-| Vòng 1 · lo1, lo2 | <giả thuyết L-* hoặc chưa đủ bằng chứng> | <class, n, chỉ số, so sánh> | <điền> |
+| Vòng 1 · lo1 / Job 71 | Nghi L-Z theo class, chưa chốt lỗi cả lô | Cyclist: n=69, đáy -1,183 m so với -1,56 m; Pedestrian: n=9, đáy -1,140 m so với -1,46 m. Car chỉ lệch +0,113 m. Lo4 cũng có đáy Cyclist cao nên cần đối chứng địa hình | B/P2 xác minh mặt đất và góc nhìn bên; không dịch toàn lô cùng một dz khi chưa đủ bằng chứng |
+| Vòng 1 · lo2 / Job 72 | Starter không cảnh báo cấp lô; chưa đủ bằng chứng kết luận không có lỗi cả lô | Car n=61: đáy -1,753 m; Cyclist n=30: -1,442 m. Bus n=2 không đủ điều kiện n≥5. Script chưa có quy tắc L-YAW/L-SIZE/L-XY cấp lô | B/P2 kiểm cờ lẻ và phần script chưa bao phủ; dùng frame/shape ID trong bản bàn giao vì pp_id các ứng viên lo2 trống |
 | Vòng 2 · lo6 | <giữ/sửa, lý do> | <frame, pp_id, phép sửa> | <điền> |
 | Vòng 3 · lo5 | <giữ/hoàn tác, lý do> | <số trước/sau, box khác> | <điền> |
 | Cảnh báo script tôi cho là nhầm | <điền hoặc chưa xác định> | <quy tắc, số đo, đối chứng> | <cách xác minh> |
@@ -49,7 +51,7 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 - Chỉ số trước → sau, so với lô khác hoặc tham chiếu: <điền>
 - Xác minh trên box khác: <ít nhất 2 box khác nếu đã sửa; frame/pp_id, kết quả, dòng audit_log>
 - Giữ hay hoàn tác, lý do: <điền>
-- Lượt soi tôi đã dùng trong ngân sách 40: <đếm opened=Y của P1; không cộng QC T6>
+- Lượt soi của riêng phần phân tích Job 71–72 này: **0**; chỉ đọc API và chạy script, chưa mở box để xem hình ảnh/point cloud. Tổng lượt P1 ở các phần khác: chưa tổng hợp.
 
 ## 5. Tự đối chiếu sau T7 và phản biện
 
