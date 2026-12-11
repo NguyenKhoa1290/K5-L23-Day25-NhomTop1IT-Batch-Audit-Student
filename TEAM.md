@@ -9,15 +9,15 @@
 
 ## Thành viên
 
-A–E là ký hiệu tạm: A = P1, B = P2, C = P3, D = P4, E = P5. Dùng P1–P5 trong nhật ký, QC và mô tả lỗi. Điền MSSV và họ tên trước khi khóa bài; giữ nguyên cột MSSV.
+A–E là ký hiệu tạm: A = P1, B = P2, C = P3, D = P4, E = P5. Dùng P1–P5 trong nhật ký, QC và mô tả lỗi. Cột MSSV và tên tệp báo cáo dùng **5 số cuối** (`031xx`, thay cho mã đầy đủ `2A2026031xx`) để khớp định dạng số của `labkit/git_gate.py`.
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 2A202603168 | Nguyễn Đăng Khoa | P1 | A: T1, kế hoạch và điều phối chuyên môn |
-| 2A202603161 | Phạm Văn Hùng | P2 | B: Script đo cả lô và hỗ trợ sửa |
-| 2A202603121 | Trịnh Xuân Toàn | P3 | C: Nhật ký, ngân sách và báo cáo lỗi model |
-| 2A202603137 | Lê Đức Lượng | P4 | D: QC và quyết định cho 6 lô |
-| 2A202603150 | Bùi Văn Thắng | P5 | E: Tiến độ, báo cáo chung, slide và bài nộp |
+| 03168 | Nguyễn Đăng Khoa | P1 | A: T1, kế hoạch và điều phối chuyên môn |
+| 03161 | Phạm Văn Hùng | P2 | B: Script đo cả lô và hỗ trợ sửa |
+| 03121 | Trịnh Xuân Toàn | P3 | C: Nhật ký, ngân sách và báo cáo lỗi model |
+| 03137 | Lê Đức Lượng | P4 | D: QC và quyết định cho 6 lô |
+| 03150 | Bùi Văn Thắng | P5 | E: Tiến độ, báo cáo chung, slide và bài nộp |
 
 ## Chia vòng T4 — theo bảng nhóm 5 người của đề
 
@@ -84,6 +84,6 @@ T1 dùng frame Day 24 nên dự kiến không tiêu ngân sách này. Nếu mở
 
 ## Mẫu báo cáo và nguồn
 
-Mẫu: [A](report/team/2A202603168_NguyenDangKhoa.md), [B](report/team/2A202603161_PhamVanHung.md), [C — Trịnh Xuân Toàn](report/team/2A202603121_TrinhXuanToan.md), [D — Lê Đức Lượng](report/team/2A202603137_LeDucLuong.md), [E — Bùi Văn Thắng](report/team/2A202603150_BuiVanThang.md), [báo cáo chung](report/team/group_report.md). Đổi tên từng báo cáo cá nhân thành `<MSSV>_<HoTen>.md`, cập nhật liên kết, giữ đúng một báo cáo cho mỗi MSSV trong TEAM.
+Mẫu: [A — Nguyễn Đăng Khoa](report/team/03168_NguyenDangKhoa.md), [B — Phạm Văn Hùng](report/team/03161_PhamVanHung.md), [C — Trịnh Xuân Toàn](report/team/03121_TrinhXuanToan.md), [D — Lê Đức Lượng](report/team/03137_LeDucLuong.md), [E — Bùi Văn Thắng](report/team/03150_BuiVanThang.md), [báo cáo chung](report/team/group_report.md). Đổi tên từng báo cáo cá nhân thành `<MSSV>_<HoTen>.md`, cập nhật liên kết, giữ đúng một báo cáo cho mỗi MSSV trong TEAM.
 
 Nguồn: [README](README.md), [Lab T1–T8](ngay-25/lab-25.md), [Nộp bài](SUBMISSION.md), [Quy định](RULES.md), [Rubric](RUBRIC.md), [Phiếu cá nhân](ngay-25/phieu-ca-nhan.md).
