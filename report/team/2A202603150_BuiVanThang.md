@@ -2,7 +2,7 @@
 
 > Bàn giao mới từ A/P1: phương án sửa lo6 là **dz = −0,40 m** (khoảng đối chiếu −0,35 đến −0,45 m), theo phân tích bổ sung của B. Gợi ý −0,52 đến −0,55 m ở dòng ghi nhận vòng 1 là nhận định lịch sử, đã được thay thế; chưa phải kết quả sửa. Xem [A bàn giao E](A_ban_giao_E_lo6.md). E dùng phương án mới khi tổng hợp báo cáo và slide, chờ A sửa và B xác minh trước khi ghi đạt.
 
-> Đang cập nhật theo tiến độ thực tế. Các phần chưa thực hiện ghi rõ “chưa kiểm”. Lưu ý trước khi nộp `submit-d25`: đổi tên tệp thành `<MSSV>_BuiVanThang.md` khớp cột MSSV trong [TEAM.md](../../TEAM.md) (cần xác nhận với Coach quy tắc regex `[0-9]+` trong `labkit/git_gate.py`).
+> Đã đổi tên thành `2A202603150_BuiVanThang.md` khớp cột MSSV trong [TEAM.md](../../TEAM.md) (cần chốt với Coach quy tắc regex `[0-9]+` trong `labkit/git_gate.py`). Các phần chưa thực hiện ghi rõ “chưa kiểm”.
 
 ## 1. Thông tin và nhiệm vụ
 
@@ -94,7 +94,7 @@ Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quy�
 
 Nguồn: [Phiếu cá nhân](../../ngay-25/phieu-ca-nhan.md), [Lab](../../ngay-25/lab-25.md), [Quy định](../../RULES.md), [Nộp bài](../../SUBMISSION.md).
 
-- [ ] Điền đủ thông tin; đổi tên tệp đúng MSSV trong TEAM (chờ xác nhận regex `[0-9]+` của `labkit/git_gate.py`).
+- [x] Điền đủ thông tin; đã đổi tên tệp sang `2A202603150_BuiVanThang.md` khớp `TEAM.md` (chờ xác nhận regex `[0-9]+` của `labkit/git_gate.py`).
 - [x] Có số đo và nguồn cho kết luận đủ 3 vòng T4; phần chưa làm ghi rõ “chưa kiểm”.
 - [ ] Hoàn thiện T1, QC T6 và tự đối chiếu sau T7.
 - [x] Log và QC dùng `P5`; số lượt cá nhân khớp nhật ký (**6 lượt** `opened=Y` trong `ket-qua/audit_log.csv`: 4 cho `lo5` + 2 cho `lo4`).

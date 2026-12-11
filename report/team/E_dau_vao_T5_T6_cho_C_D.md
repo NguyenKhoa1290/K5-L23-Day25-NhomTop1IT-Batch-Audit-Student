@@ -1,7 +1,7 @@
 # E/P5 tổng hợp đầu vào cho A, C, D (trước mốc khóa `lock-d25`)
 
 - Người lập: **Bùi Văn Thắng** (`2A202603150`, `P5` — tiến độ, báo cáo chung, slide và bài nộp).
-- Ngày cập nhật: 11/12/2026 (GMT+7), đối chiếu tới commit `af51b18`.
+- Ngày cập nhật: 11/12/2026 (GMT+7), đối chiếu tới commit `783f0fc` (**C/P3 đã xong T5, 4 ticket, Slide 2 và báo cáo cá nhân**).
 - Mục đích: gom toàn bộ số liệu thật đã có trong repo thành đầu vào sẵn để **A/P1**, **C/P3**, **D/P4** hoàn thiện nhanh các tệp bắt buộc mà `python -m labkit --checkpoint lock` đang báo thiếu (không thay thế phần ghi nhận/mở box trực quan của từng người).
 
 ---
@@ -12,12 +12,13 @@ Kết quả chạy `python -m labkit --checkpoint lock`:
 
 | Tệp / Hạng mục thiếu | Phụ trách chính | Tình trạng hiện tại & đầu vào đã có sẵn |
 | --- | :--- | --- |
-| `TEAM.md` (cột MSSV + Họ tên) | **A, C, D** | Đã có B (`2A202603161`) và E (`2A202603150`). Còn thiếu A, C, D. **Cảnh báo:** `labkit/git_gate.py` đang dùng regex `[0-9]+` cho MSSV → nhóm cần hỏi Coach ngay cách xử lý MSSV có chữ `A`. |
+| `TEAM.md` (cột MSSV + Họ tên) | **A, D** | Đã có **B** (`2A202603161`), **C** (`2A202603121`), **E** (`2A202603150`) và đều đã đổi tên báo cáo cá nhân. Chỉ còn thiếu **A và D**. **Cảnh báo:** `labkit/git_gate.py` đang dùng regex `[0-9]+` cho MSSV → nhóm cần chốt ngay với Coach cách xử lý MSSV có chữ `A`. |
 | `ket-qua/audit_plan.md` (T2) | **A/P1** (C cân ngân sách) | Đang chặn cả 3 mốc `plan`, `script`, `lock`. Ngân sách hiện đã dùng **`13 / 40`** lượt (`P2: 7`, `P5: 6`), còn **`27`** lượt. |
 | `ket-qua/prelabel_report.md` (T1) | **A/P1** (B chạy cost) | Cần số giữ/sửa/xóa/thêm và 3 lệnh `prelabel.py cost` trên frame Day 24. |
-| `ket-qua/model_defect_report.md` + ≥ 3 `ket-qua/tickets/TK-*.md` (T5) | **C/P3** | B đã lập bảng class × khoảng cách × lô ([B_bang_class_khoang_cach.md](B_bang_class_khoang_cach.md)); E tổng hợp sẵn bằng chứng cho 4 phiếu ở mục 2 bên dưới. |
-| Hoàn tất T4 còn sót (`lo3` V2, `lo1` V3, log V2 `lo6`/`lo4`) | **C, D, A** | **E/P5 đã xong đủ 3 vòng (`lo6` V1, `lo5` V2, `lo4` V3)**. Còn C làm V2 `lo3` + V3 `lo1`; A bổ sung log V2 `lo6` (nếu có); D bổ sung log V2 `lo4`. |
-| `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json` (T6) | **D/P4** (cả nhóm chia mẫu QC) | E tổng hợp bảng trạng thái 6 lô & mã SHA-256 ở mục 3 bên dưới. |
+| `ket-qua/model_defect_report.md` + 4 `tickets/TK-*.md` (T5) | **C/P3** | **✅ ĐÃ XONG (`783f0fc`)**: có đủ `model_defect_report.md`, `TK-1..4.md`, `C_slide2_budget.md` và `2A202603121_TrinhXuanToan.md`. |
+| Hoàn tất T4 còn sót (`lo3` V2, `lo1` V3, log V2 `lo6`/`lo4`) | **C, D, A** | **E/P5 và B/P2 đã xong đủ 3 vòng T4**. Còn **C** mở CVAT cho V2 `lo3` + V3 `lo1`; **A** bổ sung log V2 `lo6` (nếu có); **D** bổ sung log V2 `lo4`. |
+| `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json` (T6) | **D/P4** (cả nhóm chia mẫu QC) | E tổng hợp bảng trạng thái 6 lô & mã SHA-256 ở mục 3 bên dưới. Ngay khi **C** chốt `lo3`, **D** rút `qc.csv` để cả nhóm chấm. |
+| `ket-qua/present.pdf` (5 slide, xuất sau T7–T8) | **E/P5** | Đã có 3/5 slide (**Slide 2 C**, **Slide 3 B**, **Slide 5 E**) và script dựng PDF tự động [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py); chỉ còn chờ **Slide 1 (A)** và **Slide 4 (D)**. |
 
 ---
 

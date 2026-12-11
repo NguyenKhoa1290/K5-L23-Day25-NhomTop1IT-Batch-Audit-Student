@@ -84,6 +84,6 @@ T1 dùng frame Day 24 nên dự kiến không tiêu ngân sách này. Nếu mở
 
 ## Mẫu báo cáo và nguồn
 
-Mẫu: [A](report/team/member_A.md), [B](report/team/2A202603161_PhamVanHung.md), [C — Trịnh Xuân Toàn](report/team/2A202603121_TrinhXuanToan.md), [D](report/team/member_D.md), [E](report/team/member_E.md), [báo cáo chung](report/team/group_report.md). Đổi tên từng báo cáo cá nhân thành `<MSSV>_<HoTen>.md`, cập nhật liên kết, giữ đúng một báo cáo cho mỗi MSSV trong TEAM.
+Mẫu: [A](report/team/member_A.md), [B](report/team/2A202603161_PhamVanHung.md), [C — Trịnh Xuân Toàn](report/team/2A202603121_TrinhXuanToan.md), [D](report/team/member_D.md), [E — Bùi Văn Thắng](report/team/2A202603150_BuiVanThang.md), [báo cáo chung](report/team/group_report.md). Đổi tên từng báo cáo cá nhân thành `<MSSV>_<HoTen>.md`, cập nhật liên kết, giữ đúng một báo cáo cho mỗi MSSV trong TEAM.
 
 Nguồn: [README](README.md), [Lab T1–T8](ngay-25/lab-25.md), [Nộp bài](SUBMISSION.md), [Quy định](RULES.md), [Rubric](RUBRIC.md), [Phiếu cá nhân](ngay-25/phieu-ca-nhan.md).

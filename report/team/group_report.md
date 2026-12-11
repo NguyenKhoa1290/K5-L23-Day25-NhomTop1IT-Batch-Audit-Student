@@ -20,7 +20,7 @@ Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, s�
 | B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất (`9c52b50`); Vòng 1 `lo3`, Vòng 2 `lo1` & `lo2` (`673e21e`); `scripts/verify_fix.py` (`58d8826`), Vòng 3 `lo6` thay bản CVAT bằng `dz -0,40` (`7013cc3`, [B_lo6_round3_review.md](B_lo6_round3_review.md)); hỗ trợ & tạo `lo4_fixed.json` (`af51b18`, [B_ho_tro_lo4.md](B_ho_tro_lo4.md)); bảng T5 ([B_bang_class_khoang_cach.md](B_bang_class_khoang_cach.md)), nháp Slide 3 ([B_slide3_script.md](B_slide3_script.md)) | [B — Phạm Văn Hùng](2A202603161_PhamVanHung.md) |
 | C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | Hoàn tất T5 (`model_defect_report.md`, `TK-1`–`TK-4`), phân tích Vòng 1 `lo4`, kiểm ngân sách `13/40` và nháp Slide 2 ([C_slide2_budget.md](C_slide2_budget.md)); *chờ T2 của A, mở CVAT Vòng 2 `lo3` & Vòng 3 `lo1` trên máy chung* | [C — Trịnh Xuân Toàn](2A202603121_TrinhXuanToan.md) |
 | D / P4 | QC và quyết định cho 6 lô | *chờ log Vòng 2 `lo4`, Vòng 3 `lo3`, T6 (đã có đầu vào [E_dau_vao_T5_T6_cho_C_D.md](E_dau_vao_T5_T6_cho_C_D.md))* | [Mẫu D](member_D.md) |
-| E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Cập nhật `TEAM.md`, xong đủ 3 vòng T4: V1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), V2 `lo5` (4 lượt `P5`, `L-NONE`), V3 `lo4` (2 lượt `P5`, giữ `lo4_fixed.json`, [E_lo4_round3_review.md](E_lo4_round3_review.md)); đầu vào T5/T6 ([E_dau_vao_T5_T6_cho_C_D.md](E_dau_vao_T5_T6_cho_C_D.md)), nháp Slide 5 ([E_slide5_lesson.md](E_slide5_lesson.md)); *chờ T6–T8* | [Mẫu E — Bùi Văn Thắng](member_E.md) |
+| E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Cập nhật `TEAM.md`, xong đủ 3 vòng T4: V1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), V2 `lo5` (4 lượt `P5`, `L-NONE`), V3 `lo4` (2 lượt `P5`, giữ `lo4_fixed.json`, [E_lo4_round3_review.md](E_lo4_round3_review.md)); đầu vào T5/T6 ([E_dau_vao_T5_T6_cho_C_D.md](E_dau_vao_T5_T6_cho_C_D.md)), nháp Slide 5 ([E_slide5_lesson.md](E_slide5_lesson.md)), script xuất PDF 5 slide (`scripts/build_present_pdf.py`); *chờ T6–T8* | [E — Bùi Văn Thắng](2A202603150_BuiVanThang.md) |
 
 Đổi tên mẫu cá nhân thành `<MSSV>_<HoTen>.md` và cập nhật liên kết trước nộp. Phân biệt người đọc script, người sửa và người xác minh theo TEAM.
 
@@ -154,11 +154,11 @@ Nếu đổi quyết định, ghi [verdict_revised.json](../../ket-qua/verdict_r
 
 [present.pdf](../../ket-qua/present.pdf) gồm đúng 5 slide:
 
-1. Lô hỏng và số liệu — A.
+1. Lô hỏng và số liệu — A *(chờ nháp Slide 1)*.
 2. Ngân sách đã dùng — C ([C_slide2_budget.md](C_slide2_budget.md)).
-3. Script cảnh báo đúng và nhầm — B.
-4. Quyết định, nguyên nhân gốc, điều bỏ sót, số liệu giải thích giữ/đổi — D, nhận ý kiến tất cả thành viên.
-5. Một bài học về tin kết quả model — E; E tổng hợp và xuất PDF.
+3. Script cảnh báo đúng và nhầm — B ([B_slide3_script.md](B_slide3_script.md)).
+4. Quyết định, nguyên nhân gốc, điều bỏ sót, số liệu giải thích giữ/đổi — D *(chờ nháp Slide 4 & T6–T7)*, nhận ý kiến tất cả thành viên.
+5. Một bài học về tin kết quả model — E ([E_slide5_lesson.md](E_slide5_lesson.md)); E tổng hợp và xuất PDF bằng [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py) sau T7–T8.
 
 - [ ] TEAM đủ 5 MSSV, mã vai, phần việc; báo cáo cá nhân đúng tên và đủ exit ticket.
 - [ ] Đủ đầu ra T1–T6 theo SUBMISSION, ≥ 3 ticket; không dùng số liệu giả.
