@@ -208,43 +208,85 @@
   },
   {
     "lot": "lo4",
-    "flag": true,
-    "type": "L-SIZE",
+    "flag": false,
+    "type": "L-NONE",
     "evidence": {
-      "median_lwh_car": [
-        3.54,
-        1.49,
-        1.27
-      ],
-      "share_in_table_car": 0.0,
-      "n_car": 135,
-      "ratio_to_ref_car": [
-        0.8,
-        0.83,
-        0.82
-      ],
-      "why_car": [
-        "lx0.80",
-        "wx0.83",
-        "hx0.82",
-        "most_boxes_outside_table"
-      ],
-      "median_lwh_cyclist": [
-        1.9,
-        0.68,
-        1.77
-      ],
-      "share_in_table_cyclist": 0.97,
-      "n_cyclist": 30,
-      "median_lwh_pedestrian": [
-        0.84,
-        0.76,
-        1.74
-      ],
-      "share_in_table_pedestrian": 0.6,
-      "n_pedestrian": 5
-    },
-    "rule": "batch_rule_size"
+      "batch_rule_base": {
+        "median_base_car": -1.699,
+        "n_car": 135,
+        "median_base_minus_ground_car": 0.094,
+        "n_ground_car": 126,
+        "share_e2_car": 0.31,
+        "median_base_cyclist": -1.139,
+        "n_cyclist": 30,
+        "median_base_minus_ground_cyclist": 0.213,
+        "n_ground_cyclist": 30,
+        "share_e2_cyclist": 0.47,
+        "median_base_pedestrian": -1.567,
+        "n_pedestrian": 5,
+        "median_base_minus_ground_pedestrian": 0.019,
+        "n_ground_pedestrian": 5,
+        "share_e2_pedestrian": 0.4
+      },
+      "batch_rule_size": {
+        "median_lwh_car": [
+          4.18,
+          1.75,
+          1.5
+        ],
+        "share_in_table_car": 0.65,
+        "n_car": 135,
+        "ratio_to_ref_car": [
+          0.95,
+          0.97,
+          0.97
+        ],
+        "median_lwh_cyclist": [
+          1.9,
+          0.68,
+          1.77
+        ],
+        "share_in_table_cyclist": 0.97,
+        "n_cyclist": 30,
+        "median_lwh_pedestrian": [
+          0.84,
+          0.76,
+          1.74
+        ],
+        "share_in_table_pedestrian": 0.6,
+        "n_pedestrian": 5
+      },
+      "batch_rule_center": {
+        "median_dx_dy_car": [
+          0.029,
+          0.106
+        ],
+        "shift_car": 0.11,
+        "same_direction_car": 0.6,
+        "n_points_ok_car": 129,
+        "median_dx_dy_cyclist": [
+          -0.006,
+          -0.033
+        ],
+        "shift_cyclist": 0.034,
+        "same_direction_cyclist": 0.63,
+        "n_points_ok_cyclist": 30,
+        "median_dx_dy_pedestrian": [
+          0.015,
+          0.045
+        ],
+        "shift_pedestrian": 0.047,
+        "same_direction_pedestrian": 0.6,
+        "n_points_ok_pedestrian": 5
+      },
+      "batch_rule_yaw": {
+        "cyclist_car_pairs": 15,
+        "share_cyclist_reversed": 0.2,
+        "car_axis_median_deg": 14.2,
+        "n_car_axis": 116,
+        "note": "Đầu/đuôi xe không thấy từ LiDAR: dấu hiệu, cần xem ảnh camera ≥ 2 box để xác nhận."
+      }
+    }
   },
   {
     "lot": "lo5",
