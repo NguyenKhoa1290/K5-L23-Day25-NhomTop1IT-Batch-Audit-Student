@@ -2,7 +2,9 @@
 
 - Mã nhóm: <điền>
 - Lớp / level: <theo Coach>
-- Máy chung giữ đủ 6 lô: <điền>
+- Máy chung giữ đủ 6 lô: máy hiện tại, CVAT tại `http://localhost:8080`
+- Task chung: [D25-NHOMTOP1IT-BATCH-AUDIT · #61](http://localhost:8080/tasks/61)
+- Tài khoản sở hữu và được giao task/job: `nguyenkhoa`
 - URL fork: <điền>
 
 ## Thành viên
@@ -25,7 +27,7 @@ A–E là ký hiệu tạm: A = P1, B = P2, C = P3, D = P4, E = P5. Dùng P1–P
 | 2 · Mở box và sửa | lo6 | lo1, lo2 | lo3 | lo4 | lo5 |
 | 3 · Xác minh sau sửa | lo5 | lo6 | lo1, lo2 | lo3 | lo4 |
 
-Mỗi lô qua 3 người. Người đến lượt ngồi máy giữ task gốc; không tạo lại task gốc khi đổi vòng. Nếu cần xem bản sửa, dùng task trống riêng theo hướng dẫn lab. Người tổng hợp không làm thay phần ghi nhận của từng người.
+Mỗi lô qua 3 người. Theo yêu cầu của nhóm, cả 6 lô nằm trên một task chung, mỗi lô một job riêng; đây là điều chỉnh so với cấu hình mỗi lô một task trong đề. Khi đổi vòng, mở job tương ứng trong bảng dưới. Nếu cần xem bản sửa, dùng task trống riêng theo hướng dẫn lab. Người tổng hợp không làm thay phần ghi nhận của từng người.
 
 ## Công việc, đầu ra và hạn bàn giao
 
@@ -62,14 +64,16 @@ T1 dùng frame Day 24 nên dự kiến không tiêu ngân sách này. Nếu mở
 
 ## Máy giữ task và bàn giao
 
-| Lô | Máy giữ task gốc | Task/job ID | Người nhận JSON trên máy chung |
+| Lô | Máy giữ task chung | Task/job ID | Người nhận JSON trên máy chung |
 | --- | --- | --- | --- |
-| lo1 | <điền> | <điền> | <điền> |
-| lo2 | <điền> | <điền> | <điền> |
-| lo3 | <điền> | <điền> | <điền> |
-| lo4 | <điền> | <điền> | <điền> |
-| lo5 | <điền> | <điền> | <điền> |
-| lo6 | <điền> | <điền> | <điền> |
+| lo1 | localhost:8080 | [Task 61 / Job 71](http://localhost:8080/tasks/61/jobs/71), frame 0–5 | B / P2 |
+| lo2 | localhost:8080 | [Task 61 / Job 72](http://localhost:8080/tasks/61/jobs/72), frame 6–11 | B / P2 |
+| lo3 | localhost:8080 | [Task 61 / Job 73](http://localhost:8080/tasks/61/jobs/73), frame 12–17 | C / P3 |
+| lo4 | localhost:8080 | [Task 61 / Job 74](http://localhost:8080/tasks/61/jobs/74), frame 18–23 | D / P4 |
+| lo5 | localhost:8080 | [Task 61 / Job 75](http://localhost:8080/tasks/61/jobs/75), frame 24–29 | E / P5 |
+| lo6 | localhost:8080 | [Task 61 / Job 76](http://localhost:8080/tasks/61/jobs/76), frame 30–35 | A / P1 |
+
+Đã nhập 36 frame và 1.092 cuboid pre-label gốc, không bỏ qua box nào. Giữ tên frame và thuộc tính pp_id/pp_score/warn khi có trong nguồn. Mọi job được giao cho nguyenkhoa trên CVAT; A–E là phân công nội bộ theo bảng luân chuyển, chưa phải 5 tài khoản CVAT riêng.
 
 - C nhận dòng log từ người thực hiện. B nhận JSON đã sửa về máy chung và chạy báo cáo trước khi D rút QC.
 - D rút QC từ tệp cuối: ≥ 60 box, ≥ 8 mỗi lô, bán kính ngang 50 m. Lô dưới 8 box hợp lệ: xem hết, Hold, ghi qc_shortfall; giữ Hold đến khi nộp.
