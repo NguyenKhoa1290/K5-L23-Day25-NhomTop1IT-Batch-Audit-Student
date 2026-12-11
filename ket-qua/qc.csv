@@ -13,23 +13,23 @@ lo1,s05f39,p26,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e9
 lo2,s01f44,p23,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E7,chinh,"cam07: có người đi xe đạp; góc XY cục bộ cho thấy cụm điểm thân/người lệch sang cạnh +Y, phần lớn cụm nằm ngoài cạnh rộng +0,341 m; cần dịch tâm ngang khoảng 0,4 m. Có 85 điểm trong box; không kết luận box ma."
 lo2,s01f44,p24,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E3,nhe,"cam01: xe sedan trắng có thật, đuôi hướng về cảm biến; dài/rộng/cao 4,105/1,577/1,618 m. Rộng 1,577 m dưới khoảng Car 1,7–2,1 m của Bảng 4.3; 22 điểm, phần thân bị xe trước che. Không gán E6 vì ít điểm."
 lo2,s01f44,p25,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,nhe,"pp_id trống, 43.2 m: Cyclist dài 1.20 m < 1.6 m (Bảng 4.3); 13 điểm, vật cao khoảng 1 m"
-lo2,s01f44,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
+lo2,s01f44,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E3,nhe,"cam06/LiDAR (10.7m): sedan xanh dam co that, 782 diem khop than xe, day sat dat (+0.08m); chieu cao 1.36m thap hon can 1.4m Bang 4.3 0.04m (loi nho)"
 lo2,s02f22,p18,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E6,nang,"CVAT #29560 (27.8m): cam03/cam07 cho thay thung rac xanh va cot bien bao tram xe buyt tren via he, khong phai nguoi di bo"
 lo2,s04f12,p9,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"CVAT #29582 (8.1m, 4.17x1.80x1.54m): sedan trang/bac lan phai, dau X dung huong cam01/cam07, day sat mat duong, 1860 diem khop than xe"
 lo2,s05f28,p1,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"CVAT #29596 (43.1m, 3.94x1.83x1.59m): xe that lan nguoc chieu tren cam05/cam09, dau X dung huong, day sat dat (base-ground +0.05m)"
 lo2,s05f28,p18,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P5,OK,,"pp_id trong, CVAT #29613, 42.8 m: cam05/cam09 nguoi di xe hai banh that o nhanh ngang giao lo phia sau di ve huong -x (X vang dung huong, yaw 179.2 deg); 1.94x0.78x1.51 m trong Bang 4.3, day -1.910 m sat mat duong, cum diem can giua hop tren Top/Side/Front."
 lo2,s05f28,p24,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P5,OK,,"pp_id trong, CVAT #29619, 46.9 m: cam05/cam09 xe hai banh that di sau #29613 tren cung nhanh ngang huong ve giao lo (-x, X vang dung huong, yaw 164.4 deg); 1.85x0.85x1.80 m trong Bang 4.3, day -1.995 m phu hop cao do mat duong cung khu vuc, khong thay lech lon."
-lo3,s01f33,p4,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p10,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p22,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p26,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f14,p18,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p5,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s04f59,p11,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p13,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f12,p26,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f24,p10,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s05f24,p29,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
+lo3,s01f33,p4,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"pp_id 219, score 0.34 (35.9m): cam01 cho thay hang xe dap do tren via he, khong co o to; LiDAR 23 diem doc hang rao, day chim -0.70m (box ma model)"
+lo3,s01f33,p10,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"pp_id 809, score 0.45 (33.0m): cam05 cho thay bui cay la do ven duong, khong co nguoi di xe dap; day bay +0.53m tren tan cay (box ma model)"
+lo3,s01f33,p22,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,"pp_id 377, score 0.95 (8.9m, 4.57x1.75x1.49m): cam06 sedan trang co that, dau X dung huong phia truoc, 1499 diem om khit, day sat dat (+0.08m)"
+lo3,s01f33,p26,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"pp_id 473, score 0.29 (24.6m): cam01 cho thay cum xe may do tren via he, khong co o to (box ma model)"
+lo3,s03f14,p18,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,nang,"pp_id 920 (38.8m): cam09 hop nam tren hang rao/bui cay ven duong phia sau xe do, khong co o to, chi 23 diem (box ma model)"
+lo3,s03f45,p5,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E2,chinh,"pp_id 548, score 0.29 (14.0m, 1.83x0.69x1.73m): cam08 nguoi di xe dien co that va dau X dung huong (khong nguoc), nhung day hop -0.81m cat ngang nua banh (+0.89m so ground_z)"
+lo3,s04f59,p11,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,"pp_id 352 (7.7m, 4.55x1.78x1.65m): cam08 SUV trang co that, dau X khop mui xe, 2385 diem LiDAR om khit, day sat dat (+0.14m)"
+lo3,s05f12,p13,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E7,chinh,"pp_id 223, score 0.59 (30.5m, 4.04x1.61x1.46m): cam01 xe o to con mau vang co that dung huong X, nhung hop lech tam ve sau >0.3m lam ho phan dau xe"
+lo3,s05f12,p26,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,"pp_id 155, score 0.92 (23.6m, 4.42x1.80x1.53m): cam09 xe toi mau lan giua co that, dau X dung huong sang trai, 229 diem khop than xe, day sat dat (+0.13m)"
+lo3,s05f24,p10,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E6,chinh,"pp_id 472 (43.8m): cam01 hop nam tren cot/tru dai phan cach canh coc tieu do, khong co nguoi di bo, 14 diem dang cot dung (box ma model)"
+lo3,s05f24,p29,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E2,chinh,"pp_id 715 (46.3m, 1.73x0.51x1.66m): cam07 nguoi di xe dien qua giao lo dung huong X sang trai (khong nguoc), nhung day hop -2.28m chim thap hon mat dat -0.40m"
 lo4,s02f06,p26,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,E6,nang,"pp_id 255, CVAT #29838, score 0.32 (9.7m): cam05/cam09 cho thay tu dien dai phan cach va cot den giao thong, khong co xe (box ma model)"
 lo4,s02f27,p10,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,E6,nang,"pp_id 288, CVAT #29855 (28.5m): cam08/cam09 mat duong nhua trong, 0 diem LiDAR tren mat dat, day chim -0.51m (box ma model)"
 lo4,s02f27,p18,Car,adabacb45027338970d7f3217fecc12c28685769fed7e0a72e522042b00579ca,P4,E6,nang,"pp_id 755, CVAT #29863 (15.5m): cam05/cam06 bien quang cao/mai nha cho xe buyt tren via he, bay +0.67m, khong phai xe (box ma model)"
