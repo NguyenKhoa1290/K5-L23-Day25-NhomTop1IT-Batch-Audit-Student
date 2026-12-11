@@ -5,7 +5,7 @@
 ## 1. Thông tin và nhiệm vụ
 
 - Họ và tên / MSSV: Phạm Văn Hùng / 2A202603161
-- Nhóm / lớp / level: <điền>
+- Nhóm / lớp / level: NhomTop1IT / K5-L23
 - Mã vai trong log và QC: `P2`
 - Trách nhiệm chính: Script đo cả lô và hỗ trợ sửa.
 - Thời gian thực hiện: 11/12/2026
@@ -17,7 +17,7 @@ Hoàn thiện src/batch_checks.py, chạy đủ 6 lô; ghi quy tắc/ngưỡng/g
 | Công việc | Tôi trực tiếp thực hiện | Kết quả / số liệu | Tệp, dòng log hoặc commit bằng chứng | Trạng thái |
 | --- | --- | --- | --- | --- |
 | Nhiệm vụ chuyên trách · T3 script | Viết `batch_rule_size` (L-SIZE), `batch_rule_center` (L-XY), `batch_rule_yaw` (L-YAW); đổi L-Z sang so với mặt đất cục bộ; lô L-NONE vẫn ghi số đo | Chạy 6 lô: lo1 L-XY, lo4 L-SIZE (Car x0,80–0,83), lo5 L-Z + L-SIZE (Pedestrian, n = 10), lo6 L-Z (Car +0,52 m); 516 cờ box. Kiểm trên 6 lô giả: bắt đủ 4 loại lỗi, 2 lô sạch không cờ | [batch_checks.py](../../src/batch_checks.py), [batch_report.json](../../ket-qua/batch_report.json), [script_note.md](../../ket-qua/script_note.md) | Xong |
-| T1 · Frame Day 24 | <frame, thao tác> | <giữ/sửa/xóa/thêm, cost> | <prelabel_report.md / đầu ra cost> | <điền> |
+| T1 · Frame Day 24 | chưa kiểm | — | P1 chủ trì `prelabel_report.md` | Chưa tham gia |
 | T4 · Vòng 1: lo3 | Đọc batch_report lo3, so với 5 lô còn lại | L-NONE. Car đáy − mặt đất +0,05 m (n = 130), size 0,91/0,96/0,96 so tham chiếu, lệch tâm 0,08 m. Dấu hiệu duy nhất: 41 % Cyclist ngược chiều Car gần nhất (7/17 cặp), các lô khác 0–37 % | batch_report.json mục lo3; script_note.md mục 3 | Xong; bàn giao P3 xem camera |
 | T4 · Vòng 2: lo1, lo2 | lo1: kiểm 3 Cyclist, đo độ dịch tối ưu, sửa cả lô. lo2: kiểm 2 box có cờ lẻ, không sửa | lo1: `--dx -0.35 --dy 0.35`, mọi class, 220 box; shift_cyclist 0,284 → 0,014 m, hết cờ L-XY. lo2: 1 E3 nhẹ, 1 OK | [audit_log.csv](../../ket-qua/audit_log.csv) 5 dòng P2, [fix_log.csv](../../ket-qua/fix_log.csv), [lo1_fixed.json](../../ket-qua/lo1_fixed.json), [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json) | Xong; chờ P3 xác minh |
 | T4 · Vòng 3: lo6 | Xác minh bản P1 xuất từ CVAT: bị xoay −90°, chỉ 60/192 box, điểm/box về 0 → không giữ. Được P1 đồng ý, thay bằng `fix_lot --dz -0.40`, xác minh lại | Car đáy − mặt đất +0,52 → +0,12 m (đối chứng +0,06), Cyclist +0,55 → +0,15 (+0,09); điểm/box 60 → 74 và 57 → 75; E2 Car 91 → 37. Còn cờ L-Z do Pedestrian n = 5 | [B_lo6_round3_review.md](B_lo6_round3_review.md), audit_log 2 dòng P2 vòng 3, fix_log dòng lo6, [lo6_fixed.json](../../ket-qua/lo6_fixed.json) | Xong |
@@ -66,25 +66,25 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 
 Lỗi cả lô của lô khác lỗi một box thế nào? Nêu một mã `L-*` và một số đo đủ để người khác xác minh kết luận của bạn.
 
-**Trả lời:** <phân biệt phạm vi lặp; nêu lô/class, mã L-*, cỡ mẫu, chỉ số, tham chiếu và nguồn thực tế>
+**Trả lời:** Lỗi một box chỉ nằm ở box đó và hướng sai ngẫu nhiên. Lỗi cả lô lặp lại cùng một kiểu, cùng một hướng, trên hầu hết box của một class (hoặc cả lô), và chỉ xuất hiện ở lô đó, không có ở các lô khác cùng model. Ví dụ **lo6 · `L-Z`**: Car n = 117 có trung vị (đáy box − mặt đất cục bộ) = **+0,52 m**, Cyclist n = 56 là +0,56 m, trong khi lô sạch lo2/lo3/lo5 chỉ +0,05 đến +0,14 m; 78 % Car lo6 có cờ E2. Đối lại, lo2 có Car lệch tâm 0,46 m nhưng chỉ 54 % box lệch cùng hướng, nên đó là lỗi lẻ chứ không phải `L-XY`. Người khác kiểm lại bằng `python src/batch_checks.py data` (mục `lo6`, `median_base_minus_ground_car` trong `ket-qua/batch_report.json`).
 
 ### Câu 2
 
 Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu một chỉ số trước và sau sửa, và cách xác minh trên box khác.
 
-**Trả lời:** <phép sửa, tham số; số trước/sau; frame/box khác đã xem; lý do giữ hoặc hoàn tác>
+**Trả lời:** Giữ khi chỉ số sau sửa về gần **lô đối chứng** (không chỉ hết cờ), theo ít nhất hai cách đo, và box khác chưa dùng để chọn tham số cũng tốt lên. Ví dụ lo6, `--dz -0.40`: đáy − mặt đất Car +0,52 → +0,12 m (đối chứng +0,06), khe hở với điểm thấp nhất dưới xe +0,34 → −0,06 m (đối chứng +0,01). Box khác s05f41 `pp_id` 876 và 500: khe hở 0,64 → 0,24 m và 0,51 → 0,11 m, hết cờ E2. Hoàn tác khi chỉ số xấu đi: bản lo6 xuất từ CVAT làm số điểm LiDAR trong box Car giảm từ 60 về 0 (tọa độ bị xoay −90°), nên nhóm bỏ bản đó. Cũng không dùng `suggest_dz −0.52` của script vì làm khe hở thành −0,17 m, tức box chìm xuống đất.
 
 ### Câu 3
 
 Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?
 
-**Trả lời:** <tự trả lời theo quy tắc thiếu mẫu T6; nêu quyết định, tệp và trường cần ghi>
+**Trả lời:** Xem hết cả 7 box, chọn **Hold** cho lô đó và giữ Hold đến lúc nộp. Lệnh rút mẫu tự bù phần thiếu từ lô khác cho đủ 60 box. Ghi lý do vào trường `qc_shortfall` của lô trong `ket-qua/diagnosis.json`, ví dụ `"qc_shortfall": "Còn 7 box trong bán kính 50 m sau sửa"`, điền `root_cause` vì là Hold, và ghi seed cùng lý do vào `ket-qua/decision.md`.
 
 ## 7. Nguồn và tự soát trước nộp
 
 Nguồn: [Phiếu cá nhân](../../ngay-25/phieu-ca-nhan.md), [Lab](../../ngay-25/lab-25.md), [Quy định](../../RULES.md), [Nộp bài](../../SUBMISSION.md).
 
-- [ ] Điền thông tin; đổi tên tệp đúng MSSV trong TEAM.
+- [x] Điền thông tin; đổi tên tệp đúng MSSV trong TEAM.
 - [ ] Có số đo và nguồn cho kết luận; không ghi kết quả dự kiến thành kết quả đã làm.
 - [ ] Có T1, đủ 3 vòng, tự đối chiếu sau T7 và 3 câu exit ticket.
 - [ ] Log và QC dùng `P2`; số lượt cá nhân khớp nhật ký.
