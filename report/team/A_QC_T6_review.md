@@ -4,7 +4,7 @@
 
 Kiểm 12 box theo phân công D/P4: dòng dữ liệu 12–13 của lo2 và 51–60 của lo6, không tính tiêu đề. Mẫu tái lập bằng seed `NhomTop1IT` khớp cả 12 định danh đã giao. Dùng `data/lo2/prelabel.json` và `ket-qua/lo6_fixed.json` đủ 192 box do B khôi phục với dz −0,40 m; không dùng Job 76 cũ đã bị thay đổi/xóa box.
 
-Khi thực hiện, `ket-qua/qc.csv` chưa có ở workspace hoặc origin/main sau fetch. Bảng dưới là kết quả chờ ghép vào bản chính của D, **chưa tính là 12 dòng đã hoàn tất trong qc.csv**. Không tạo đè mẫu QC chung hoặc tự thay SHA của D. Nếu bản chính có SHA khác, phải kiểm lại đúng phiên bản trước khi chép kết quả.
+Đã nhận [qc.csv chính của D](../../ket-qua/qc.csv), đối chiếu đủ khóa mẫu và SHA với phiên bản đã kiểm, rồi ghép kết quả vào đúng **12 dòng dữ liệu: 12–13 và 51–60**. Chỉ thay reviewer/code/level/note; giữ nguyên 5 cột đầu, toàn bộ lot_sha256 và 48 dòng của người khác. Cả 12 dòng P1 hợp lệ theo hợp đồng QC và khớp phiên bản hình học cuối.
 
 Việc kiểm được trợ lý thực hiện theo yêu cầu P1 trên số liệu box, góc XY/XZ cục bộ của LiDAR và ảnh camera liên quan; ảnh/đồ thị chỉ lưu local/, không commit. Camera dùng phép chiếu theo calib.json và hệ tọa độ native của dữ liệu; không áp thêm phép xoay VF→KITTI. Bản chiếu thử với phép xoay bổ sung không được dùng làm bằng chứng chấm.
 
@@ -15,7 +15,7 @@ SHA dưới đây được tính bằng hợp đồng QC của repo: SHA-256 c�
 - `lo2`: `95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6`.
 - `lo6`: `2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d`.
 
-## Kết quả đề nghị ghép vào 4 cột cuối
+## Kết quả đã ghi vào 4 cột cuối của qc.csv
 
 Mức lỗi dựa trên mức ảnh hưởng của từng box; một dòng chỉ ghi mã lỗi chính. Code OK chỉ phản ánh phần quan sát được trong lần kiểm, không chứng nhận mọi loại lỗi đều được đo chính xác. Các trường hợp suy luận box ma từ camera được ghi đủ giới hạn để D có thể đối chiếu lại.
 

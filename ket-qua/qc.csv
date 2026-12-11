@@ -10,8 +10,8 @@ lo1,s03f49,p21,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011
 lo1,s05f39,p23,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
 lo1,s05f39,p24,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
 lo1,s05f39,p26,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,,,,
-lo2,s01f44,p23,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p24,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
+lo2,s01f44,p23,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E7,chinh,"cam07: có người đi xe đạp; góc XY cục bộ cho thấy cụm điểm thân/người lệch sang cạnh +Y, phần lớn cụm nằm ngoài cạnh rộng +0,341 m; cần dịch tâm ngang khoảng 0,4 m. Có 85 điểm trong box; không kết luận box ma."
+lo2,s01f44,p24,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E3,nhe,"cam01: xe sedan trắng có thật, đuôi hướng về cảm biến; dài/rộng/cao 4,105/1,577/1,618 m. Rộng 1,577 m dưới khoảng Car 1,7–2,1 m của Bảng 4.3; 22 điểm, phần thân bị xe trước che. Không gán E6 vì ít điểm."
 lo2,s01f44,p25,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
 lo2,s01f44,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
 lo2,s02f22,p18,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
@@ -49,13 +49,13 @@ lo5,s04f13,p13,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123
 lo5,s04f13,p22,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
 lo5,s04f58,p2,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
 lo5,s05f19,p8,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo6,s01f43,p15,Cyclist,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s01f43,p24,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s01f56,p7,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s01f56,p11,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s01f56,p26,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s03f57,p38,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s04f47,p1,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s04f47,p9,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s05f41,p1,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
-lo6,s05f41,p11,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,,,,
+lo6,s01f43,p15,Cyclist,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,E6,chinh,"pp_id 780; cam05 tại tâm chiếu chỉ thấy sedan xanh, không thấy người/xe đạp tương ứng. Cụm điểm nhỏ trên thân xe bị gán Cyclist 1,799x0,677x1,759 m; đáy -0,900 m, cao hơn vòng đất 0,967 m. Ghi nhận Cyclist giả trên vật khác, cần D đối chiếu lại nếu có góc camera bổ sung."
+lo6,s01f43,p24,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,E2,chinh,"pp_id 888; cam01 có xe thật phía trước bị che một phần. Góc XZ: đáy -1,137 m cắt phần thấp của cụm điểm xe; các điểm cùng mặt xe xuống khoảng -1,5 m, chênh trên 0,3 m. ground_z không đủ tin cậy nên không dùng riêng cờ script để chấm."
+lo6,s01f56,p7,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,E3,nhe,"pp_id 852; cam09 sedan bạc phía sau có thật; 1433 điểm. Kích thước 3,981x1,780x1,382 m, cao 1,382 m dưới cận 1,4 m Bảng 4.3 khoảng 0,018 m; lỗi nhỏ. Đáy cách vòng đất 0,224 m, không gán E2."
+lo6,s01f56,p11,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,OK,,"pp_id 573; cam01 sedan trắng có thật, thấy đuôi; dài/rộng/cao 4,608/1,765/1,459 m. Góc XY/XZ bao được bề mặt xe nhìn thấy; đáy sát dải điểm đường. Không thấy lệch lớn ở phần quan sát được."
+lo6,s01f56,p26,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,OK,,"pp_id 837; cam01 có xe thật phía trước, phần lớn thân bị che. Kích thước 4,092/1,792/1,697 m hợp lý; cụm điểm mặt xe ở mép sau box, không dùng tâm cụm điểm bị che làm chuẩn để gán E7."
+lo6,s03f57,p38,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,E6,chinh,"pp_id 554; cam09 tại tâm chiếu là dải phân cách/bụi cây cạnh xe buýt, không thấy Car tương ứng. LiDAR chỉ có cụm điểm thấp ở một góc footprint; 39 điểm không đủ chứng minh xe thật. Ghi box ma trên cấu trúc tĩnh."
+lo6,s04f47,p1,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,E2,chinh,"pp_id 875; cam01 sedan đỏ có thật. Góc XZ cho thấy đáy -1,261 m cao hơn dải đường quanh -1,79 m khoảng 0,53 m, phần điểm thấp ở mép xe dưới đáy box. Không sửa thêm toàn lo6 chỉ từ box lẻ này."
+lo6,s04f47,p9,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,OK,,"pp_id 364; cam09 sedan có thật ở làn phía sau; 132 điểm. Kích thước 4,671/1,812/1,844 m trong Bảng 4.3, đáy -1,765 m so với vòng đất -1,840 m (0,076 m). Box bao được phần xe nhìn thấy."
+lo6,s05f41,p1,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,E3,nhe,"pp_id 876; cam06 taxi bạc có thật, 2872 điểm. Kích thước 4,155/1,675/1,361 m: rộng dưới 1,7 m và cao dưới 1,4 m; góc XZ có điểm phần nóc trên mặt trên box. Không gán E6 hoặc lỗi cả lô."
+lo6,s05f41,p11,Car,2ceaf1a04f8fc028f6586c2658ab15616491688d2ddb04ae3d71878199130c9d,P1,E6,chinh,"pp_id 698; cam09 tâm chiếu ở làn đường trống cạnh xe buýt; không thấy xe con tương ứng. Chỉ 10 điểm trong box, đa số điểm thấp thuộc mặt đường, không tạo bề mặt thân xe trong góc XY/XZ. Ít điểm đi kèm bằng chứng camera, không chỉ dựa rule_points."
