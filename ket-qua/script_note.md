@@ -7,6 +7,8 @@ python src/batch_checks.py data --out ket-qua/batch_report.json --flags ket-qua/
 python src/batch_checks.py data --fixed ket-qua --out ket-qua/batch_report_sau_sua.json
 ```
 
+Xác minh một lô sau sửa (vòng 3), so với lô gốc và các lô đối chứng: `python scripts/verify_fix.py lo<n>`. Script chỉ đọc `data/` và `ket-qua/`, không ghi tệp nào.
+
 Mọi quy tắc cấp lô tính **theo từng class trong từng lô**, chỉ xét box trong bán kính ngang 50 m, và bỏ qua class có dưới 5 box (`MIN_N`). Lô không bị cờ vẫn ghi đủ số đo của mọi quy tắc trong `evidence`, để vòng 1 đọc được vì sao lô qua.
 
 ## 1. Quy tắc đo cả batch bắt được gì, với ngưỡng nào
