@@ -1,50 +1,85 @@
 # TEAM · Day 25
 
-- Mã nhóm:
-- Lớp:
-
-Mỗi người có một mã vai `P1` … `P5`; dùng đúng mã này trong mọi nhật ký. T4 có 3 vòng, sau mỗi vòng lô chuyển sang người kế tiếp, nên mỗi lô qua 3 người. `lo1` … `lo6` trong bảng là 6 lô; số lô trong ô là lô bạn phụ trách ở vòng đó.
+- Mã nhóm: <điền>
+- Lớp / level: <theo Coach>
+- Máy chung giữ đủ 6 lô: <điền>
+- URL fork: <điền>
 
 ## Thành viên
 
-Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu cột này với tên tệp báo cáo cá nhân.
+A–E là ký hiệu tạm: A = P1, B = P2, C = P3, D = P4, E = P5. Dùng P1–P5 trong nhật ký, QC và mô tả lỗi. Điền MSSV và họ tên trước khi khóa bài; giữ nguyên cột MSSV.
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| <MSSV_A> | <Họ tên A> | P1 | A: T1, kế hoạch và điều phối chuyên môn |
+| <MSSV_B> | <Họ tên B> | P2 | B: Script đo cả lô và hỗ trợ sửa |
+| <MSSV_C> | <Họ tên C> | P3 | C: Nhật ký, ngân sách và báo cáo lỗi model |
+| <MSSV_D> | <Họ tên D> | P4 | D: QC và quyết định cho 6 lô |
+| <MSSV_E> | <Họ tên E> | P5 | E: Tiến độ, báo cáo chung, slide và bài nộp |
 
-## Chia vòng
+## Chia vòng T4 — theo bảng nhóm 5 người của đề
 
-**Nhóm 3 người**
-
-| Vòng | P1 | P2 | P3 |
-| --- | --- | --- | --- |
-| 1 · Đọc báo cáo script | lo1, lo2 | lo3, lo4 | lo5, lo6 |
-| 2 · Mở box và sửa | lo5, lo6 | lo1, lo2 | lo3, lo4 |
-| 3 · Xác minh sau sửa | lo3, lo4 | lo5, lo6 | lo1, lo2 |
-
-**Nhóm 4 người**
-
-| Vòng | P1 | P2 | P3 | P4 |
-| --- | --- | --- | --- | --- |
-| 1 · Đọc báo cáo script | lo1, lo2 | lo3, lo4 | lo5 | lo6 |
-| 2 · Mở box và sửa | lo6 | lo1, lo2 | lo3, lo4 | lo5 |
-| 3 · Xác minh sau sửa | lo5 | lo6 | lo1, lo2 | lo3, lo4 |
-
-**Nhóm 5 người**
-
-| Vòng | P1 | P2 | P3 | P4 | P5 |
+| Vòng | A / P1 | B / P2 | C / P3 | D / P4 | E / P5 |
 | --- | --- | --- | --- | --- | --- |
 | 1 · Đọc báo cáo script | lo1, lo2 | lo3 | lo4 | lo5 | lo6 |
 | 2 · Mở box và sửa | lo6 | lo1, lo2 | lo3 | lo4 | lo5 |
 | 3 · Xác minh sau sửa | lo5 | lo6 | lo1, lo2 | lo3 | lo4 |
 
-| Vai trò | Thành viên |
-| --- | --- |
-| Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | |
-| Phụ trách script: `batch_checks.py`, `fix_lot.py` | |
-| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | |
-| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | |
-| Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide | |
+Mỗi lô qua 3 người. Người đến lượt ngồi máy giữ task gốc; không tạo lại task gốc khi đổi vòng. Nếu cần xem bản sửa, dùng task trống riêng theo hướng dẫn lab. Người tổng hợp không làm thay phần ghi nhận của từng người.
 
-Làm lô nào thì ngồi máy giữ task của lô đó; máy chung giữ đủ 6 lô (xem [RULES](RULES.md)). Mỗi người ghi một quyết định mình đã đổi sau khi mở box, đưa vào slide 4.
+## Công việc, đầu ra và hạn bàn giao
+
+| Chặng / lịch lab | Chủ trì | Phối hợp | Đầu ra cần bàn giao |
+| --- | --- | --- | --- |
+| Chuẩn bị · 14:00–14:10 | E | Tất cả | TEAM đủ thông tin, phân máy/task, máy chung giữ 6 lô, kiểm tra môi trường |
+| T1 · 14:10–14:40 | A | B chạy cost; C ghi; D, E đối chiếu | prelabel_report.md: frame Day 24, 10 box đầu theo pp_id, giữ/sửa/xóa/thêm và ba phép cost |
+| T2 · 14:40–15:00 | A | C cân ngân sách; cả nhóm duyệt | audit_plan.md: ≥ 3 giả thuyết bác bỏ được, chỉ số/ngưỡng, chọn mẫu, dừng, tổng 40 lượt; push trước 15:00 |
+| T3 · 15:00–15:50 | B | A đối chiếu quy tắc; D kiểm đầu ra | src/batch_checks.py, batch_report.json đủ 6 lô, script_note.md, flags.csv nếu xuất |
+| T4 · 15:50–16:45 | Theo bảng vòng | B hỗ trợ sửa; C tổng hợp log | audit_log.csv, fix_log.csv, JSON lô đã sửa, batch_report_sau_sua.json; tổng opened=Y ≤ 40 |
+| T5 · 16:45–17:10 | C | Mỗi người cung cấp bằng chứng | model_defect_report.md, ≥ 3 tickets/TK-*.md; bảng class × khoảng cách × lô, đối chiếu ≥ 2 điểm yếu Day 24 |
+| T6 · 17:10–17:25 | D | Tất cả chia mẫu xem; A duyệt căn cứ | qc.csv, decision.md, diagnosis.json đủ 6 lô; seed, SHA, số mẫu, nguyên nhân gốc khi cần |
+| Khóa · 17:25 | E | D kiểm tra; cả nhóm xác nhận | Stage đúng tệp, checkpoint lock đạt, commit và push tag lock-d25 |
+| T7–T8 · 17:25–18:00 | E | Tất cả | present.pdf 5 slide, báo cáo chung, 5 báo cáo cá nhân; verdict_revised.json nếu đổi quyết định |
+| Nộp sau phản biện | E tổng hợp Git | Mỗi người tự nộp LMS | Checkpoint submit đạt, push submit-d25; từng người nộp URL fork bằng tài khoản cá nhân |
+
+Đầu ra ở bảng trên thuộc `ket-qua/`, trừ code thuộc `src/` và báo cáo thuộc `report/team/`. Chỉ nộp `src/fix_lot.py` nếu đã chỉnh công cụ sửa từ `scripts/fix_lot.py`.
+
+## Ngân sách 40 lượt soi đề xuất
+
+Đây là phân bổ ban đầu, chưa phải lượt đã dùng. A và C điều chỉnh theo counts trước khi push kế hoạch. T2 chỉ xem số box theo class và danh sách frame. Sau hạn, giữ kế hoạch gốc và ghi thay đổi có giờ/lý do.
+
+| Lô | T1 thuộc 6 lô | Vòng 2 | Vòng 3 | Dự phòng | Tổng |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| lo1 | 0 | 3 | 2 | 2 | 7 |
+| lo2 | 0 | 3 | 2 | 2 | 7 |
+| lo3 | 0 | 3 | 2 | 2 | 7 |
+| lo4 | 0 | 3 | 2 | 2 | 7 |
+| lo5 | 0 | 3 | 2 | 1 | 6 |
+| lo6 | 0 | 3 | 2 | 1 | 6 |
+| **Cộng** | **0** | **18** | **12** | **10** | **40** |
+
+T1 dùng frame Day 24 nên dự kiến không tiêu ngân sách này. Nếu mở box thuộc 6 lô ở T1 hoặc vòng 1, ghi log và trừ phần còn lại trước khi mở tiếp. Khi nghi lỗi cả lô, mở thêm tối đa 3 box để xác nhận; sau sửa mở ít nhất 2 box khác để xác minh. Mọi lần mở lại ở T4 đều tính lượt. QC T6 tính riêng, không cộng vào 40.
+
+## Máy giữ task và bàn giao
+
+| Lô | Máy giữ task gốc | Task/job ID | Người nhận JSON trên máy chung |
+| --- | --- | --- | --- |
+| lo1 | <điền> | <điền> | <điền> |
+| lo2 | <điền> | <điền> | <điền> |
+| lo3 | <điền> | <điền> | <điền> |
+| lo4 | <điền> | <điền> | <điền> |
+| lo5 | <điền> | <điền> | <điền> |
+| lo6 | <điền> | <điền> | <điền> |
+
+- C nhận dòng log từ người thực hiện. B nhận JSON đã sửa về máy chung và chạy báo cáo trước khi D rút QC.
+- D rút QC từ tệp cuối: ≥ 60 box, ≥ 8 mỗi lô, bán kính ngang 50 m. Lô dưới 8 box hợp lệ: xem hết, Hold, ghi qc_shortfall; giữ Hold đến khi nộp.
+- Mỗi người ghi nhận T1 và 3 vòng trước T7, sau T7 tự đối chiếu và trả lời 3 câu exit ticket. Mỗi người ghi một quyết định đã đổi sau khi mở box để đưa vào slide 4; nếu chưa có, ghi đúng thực tế.
+- Slide: A slide 1; C slide 2; B slide 3; D slide 4 với ý kiến từng người; E slide 5 và xuất PDF.
+- Sau lock-d25, không sửa tệp đã khóa. Đổi quyết định sau phản biện ghi trong verdict_revised.json, giữ nguyên diagnosis.json đã khóa.
+- Fork và slide chỉ chứa nội dung được phép theo RULES; không đưa dữ liệu VF, ảnh camera/CVAT/BEV hoặc mật khẩu lên fork.
+
+## Mẫu báo cáo và nguồn
+
+Mẫu: [A](report/team/member_A.md), [B](report/team/member_B.md), [C](report/team/member_C.md), [D](report/team/member_D.md), [E](report/team/member_E.md), [báo cáo chung](report/team/group_report.md). Đổi tên từng báo cáo cá nhân thành `<MSSV>_<HoTen>.md`, cập nhật liên kết, giữ đúng một báo cáo cho mỗi MSSV trong TEAM.
+
+Nguồn: [README](README.md), [Lab T1–T8](ngay-25/lab-25.md), [Nộp bài](SUBMISSION.md), [Quy định](RULES.md), [Rubric](RUBRIC.md), [Phiếu cá nhân](ngay-25/phieu-ca-nhan.md).
