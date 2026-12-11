@@ -17,8 +17,8 @@ Chủ trì prelabel_report.md và audit_plan.md; phối hợp C cân 40 lượt;
 
 | Công việc | Tôi trực tiếp thực hiện | Kết quả / số liệu | Tệp, dòng log hoặc commit bằng chứng | Trạng thái |
 | --- | --- | --- | --- | --- |
-| Nhiệm vụ chuyên trách | <điền> | <điền> | <điền> | <điền> |
-| T1 · Frame Day 24 | <frame, thao tác> | <giữ/sửa/xóa/thêm, cost> | <prelabel_report.md / đầu ra cost> | <điền> |
+| Nhiệm vụ chuyên trách · T2 | Hoàn thiện audit_plan từ bản nháp C/P3, chạy counts, đối chiếu ngân sách và ghi thời điểm bổ sung thật | 4 giả thuyết bác bỏ được; bảng chỉ số, chọn mẫu, dừng, ngân sách 40; log ghi nhận 22/40 | [audit_plan.md](../../ket-qua/audit_plan.md) | Đủ cấu trúc checkpoint plan; bổ sung hồi cứu, không có bằng chứng push trước 15:00 |
+| T1 · Frame Day 24 | Pull lại và kiểm tra workspace cùng dự án Day24/Day14 trên máy; lập bảng dữ liệu cần bổ sung | Chưa xác định frame T1/v1 do Coach chỉ định, chưa có pre-label và bản sau sửa 10 box; chưa tính cost | [prelabel_report.md](../../ket-qua/prelabel_report.md) | Đã có báo cáo tiến độ; T1 chưa hoàn tất thực nghiệm |
 | T4 · Vòng 1: lo1 / Job 71 | Đối chiếu annotation CVAT với nguồn; phân tích starter theo class | 220 box tổng, 219 trong 50 m; nghi L-Z: Cyclist n=69, đáy trung vị -1,183 m, lệch +0,377 m; Pedestrian n=9, lệch +0,320 m | [Số liệu và bàn giao Job 71–72](A_job71_72_round1.md) | Xong phân tích vòng 1; chưa xác minh trực quan |
 | T4 · Vòng 1: lo2 / Job 72 | Đối chiếu annotation CVAT với nguồn; đọc giới hạn của starter | 145 box tổng, 114 trong 50 m; starter L-NONE; 21/114 box có ít nhất một cờ E2/E3/E6 | [Số liệu và bàn giao Job 71–72](A_job71_72_round1.md) | Xong phân tích vòng 1; chưa đủ kết luận lô đạt |
 | T4 · Vòng 2: lo6 | A xác nhận đã lưu CVAT; trợ lý xuất Job 76, chạy verify_fix.py và báo cáo tự động để B duyệt | Đã xuất lo6_fixed.json: 60 box/6 frame so với 192 box nguồn; còn cờ L-Z/L-YAW, Cyclist khe hở +0,48 m so với đối chứng −0,06 m; chưa xác nhận dz thực tế | [Báo cáo bàn giao vòng 2](A_lo6_round2_review.md), [bản xuất](../../ket-qua/lo6_fixed.json) | Bản xuất chờ B kiểm tra sai khác; chưa đạt tiêu chí tự động, chưa chốt bản cuối |

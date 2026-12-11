@@ -26,6 +26,8 @@ Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, s�
 
 ## 3. T1 — Mốc đối chiếu frame Day 24
 
+Trạng thái bổ sung của A/P1: đã có [prelabel_report.md](../../ket-qua/prelabel_report.md) ghi nguồn đã tìm và dữ liệu còn thiếu; chưa có phép đo T1 hợp lệ. Không coi tệp tồn tại là T1 đã hoàn tất. Kế hoạch [audit_plan.md](../../ket-qua/audit_plan.md) đã hoàn thiện từ bản nháp C và counts thực tế, ghi rõ bổ sung hồi cứu sau khi biết kết quả; chưa có bằng chứng push trước 15:00.
+
 - Frame, bản v1 do Coach chỉ định và nguồn pre-label: <điền>.
 - Thao tác trên 10 box đầu theo pp_id; ghi vật thật bị bỏ sót.
 
