@@ -18,8 +18,8 @@ Rút mẫu QC từ tệp cuối bằng seed mã nhóm, chia mẫu cho cả nhóm
 | --- | --- | --- | --- | --- |
 | Nhiệm vụ chuyên trách | <điền> | <điền> | <điền> | <điền> |
 | T1 · Frame Day 24 | <frame, thao tác> | <giữ/sửa/xóa/thêm, cost> | <prelabel_report.md / đầu ra cost> | <điền> |
-| T4 · Vòng 1: lo5 | <phân tích báo cáo> | <class, cỡ mẫu, chỉ số, tham chiếu> | <batch_report.json: lô/class/quy tắc> | <điền> |
-| T4 · Vòng 2: lo4 | <mở box / sửa / giữ> | <tham số, phạm vi, số box> | <audit_log.csv, fix_log.csv> | <điền> |
+| T4 · Vòng 1: lo5 | Đọc `batch_report.json`, `flags.csv`, `B_bang_class_khoang_cach.md` (0 lượt soi), bàn giao E | Car (n=123) & Cyclist (n=49) sạch (0% E3, đáy +0,14/+0,03 m); 2 cờ `L-Z` (+0,494 m) & `L-SIZE` (dài 0,98 m, 20% trong bảng) chỉ ở Pedestrian n=10 (20–50 m đáy -0,01/+0,04 m) → giả thuyết cờ yếu/nhầm, cần E soi Ped + camera Car | `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `report/team/D_job75_round1.md` | Hoàn thành |
+| T4 · Vòng 2: lo4 | Mở 3 box `Car` ở 3 frame trong Job 74 (`s02f06/p12` `pp_id 726`, `s03f52/p15` `pp_id 31`, `s04f07/p20` `pp_id 238`), xác nhận `L-SIZE` trên `Car`; phối hợp P2 xuất `lo4_fixed.json` (`--class Car --scale-l/w/h 1.18 --keep-base`) | Cả 3 box nhỏ hơn thân xe cả 3 chiều (`3,35×1,62×1,17→3,96×1,91×1,38`; `3,55×1,55×1,28→4,19×1,82×1,51`; `3,86×1,56×1,37→4,55×1,84×1,62` m), hướng camera 3/3 đúng; toàn lô Car n=135 từ `0%` → `65%` Bảng 4.3, `E3` `48→1`, hết cờ `L-SIZE` | `ket-qua/audit_log.csv` (3 lượt `P4`), `ket-qua/fix_log.csv`, `ket-qua/lo4_fixed.json`, `ket-qua/batch_report_sau_sua.json` | Hoàn thành (P5 đã xác minh V3 → giữ) |
 | T4 · Vòng 3: lo3 | <xác minh> | <trước/sau, box khác> | <log, batch_report_sau_sua.json> | <điền> |
 | T6 · QC phần được giao | <lô, tệp cuối, số box> | <OK, E1–E8, mức lỗi> | <qc.csv: dòng tôi xem> | <điền> |
 | T7–T8 · Phản biện | <câu hỏi/trả lời, slide> | <số liệu dẫn chứng> | <present.pdf / verdict_revised.json nếu có> | <điền> |
@@ -33,8 +33,8 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 | Phần | Kết luận của tôi | Dấu hiệu / số đo / frame / box | Cần xem thêm hoặc làm tiếp |
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | <điền> | <điền> | <điền> |
-| Vòng 1 · lo5 | <giả thuyết L-* hoặc chưa đủ bằng chứng> | <class, n, chỉ số, so sánh> | <điền> |
-| Vòng 2 · lo4 | <giữ/sửa, lý do> | <frame, pp_id, phép sửa> | <điền> |
+| Vòng 1 · lo5 | Nghi cảnh báo nhầm (`L-NONE`), chưa loại trừ `L-YAW` 180° trên Car | Ped n=10: `base-ground` +0,494 m (nhưng 20–35 m: -0,01 m, 35–50 m: +0,04 m), dài 0,98 m (>0,90 m nhẹ); Car n=123 & Cyclist n=49 bình thường | E mở 2 Ped (`s01f18/p21`, `s02f33/p4`) + camera ≥ 2 Car kiểm đầu–đuôi |
+| Vòng 2 · lo4 | Xác nhận lỗi cả lô `L-SIZE` trên `Car` (3/3 box nhỏ hơn thân xe cả L/W/H; 3/3 đúng hướng camera) → giữ bản sửa `lo4_fixed.json` (`--class Car --scale-l/w/h 1.18 --keep-base`) | `s02f06/p12` (`pp_id 726`: 3,35×1,62×1,17→3,96×1,91×1,38), `s03f52/p15` (`pp_id 31`: 3,55×1,55×1,28→4,19×1,82×1,51), `s04f07/p20` (`pp_id 238`: 3,86×1,56×1,37→4,55×1,84×1,62); toàn lô Car n=135: 0%→65% Bảng 4.3, E3 48→1 | P5 đã xác minh V3 (`s04f07/p6`, `s04f27/p7`) → giữ; sẵn sàng rút QC T6 |
 | Vòng 3 · lo3 | <giữ/hoàn tác, lý do> | <số trước/sau, box khác> | <điền> |
 | Cảnh báo script tôi cho là nhầm | <điền hoặc chưa xác định> | <quy tắc, số đo, đối chứng> | <cách xác minh> |
 | Box tôi định giữ nhưng sau đó phải sửa | <điền hoặc chưa gặp> | <frame, pp_id, lỗi, bằng chứng> | <điền> |
@@ -49,7 +49,7 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 - Chỉ số trước → sau, so với lô khác hoặc tham chiếu: <điền>
 - Xác minh trên box khác: <ít nhất 2 box khác nếu đã sửa; frame/pp_id, kết quả, dòng audit_log>
 - Giữ hay hoàn tác, lý do: <điền>
-- Lượt soi tôi đã dùng trong ngân sách 40: <đếm opened=Y của P4; không cộng QC T6>
+- Lượt soi tôi đã dùng trong ngân sách 40: `3` lượt (Vòng 2 `lo4`: `s02f06/p12` `pp_id 726`, `s03f52/p15` `pp_id 31`, `s04f07/p20` `pp_id 238`; chưa cộng Vòng 3 `lo3`, không cộng QC T6)
 
 ## 5. Tự đối chiếu sau T7 và phản biện
 
