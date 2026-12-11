@@ -21,7 +21,7 @@ Các số trên là **kết quả B cung cấp**, chưa phải kết quả A/P1 
 | Người | Việc cần làm | Đầu ra / bằng chứng |
 | --- | --- | --- |
 | A / P1 | Xác nhận lỗi theo kế hoạch và ngân sách; tạo bản sửa từ `data/lo6/prelabel.json` bằng dz = −0,40 m; chạy lại báo cáo; ghi nhật ký đúng phần thực hiện | `ket-qua/lo6_fixed.json`, dòng lo6 trong `fix_log.csv`, `batch_report_sau_sua.json`, `audit_log.csv` cho các lần mở thật |
-| B / P2 | Nhận bản sửa; chạy script xác minh B đang giữ; đối chiếu số đo và mở ít nhất 2 box khác ở vòng 3 | Kết quả xác minh, frame/box, số trước/sau, lý do giữ hoặc hoàn tác; log P2 |
+| B / P2 | Nhận bản sửa; chạy `python scripts/verify_fix.py lo6`; đối chiếu số đo và mở ít nhất 2 box khác ở vòng 3 | Kết quả xác minh, frame/box, số trước/sau, lý do giữ hoặc hoàn tác; log P2 |
 | E / P5 | Đồng nhất hướng dẫn lo6, tổng hợp trạng thái và số liệu vào báo cáo/slide sau khi có bằng chứng | Dùng cùng tham số −0,40 m; phân biệt “đã thống nhất phương án”, “đã tạo bản sửa”, “đã xác minh” |
 | D / P4 | QC và quyết định sau khi có tệp cuối ổn định | QC đúng SHA phiên bản cuối; quyết định dựa trên số liệu, không kết luận trước |
 
@@ -35,7 +35,13 @@ python src/batch_checks.py data --fixed ket-qua --out ket-qua/batch_report_sau_s
 
 Không lấy bản đã dịch Z làm đầu vào để tránh cộng dồn phép sửa. Khi có đầy đủ bản sửa, nhật ký và kết quả chạy lại, A commit/push các tệp bàn giao; B pull rồi xác minh. B cần giữ kết quả xác minh cùng phiên bản JSON đã nhận.
 
-`local/verify_lo6.py` chưa có trên máy A tại thời điểm soạn ghi chú. Thư mục local/ bị Git bỏ qua: E nhắc B chạy trên máy có script; nếu cần chia sẻ công cụ cho nhóm, đưa bản không chứa dữ liệu/mật khẩu vào scripts/ và ghi cách chạy.
+**Cập nhật sau kiểm tra:** B đã đưa công cụ dùng chung lên Git tại [scripts/verify_fix.py](../../scripts/verify_fix.py), commit `58d8826`, thay cho `local/verify_lo6.py`. Sau khi có `ket-qua/lo6_fixed.json`, chạy:
+
+```powershell
+python scripts/verify_fix.py lo6
+```
+
+Công cụ chỉ đọc dữ liệu, in số trước/sau và đối chứng, đề xuất 2 box chưa có trong audit_log để mở xác minh; không tự ghi log hoặc chứng nhận đã kiểm trực quan. Công cụ tự chọn lô đối chứng không có tệp sửa và không bị cờ trong batch_report.json; cần ghi lại danh sách thực tế mà lệnh in ra, không mặc định luôn có đủ lo2, lo3, lo5.
 
 ## Câu cập nhật để E dùng trong báo cáo hoặc slide
 
