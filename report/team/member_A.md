@@ -20,7 +20,7 @@ Chủ trì prelabel_report.md và audit_plan.md; phối hợp C cân 40 lượt;
 | T1 · Frame Day 24 | <frame, thao tác> | <giữ/sửa/xóa/thêm, cost> | <prelabel_report.md / đầu ra cost> | <điền> |
 | T4 · Vòng 1: lo1 / Job 71 | Đối chiếu annotation CVAT với nguồn; phân tích starter theo class | 220 box tổng, 219 trong 50 m; nghi L-Z: Cyclist n=69, đáy trung vị -1,183 m, lệch +0,377 m; Pedestrian n=9, lệch +0,320 m | [Số liệu và bàn giao Job 71–72](A_job71_72_round1.md) | Xong phân tích vòng 1; chưa xác minh trực quan |
 | T4 · Vòng 1: lo2 / Job 72 | Đối chiếu annotation CVAT với nguồn; đọc giới hạn của starter | 145 box tổng, 114 trong 50 m; starter L-NONE; 21/114 box có ít nhất một cờ E2/E3/E6 | [Số liệu và bàn giao Job 71–72](A_job71_72_round1.md) | Xong phân tích vòng 1; chưa đủ kết luận lô đạt |
-| T4 · Vòng 2: lo6 | <mở box / sửa / giữ> | <tham số, phạm vi, số box> | <audit_log.csv, fix_log.csv> | <điền> |
+| T4 · Vòng 2: lo6 | A xác nhận đã lưu CVAT; trợ lý xuất Job 76, chạy verify_fix.py và báo cáo tự động để B duyệt | Đã xuất lo6_fixed.json: 60 box/6 frame so với 192 box nguồn; còn cờ L-Z/L-YAW, Cyclist khe hở +0,48 m so với đối chứng −0,06 m; chưa xác nhận dz thực tế | [Báo cáo bàn giao vòng 2](A_lo6_round2_review.md), [bản xuất](../../ket-qua/lo6_fixed.json) | Bản xuất chờ B kiểm tra sai khác; chưa đạt tiêu chí tự động, chưa chốt bản cuối |
 | T4 · Vòng 3: lo5 | <xác minh> | <trước/sau, box khác> | <log, batch_report_sau_sua.json> | <điền> |
 | T6 · QC phần được giao | <lô, tệp cuối, số box> | <OK, E1–E8, mức lỗi> | <qc.csv: dòng tôi xem> | <điền> |
 | T7–T8 · Phản biện | <câu hỏi/trả lời, slide> | <số liệu dẫn chứng> | <present.pdf / verdict_revised.json nếu có> | <điền> |
@@ -36,7 +36,7 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 | T1 · Frame đo mốc đối chiếu | <điền> | <điền> | <điền> |
 | Vòng 1 · lo1 / Job 71 | Nghi L-Z theo class, chưa chốt lỗi cả lô | Cyclist: n=69, đáy -1,183 m so với -1,56 m; Pedestrian: n=9, đáy -1,140 m so với -1,46 m. Car chỉ lệch +0,113 m. Lo4 cũng có đáy Cyclist cao nên cần đối chứng địa hình | B/P2 xác minh mặt đất và góc nhìn bên; không dịch toàn lô cùng một dz khi chưa đủ bằng chứng |
 | Vòng 1 · lo2 / Job 72 | Starter không cảnh báo cấp lô; chưa đủ bằng chứng kết luận không có lỗi cả lô | Car n=61: đáy -1,753 m; Cyclist n=30: -1,442 m. Bus n=2 không đủ điều kiện n≥5. Script chưa có quy tắc L-YAW/L-SIZE/L-XY cấp lô | B/P2 kiểm cờ lẻ và phần script chưa bao phủ; dùng frame/shape ID trong bản bàn giao vì pp_id các ứng viên lo2 trống |
-| Vòng 2 · lo6 | <giữ/sửa, lý do> | <frame, pp_id, phép sửa> | <điền> |
+| Vòng 2 · lo6 | A báo đã hoàn thành; phương án dz = −0,40 m theo đối chứng của B | Chưa có lo6_fixed.json và log P1; API hiện trả 60 shape, chưa ghép được XY với nguồn | Xác định nơi lưu bản sửa, đối chiếu đủ frame/box, bổ sung log thật; B chạy verify_fix.py lo6 và mở ≥2 box khác |
 | Vòng 3 · lo5 | <giữ/hoàn tác, lý do> | <số trước/sau, box khác> | <điền> |
 | Cảnh báo script tôi cho là nhầm | <điền hoặc chưa xác định> | <quy tắc, số đo, đối chứng> | <cách xác minh> |
 | Box tôi định giữ nhưng sau đó phải sửa | <điền hoặc chưa gặp> | <frame, pp_id, lỗi, bằng chứng> | <điền> |
