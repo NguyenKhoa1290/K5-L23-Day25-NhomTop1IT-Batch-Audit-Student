@@ -35,7 +35,7 @@ python src/batch_checks.py data --fixed ket-qua --out ket-qua/batch_report_sau_s
 
 Không lấy bản đã dịch Z làm đầu vào để tránh cộng dồn phép sửa. Khi có đầy đủ bản sửa, nhật ký và kết quả chạy lại, A commit/push các tệp bàn giao; B pull rồi xác minh. B cần giữ kết quả xác minh cùng phiên bản JSON đã nhận.
 
-**Cập nhật sau kiểm tra:** B đã đưa công cụ dùng chung lên Git tại [scripts/verify_fix.py](../../scripts/verify_fix.py), commit `58d8826`, thay cho `local/verify_lo6.py`. Sau khi có `ket-qua/lo6_fixed.json`, chạy:
+**Cập nhật sau kiểm tra:** B đã đưa công cụ dùng chung lên Git tại [scripts/verify_fix.py](../../scripts/verify_fix.py), commit `aa2c28d`, thay cho `local/verify_lo6.py`. Sau khi có `ket-qua/lo6_fixed.json`, chạy:
 
 ```powershell
 python scripts/verify_fix.py lo6

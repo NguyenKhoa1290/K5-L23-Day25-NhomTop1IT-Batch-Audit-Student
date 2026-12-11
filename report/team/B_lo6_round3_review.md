@@ -1,6 +1,6 @@
 # B/P2 · Vòng 3 · Xác minh lo6 (Job 76)
 
-Ngày 11/12/2026. Kiểm `ket-qua/lo6_fixed.json` do P1 xuất từ CVAT (commit `e4e446e`), theo đề nghị trong [A_lo6_round2_review.md](A_lo6_round2_review.md). Công cụ: [`scripts/verify_fix.py`](../../scripts/verify_fix.py), ghép box theo `pp_id` với `data/lo6/prelabel.json`. Không tốn lượt soi.
+Ngày 11/12/2026. Kiểm `ket-qua/lo6_fixed.json` do P1 xuất từ CVAT (commit `7921a23`), theo đề nghị trong [A_lo6_round2_review.md](A_lo6_round2_review.md). Công cụ: [`scripts/verify_fix.py`](../../scripts/verify_fix.py), ghép box theo `pp_id` với `data/lo6/prelabel.json`. Không tốn lượt soi.
 
 ## 1. Kết luận
 
