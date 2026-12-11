@@ -1,0 +1,91 @@
+# Báo cáo cá nhân · Thành viên B / P2 · Day 25
+
+> Đã điền T3 và vòng 1–2 bằng số liệu thật ngày 11/12/2026. Phần chưa làm ghi “chưa kiểm”. Tên tệp đã khớp MSSV trong [TEAM.md](../../TEAM.md).
+
+## 1. Thông tin và nhiệm vụ
+
+- Họ và tên / MSSV: Phạm Văn Hùng / 2A202603161
+- Nhóm / lớp / level: <điền>
+- Mã vai trong log và QC: `P2`
+- Trách nhiệm chính: Script đo cả lô và hỗ trợ sửa.
+- Thời gian thực hiện: 11/12/2026
+
+Hoàn thiện src/batch_checks.py, chạy đủ 6 lô; ghi quy tắc/ngưỡng/giới hạn trong script_note.md; hỗ trợ tham số sửa theo số đo và chạy báo cáo trước/sau; chuẩn bị slide 3.
+
+## 2. Công việc thực tế và sản phẩm
+
+| Công việc | Tôi trực tiếp thực hiện | Kết quả / số liệu | Tệp, dòng log hoặc commit bằng chứng | Trạng thái |
+| --- | --- | --- | --- | --- |
+| Nhiệm vụ chuyên trách · T3 script | Viết `batch_rule_size` (L-SIZE), `batch_rule_center` (L-XY), `batch_rule_yaw` (L-YAW); đổi L-Z sang so với mặt đất cục bộ; lô L-NONE vẫn ghi số đo | Chạy 6 lô: lo1 L-XY, lo4 L-SIZE (Car x0,80–0,83), lo5 L-Z + L-SIZE (Pedestrian, n = 10), lo6 L-Z (Car +0,52 m); 516 cờ box. Kiểm trên 6 lô giả: bắt đủ 4 loại lỗi, 2 lô sạch không cờ | [batch_checks.py](../../src/batch_checks.py), [batch_report.json](../../ket-qua/batch_report.json), [script_note.md](../../ket-qua/script_note.md) | Xong |
+| T1 · Frame Day 24 | <frame, thao tác> | <giữ/sửa/xóa/thêm, cost> | <prelabel_report.md / đầu ra cost> | <điền> |
+| T4 · Vòng 1: lo3 | Đọc batch_report lo3, so với 5 lô còn lại | L-NONE. Car đáy − mặt đất +0,05 m (n = 130), size 0,91/0,96/0,96 so tham chiếu, lệch tâm 0,08 m. Dấu hiệu duy nhất: 41 % Cyclist ngược chiều Car gần nhất (7/17 cặp), các lô khác 0–37 % | batch_report.json mục lo3; script_note.md mục 3 | Xong; bàn giao P3 xem camera |
+| T4 · Vòng 2: lo1, lo2 | lo1: kiểm 3 Cyclist, đo độ dịch tối ưu, sửa cả lô. lo2: kiểm 2 box có cờ lẻ, không sửa | lo1: `--dx -0.35 --dy 0.35`, mọi class, 220 box; shift_cyclist 0,284 → 0,014 m, hết cờ L-XY. lo2: 1 E3 nhẹ, 1 OK | [audit_log.csv](../../ket-qua/audit_log.csv) 5 dòng P2, [fix_log.csv](../../ket-qua/fix_log.csv), [lo1_fixed.json](../../ket-qua/lo1_fixed.json), [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json) | Xong; chờ P3 xác minh |
+| T4 · Vòng 3: lo6 | chưa kiểm | chưa kiểm | — | Chờ P1 sửa lo6 |
+| T6 · QC phần được giao | <lô, tệp cuối, số box> | <OK, E1–E8, mức lỗi> | <qc.csv: dòng tôi xem> | <điền> |
+| T7–T8 · Phản biện | <câu hỏi/trả lời, slide> | <số liệu dẫn chứng> | <present.pdf / verdict_revised.json nếu có> | <điền> |
+
+Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số liệu từng lô. Nêu người phối hợp; chỉ ghi phần mình thực hiện.
+
+## 3. Phiếu ghi nhận trước T7
+
+Điền trong lúc làm, trước khi Coach công bố đáp án. Giữ lại nhận định ban đầu để đối chiếu sau T7.
+
+| Phần | Kết luận của tôi | Dấu hiệu / số đo / frame / box | Cần xem thêm hoặc làm tiếp |
+| --- | --- | --- | --- |
+| T1 · Frame đo mốc đối chiếu | chưa kiểm | — | Theo prelabel_report.md của P1 |
+| Vòng 1 · lo3 | Chưa đủ bằng chứng; nghi L-YAW Cyclist, mức yếu | 41 % Cyclist ngược Car gần nhất (7/17 cặp) so với 0–37 % ở lô khác; mọi chỉ số L-Z/L-SIZE/L-XY dưới ngưỡng | P3 xem camera pp_id 802 (s01f33) và 957 (s03f45); nếu đúng hướng thì giữ L-NONE |
+| Vòng 2 · lo1, lo2 | lo1 sửa L-XY cả lô; lo2 giữ nguyên | lo1: s01f29 pp_id 339, 46; s05f39 pp_id 676 lệch cùng hướng (+0,2…+0,4; −0,1…−0,3) m; dịch (−0,35; +0,35) làm số điểm trong box tăng (203 → 428) trong khi lô sạch giảm. lo2: shape #29487 cao 1,15 m (E3), #29551 OK | P3 xem trực quan ≥ 2 box khác của lo1; chưa xem ảnh camera |
+| Vòng 3 · lo6 | <giữ/hoàn tác, lý do> | <số trước/sau, box khác> | <điền> |
+| Cảnh báo script tôi cho là nhầm | L-Z Cyclist lo1 sau sửa (+0,31 m) | Đáy box − điểm thấp nhất dưới xe = −0,05 m, ngang lo2–lo5; chỉ lo6 lệch thật (+0,27 m) | Đo trực tiếp điểm trong footprint thay cho vòng mặt đất 0–4 m |
+| Box tôi định giữ nhưng sau đó phải sửa | Car lo1 | Ban đầu chỉ định sửa Cyclist vì script chỉ cờ Cyclist; thử dịch thì Car cũng tăng điểm x1,40 → sửa mọi class | Ghi vào slide 3 như chỗ script bỏ sót |
+
+## 4. Một quyết định có bằng chứng của tôi
+
+- Lô / class / frame / box: lo1 / mọi class / s01f29 p37, p13; s05f39 p23
+- Nhận định ban đầu và cơ sở: P1 nghi L-Z ở Cyclist/Pedestrian (đáy −1,183 m so với tham chiếu −1,56 m).
+- Bằng chứng mới, cỡ mẫu và nguồn: so với mặt đất cục bộ, Cyclist lo1 chỉ +0,21 m (bằng lo4); quy tắc L-XY thấy tâm Cyclist lệch 0,28 m, 95 % cùng hướng (n = 63).
+- Quyết định đã đổi sau khi mở box: từ L-Z (Cyclist) sang L-XY cả lô, sửa mọi class chứ không chỉ Cyclist.
+- Tham số sửa, phạm vi, đơn vị: dx −0,35 m, dy +0,35 m, 220 box, mọi class.
+- Chỉ số trước → sau, so với lô khác hoặc tham chiếu: shift_cyclist 0,284 → 0,014 m; cùng phép dịch ở lo2/lo3/lo5 làm số điểm trong box giảm còn 0,3–0,7 lần (đối chứng).
+- Xác minh trên box khác: s01f59 pp_id 447 (2639 → 3007 điểm), pp_id 198 (1198 → 1428 điểm), bằng số liệu; P3 xem trực quan ở vòng 3.
+- Giữ hay hoàn tác, lý do: giữ, vì hết cờ L-XY và số điểm trong box tăng ở box đã sửa lẫn box đối chứng.
+- Lượt soi tôi đã dùng trong ngân sách 40: 5 (lo1: 3, lo2: 2).
+
+## 5. Tự đối chiếu sau T7 và phản biện
+
+- Thông tin Coach công bố liên quan phần tôi làm: <điền>
+- Một điều tôi bỏ sót, đổi ý hoặc còn phân vân: <điền>
+- Vì sao bằng chứng ban đầu chưa đủ / vì sao giữ kết luận: <số và nguồn>
+- Phần đã kiểm và phần chưa kiểm: <điền>
+- Đóng góp cho phản biện và bài học áp dụng lần sau: <điền cụ thể>
+- Nếu dùng AI khi được Coach cho phép: <nội dung hỗ trợ và cách tự kiểm quy tắc; không đưa dữ liệu VF>
+
+## 6. Exit ticket — tự trả lời đủ 3 câu
+
+### Câu 1
+
+Lỗi cả lô của lô khác lỗi một box thế nào? Nêu một mã `L-*` và một số đo đủ để người khác xác minh kết luận của bạn.
+
+**Trả lời:** <phân biệt phạm vi lặp; nêu lô/class, mã L-*, cỡ mẫu, chỉ số, tham chiếu và nguồn thực tế>
+
+### Câu 2
+
+Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu một chỉ số trước và sau sửa, và cách xác minh trên box khác.
+
+**Trả lời:** <phép sửa, tham số; số trước/sau; frame/box khác đã xem; lý do giữ hoặc hoàn tác>
+
+### Câu 3
+
+Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?
+
+**Trả lời:** <tự trả lời theo quy tắc thiếu mẫu T6; nêu quyết định, tệp và trường cần ghi>
+
+## 7. Nguồn và tự soát trước nộp
+
+Nguồn: [Phiếu cá nhân](../../ngay-25/phieu-ca-nhan.md), [Lab](../../ngay-25/lab-25.md), [Quy định](../../RULES.md), [Nộp bài](../../SUBMISSION.md).
+
+- [ ] Điền thông tin; đổi tên tệp đúng MSSV trong TEAM.
+- [ ] Có số đo và nguồn cho kết luận; không ghi kết quả dự kiến thành kết quả đã làm.
+- [ ] Có T1, đủ 3 vòng, tự đối chiếu sau T7 và 3 câu exit ticket.
+- [ ] Log và QC dùng `P2`; số lượt cá nhân khớp nhật ký.
+- [ ] Không chèn ảnh/dữ liệu VF hoặc mật khẩu vào báo cáo.
