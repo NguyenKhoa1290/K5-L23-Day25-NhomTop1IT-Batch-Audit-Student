@@ -17,10 +17,10 @@ Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, s�
 | Thành viên / vai | Phụ trách | Sản phẩm thực tế / commit | Báo cáo cá nhân |
 | --- | --- | --- | --- |
 | A / P1 | T1, kế hoạch và điều phối chuyên môn | Vòng 1 `lo1`–`lo2` ([A_job71_72_round1.md](A_job71_72_round1.md)); *chờ T1, T2, T4–T8* | [Mẫu A](member_A.md) |
-| B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất: `src/batch_checks.py`, `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/script_note.md` (`9c52b50`); *chờ T4–T8* | [B](2A202603161_PhamVanHung.md) |
-| C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | *chờ T2, T4–T5* | [Mẫu C](member_C.md) |
-| D / P4 | QC và quyết định cho 6 lô | *chờ T4, T6* | [Mẫu D](member_D.md) |
-| E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Cập nhật `TEAM.md`, Vòng 1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), khung `group_report.md` (T3); *chờ Vòng 2 `lo5`, Vòng 3 `lo4`, T6–T8* | [Mẫu E — Bùi Văn Thắng](member_E.md) |
+| B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất (`9c52b50`); Vòng 1 `lo3`, Vòng 2 `lo1` (`lo1_fixed.json`, `fix_log.csv`, `batch_report_sau_sua.json`) & `lo2` (`673e21e`); bảng T5 ([B_bang_class_khoang_cach.md](B_bang_class_khoang_cach.md)), nháp Slide 3 ([B_slide3_script.md](B_slide3_script.md)) (`5738845`); *chờ Vòng 3 `lo6`, T6–T8* | [B — Phạm Văn Hùng](2A202603161_PhamVanHung.md) |
+| C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | *chờ T2, Vòng 1 `lo4`, Vòng 2 `lo3`, Vòng 3 `lo1`–`lo2`, T5* | [Mẫu C](member_C.md) |
+| D / P4 | QC và quyết định cho 6 lô | *chờ Vòng 1 `lo5`, Vòng 2 `lo4`, Vòng 3 `lo3`, T6* | [Mẫu D](member_D.md) |
+| E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Cập nhật `TEAM.md`, Vòng 1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), Vòng 2 `lo5` (4 dòng `P5` trong `audit_log.csv`, chốt `L-NONE`), nháp Slide 5 ([E_slide5_lesson.md](E_slide5_lesson.md)); *chờ Vòng 3 `lo4`, T6–T8* | [Mẫu E — Bùi Văn Thắng](member_E.md) |
 
 Đổi tên mẫu cá nhân thành `<MSSV>_<HoTen>.md` và cập nhật liên kết trước nộp. Phân biệt người đọc script, người sửa và người xác minh theo TEAM.
 
@@ -79,12 +79,12 @@ Mã chẩn đoán: L-YAW / L-SIZE / L-Z / L-XY / L-OTHER / L-NONE. Nếu chưa �
 
 | Lô | Chẩn đoán ban đầu / class | Bằng chứng: n, số đo, so sánh | Phép sửa giữ lại / tham số / phạm vi | Chỉ số trước → sau | Box khác xác minh / reviewer | Tệp cuối |
 | --- | --- | --- | --- | --- | --- | --- |
-| lo1 | <điền> | <điền> | <điền hoặc không sửa> | <điền> | <điền> | <điền> |
-| lo2 | <điền> | <điền> | <điền hoặc không sửa> | <điền> | <điền> | <điền> |
-| lo3 | <điền> | <điền> | <điền hoặc không sửa> | <điền> | <điền> | <điền> |
-| lo4 | <điền> | <điền> | <điền hoặc không sửa> | <điền> | <điền> | <điền> |
-| lo5 | <điền> | <điền> | <điền hoặc không sửa> | <điền> | <điền> | <điền> |
-| lo6 | <điền> | <điền> | <điền hoặc không sửa> | <điền> | <điền> | <điền> |
+| lo1 | `L-XY` / mọi class | Cyclist `n=63`, `shift 0,284 m`, `95%` đồng hướng; mở 3 box (`P2`: `s01f29/p37, p13`, `s05f39/p23`) xác nhận lệch cùng hướng | `fix_lot.py --dx -0.35 --dy 0.35`, mọi class, 220 box (`fix_log.csv`) | `shift_cyclist 0,284 → 0,014 m`; hết cờ `L-XY`; trung vị điểm/Cyclist `51 → ~89` | Số liệu `P2` trên `s01f59/p21, p15`; *chờ `P3` mở trực quan ≥ 2 box Vòng 3* | `lo1_fixed.json` |
+| lo2 | `L-NONE` | Script `L-NONE` (Car lệch `0,457 m` nhưng chỉ `54%` đồng hướng); mở 2 box (`P2`: `s01f05/p3` E3 nhẹ, `s02f22/p9` OK) | Không sửa | Giữ nguyên | Không áp sửa cả lô | *(gốc)* |
+| lo3 | *chờ `P3` Vòng 2* | Script `L-NONE`; dấu hiệu yếu `41%` Cyclist ngược Car (`7/17` cặp) | *chưa kiểm* | *chưa kiểm* | *chờ `P4` Vòng 3* | *chưa chốt* |
+| lo4 | `L-SIZE` (chờ `P4` Vòng 2) | Car `n=135`: `3,54 × 1,49 × 1,27 m` (`0,80/0,83/0,82×` chuẩn), `0%` trong Bảng 4.3 | *chờ `P4` Vòng 2* | *chưa kiểm* | *chờ `P5` Vòng 3* | *chưa chốt* |
+| lo5 | **`L-NONE`** (script báo nhầm `L-Z` & `L-SIZE` ở Pedestrian `n=10`) | Mở 4 box (`P5`, Job 75): 2 Pedestrian (`s01f18/p21`, `s01f40/p29`) là box ma `E6` (thân cây/cọc trên dải phân cách cao); 2 Car (`s01f18/p26`, `s02f33/p11`) đều `OK` đúng hướng 180° & sát đất; Car (`n=123`) & Cyclist (`n=49`) bình thường | Không sửa | Giữ nguyên (tránh hạ `dz -0,494 m` làm hỏng box thật) | Không áp sửa cả lô (tiết kiệm 2 lượt Vòng 3 cho `P1`) | *(gốc)* |
+| lo6 | `L-Z` (chờ `P1` Vòng 2) | Car `+0,518 m` (`n_ground=117`, `78%` E2), Cyclist `+0,555 m` (`n_ground=56`, `71%` E2), Pedestrian `+0,873 m` (`n=5`); `135 E2` trên 6/6 frame ([E_job76_round1.md](E_job76_round1.md)) | *chờ `P1` Vòng 2* | *chưa kiểm* | *chờ `P2` Vòng 3* | *chưa chốt* |
 
 Phép sửa thử bị hoàn tác và lý do bằng số: <điền hoặc không có>. Ghi đủ số box bị tác động, ≥ 2 box khác xác minh cho lô đã sửa. Nguồn: [fix_log.csv](../../ket-qua/fix_log.csv), [audit_log.csv](../../ket-qua/audit_log.csv), [báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json).
 

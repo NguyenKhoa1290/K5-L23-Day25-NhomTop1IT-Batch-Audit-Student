@@ -2,7 +2,7 @@
 
 > Bàn giao mới từ A/P1: phương án sửa lo6 là **dz = −0,40 m** (khoảng đối chiếu −0,35 đến −0,45 m), theo phân tích bổ sung của B. Gợi ý −0,52 đến −0,55 m ở dòng ghi nhận vòng 1 là nhận định lịch sử, đã được thay thế; chưa phải kết quả sửa. Xem [A bàn giao E](A_ban_giao_E_lo6.md). E dùng phương án mới khi tổng hợp báo cáo và slide, chờ A sửa và B xác minh trước khi ghi đạt.
 
-> Đang cập nhật theo tiến độ thực tế. Các phần chưa thực hiện ghi rõ “chưa kiểm”. Lưu ý trước khi nộp `submit-d25`: đổi tên tệp thành `<MSSV>_BuiVanThang.md` khớp cột MSSV trong [TEAM.md](../../TEAM.md) (xem lưu ý `labkit/git_gate.py` yêu cầu định dạng MSSV chỉ gồm chữ số `[0-9]+`).
+> Đang cập nhật theo tiến độ thực tế. Các phần chưa thực hiện ghi rõ “chưa kiểm”. Lưu ý trước khi nộp `submit-d25`: đổi tên tệp thành `<MSSV>_BuiVanThang.md` khớp cột MSSV trong [TEAM.md](../../TEAM.md) (cần xác nhận với Coach quy tắc regex `[0-9]+` trong `labkit/git_gate.py`).
 
 ## 1. Thông tin và nhiệm vụ
 
@@ -18,13 +18,13 @@ Nhắc giờ, chuyển vòng, ghi máy/task; tổng hợp `group_report.md` và 
 
 | Công việc | Tôi trực tiếp thực hiện | Kết quả / số liệu | Tệp, dòng log hoặc commit bằng chứng | Trạng thái |
 | --- | --- | --- | --- | --- |
-| Nhiệm vụ chuyên trách | Cập nhật thông tin nhóm/URL fork/thành viên E trong `TEAM.md`; rà soát checkpoint `labkit` (phát hiện thiếu `audit_plan.md` ở mốc `script` và ràng buộc regex MSSV `[0-9]+` trong `labkit/git_gate.py`); cập nhật phần T3 trong `group_report.md` | `TEAM.md` đã điền mã nhóm `NhomTop1IT`, URL fork và hàng P5; `group_report.md` đã điền mục 1, 2, 5 từ kết quả T3 thật | [TEAM.md](../../TEAM.md), [group_report.md](group_report.md) | Đang thực hiện (chờ đủ 4 MSSV còn lại và các mốc T4–T8) |
+| Nhiệm vụ chuyên trách | Cập nhật thông tin nhóm/URL fork/P5 trong `TEAM.md`; rà soát checkpoint `labkit`; tổng hợp phần đã có vào `group_report.md`; soạn nháp Slide 5 (`E_slide5_lesson.md`) | `TEAM.md` có thông tin nhóm, B và E; `group_report.md` đã điền T3 và phần T4 đã hoàn tất (`lo1`, `lo2`, `lo5`); có nháp Slide 5 không dùng ảnh VF | [TEAM.md](../../TEAM.md), [group_report.md](group_report.md), [E_slide5_lesson.md](E_slide5_lesson.md) | Đang thực hiện |
 | T1 · Frame Day 24 | Chưa đối chiếu vì chưa có `ket-qua/prelabel_report.md` | chưa kiểm | chưa có | Chưa kiểm |
-| T4 · Vòng 1: lo6 | Đọc báo cáo script (`batch_report.json`, `flags.csv`, `script_note.md`) cho `lo6` (Task 61 / Job 76), đối chứng 6 lô, tổng hợp phân bố cờ trên 6 frame và lập danh sách ứng viên bàn giao cho A/P1 ở Vòng 2 (**0 lượt soi `opened=Y`**) | Cờ mạnh `L-Z` trên mọi class đủ mẫu: Car `n=128` (`n_ground=117`), `base - ground = +0,518 m`, `share_e2 = 78%` (91/117); Cyclist `n=59` (`n_ground=56`), `+0,555 m`, `71%` (40/56); Pedestrian `n=5`, `+0,873 m`, `80%` (4/5). Tổng 143 cờ / 137 box trên cả 6/6 frame (`135 E2`, `8 E6`, `0 E3`). Gợi ý `dz ≈ -0,52` đến `-0,55 m` | [E_job76_round1.md](E_job76_round1.md), [batch_report.json](../../ket-qua/batch_report.json), [flags.csv](../../ket-qua/flags.csv) | Hoàn thành Vòng 1 |
-| T4 · Vòng 2: lo5 | Chuẩn bị dữ liệu đọc trước cho `lo5` (Job 75); chưa mở box vì chờ chốt `audit_plan.md` và bàn giao Vòng 1 từ D/P4 | chưa kiểm (trên script: 2 cờ yếu ở Pedestrian `n=10` là `L-Z +0,494 m` và `L-SIZE` dài `0,98 m`; Car `n=123` và Cyclist `n=49` bình thường; 74 cờ / 66 box) | chờ `audit_log.csv`, `fix_log.csv` | Chưa thực hiện |
-| T4 · Vòng 3: lo4 | Chưa thực hiện (chờ D/P4 hoàn tất Vòng 2 và có `lo4_fixed.json`) | chưa kiểm | chờ `audit_log.csv`, `batch_report_sau_sua.json` | Chưa thực hiện |
-| T6 · QC phần được giao | Chưa thực hiện (chờ D/P4 rút `ket-qua/qc.csv` sau khi sửa xong 6 lô) | chưa kiểm | chờ `ket-qua/qc.csv` | Chưa thực hiện |
-| T7–T8 · Phản biện | Chưa thực hiện | chưa kiểm | chờ `present.pdf` / `verdict_revised.json` nếu có | Chưa thực hiện |
+| T4 · Vòng 1: lo6 | Đọc báo cáo script (`batch_report.json`, `flags.csv`, `script_note.md`) cho `lo6` (Task 61 / Job 76), đối chứng 6 lô và lập danh sách ứng viên bàn giao A/P1 (**0 lượt soi**) | Cờ mạnh `L-Z` mọi class: Car `n=128` (`n_ground=117`), `base - ground = +0,518 m`, `78%` E2 (91/117); Cyclist `n=59` (`n_ground=56`), `+0,555 m`, `71%` E2 (40/56); Pedestrian `n=5`, `+0,873 m`, `80%` E2 (4/5). 143 cờ / 137 box trên 6/6 frame | [E_job76_round1.md](E_job76_round1.md), [batch_report.json](../../ket-qua/batch_report.json), [flags.csv](../../ket-qua/flags.csv) | Hoàn thành Vòng 1 |
+| T4 · Vòng 2: lo5 | Mở trực quan **4 box** trong CVAT Task 61 / Job 75 (3D Top/Side/Front + camera `cam01`/`cam07`/`cam08`) kiểm tra 2 cờ yếu ở Pedestrian (`n=10`) và hướng 180° của Car trên 3 frame (`s01f18`, `s01f40`, `s02f33`) | Kết luận **`L-NONE` (không sửa cả lô, giữ nguyên `data/lo5/prelabel.json`)**: 2 Pedestrian bị cờ (`s01f18/p21`, `s01f40/p29`) đều là **box ma (`E6`)** ôm thân cây/cọc trên dải phân cách cao; 2 Car (`s01f18/p26`, `s02f33/p11`) đều **`OK`** (đúng hướng đi cùng/ngược chiều, đáy sát đất). Tiết kiệm 2 lượt xác minh Vòng 3 cho A/P1 | [audit_log.csv](../../ket-qua/audit_log.csv) (4 dòng `P5`), [batch_report.json](../../ket-qua/batch_report.json) | Hoàn thành Vòng 2 |
+| T4 · Vòng 3: lo4 | Chưa thực hiện (chờ D/P4 hoàn tất Vòng 2 và có `lo4_fixed.json`) | chưa kiểm | chờ `lo4_fixed.json`, `batch_report_sau_sua.json` | Chờ D/P4 |
+| T6 · QC phần được giao | Chưa thực hiện (chờ D/P4 rút `ket-qua/qc.csv` sau khi sửa xong 6 lô) | chưa kiểm | chờ `ket-qua/qc.csv` | Chờ T6 |
+| T7–T8 · Phản biện | Đã soạn sẵn nháp Slide 5; chờ các slide 1, 2, 4 và phản biện sau T7 | nháp Slide 5 từ số liệu thật `lo1`, `lo2`, `lo5`, `lo6` | [E_slide5_lesson.md](E_slide5_lesson.md) | Đang chuẩn bị |
 
 Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số liệu từng lô. Nêu người phối hợp; chỉ ghi phần mình thực hiện.
 
@@ -35,32 +35,35 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 | Phần | Kết luận của tôi | Dấu hiệu / số đo / frame / box | Cần xem thêm hoặc làm tiếp |
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | chưa kiểm | chưa kiểm (chờ `prelabel_report.md` từ A/P1) | Đối chiếu số giữ/sửa/xóa/thêm và 3 phép `cost` khi A hoàn tất T1 |
-| Vòng 1 · lo6 | Giả thuyết mạnh **lỗi cả lô `L-Z`** (nâng cao toàn lô ~0,52–0,55 m) | `batch_report.json` (`batch_rule_base`): Car `median(base - ground) = +0,518 m` (`n_ground=117`, 78% E2), Cyclist `+0,555 m` (`n_ground=56`, 71% E2), Pedestrian `+0,873 m` (`n=5`, 80% E2); `flags.csv` có 135 cờ `E2` phủ đều cả 6/6 frame (`s01f43`–`s05f41`), vượt xa Car `lo2` (`+0,079 m`), `lo3` (`+0,049 m`), `lo5` (`+0,143 m`) | Bàn giao A/P1 mở ≤ 3 box ở Vòng 2 (`s01f43/p3` Car, `s03f57/p3` Cyclist, `s02f34/p7` Car) để xác nhận side view + ảnh camera 180°, thử `--dz` quanh `-0,52` đến `-0,55 m` |
-| Vòng 2 · lo5 | chưa kiểm (chờ bàn giao D/P4 và mở box Job 75) | Script báo cờ yếu `L-Z` (`+0,494 m`) & `L-SIZE` (dài `0,98 m`, 20% trong Bảng 4.3) chỉ ở Pedestrian (`n=10`); Car (`n=123`) & Cyclist (`n=49`) bình thường | Mở tối đa 3 box ở Job 75 (ưu tiên Pedestrian multi-flag `E2+E3`: `s01f18/p21`, `s02f33/p4`, `s05f19/p7` + ảnh camera Car) để xác định lỗi thật hay cảnh báo nhầm |
-| Vòng 3 · lo4 | chưa kiểm (chờ D/P4 sửa `lo4`) | Bản gốc `lo4` bị cờ mạnh `L-SIZE` ở Car (`n=135`, trung vị `3,54 × 1,49 × 1,27 m`, 0% trong Bảng 4.3) | Sau khi D sửa, đối chiếu `batch_report_sau_sua.json` và mở ≥ 2 box khác ở Job 74 để xác minh |
-| Cảnh báo script tôi cho là nhầm | Nghi cờ `L-SIZE` ở Pedestrian `lo5` là cảnh báo nhầm (chưa mở box xác nhận); ngoài ra bản starter từng báo nhầm `L-Z` ở `lo1` | `lo5` Pedestrian chỉ có `n=10`, trung vị dài `0,98 m` chỉ vượt nhẹ cận trên Bảng 4.3 (`0,90 m`), có 3 box dính `E3` (`s01f18/p21`, `s02f33/p4`, `s05f19/p7`); ở `lo1`, `script_note.md` chỉ ra Cyclist `+0,21 m` so với mặt đất cục bộ ngang `lo4`, không phải lỗi riêng `lo1` | Mở trực tiếp Pedestrian `lo5` ở Vòng 2 (Job 75) để kiểm chứng hình ảnh & LiDAR trước khi quyết định |
-| Box tôi định giữ nhưng sau đó phải sửa | chưa gặp (chưa thực hiện Vòng 2/3) | chưa kiểm | Cập nhật sau khi mở box thực tế ở Vòng 2 (`lo5`) hoặc Vòng 3 (`lo4`) |
+| Vòng 1 · lo6 | Giả thuyết mạnh **lỗi cả lô `L-Z`** (nâng cao toàn lô ~0,52–0,55 m) | `batch_report.json`: Car `+0,518 m` (`n_ground=117`, 78% E2), Cyclist `+0,555 m` (`n_ground=56`, 71% E2), Pedestrian `+0,873 m` (`n=5`, 80% E2); `135 E2` phủ đều cả 6/6 frame | Đã bàn giao A/P1 (`E_job76_round1.md`) mở ≤ 3 box ở Vòng 2 và thử `--dz` quanh `-0,52` đến `-0,55 m` |
+| Vòng 2 · lo5 | **`L-NONE` — giữ nguyên, không sửa cả lô** | Mở 4 box ở Job 75 (`audit_log.csv`, `reviewer=P5`): `s01f18/p21` (`pp_id 487`, `score 0.22`) là cọc/cây trên dải phân cách (`E6`); `s01f40/p29` (`pp_id 634`, `7,0 m`) là thân cây trên bồn cỏ cao (`E6`); `s01f18/p26` (`pp_id 77`, `yaw 267,7°`) và `s02f33/p11` (`pp_id 186`, `yaw 91,6°`) đều `OK` đúng hướng trên `cam01` và sát đất trên `Side/Front`. Car (`n=123`) & Cyclist (`n=49`) không có cờ cấp lô (`cyclist_car_pairs=23`, chỉ 13% ngược chiều) | Không tạo `lo5_fixed.json`; chuyển bằng chứng lỗi lẻ `E6` (thân cây thành Pedestrian, và box ma trên chính xe ego như `s01f18/p16` `#29998`, `s01f40/p18` `#30031`, `s02f33/p17` `#30068`) cho C/P3 viết ticket T5 |
+| Vòng 3 · lo4 | chưa kiểm (chờ D/P4 sửa `lo4`) | Bản gốc `lo4` bị cờ mạnh `L-SIZE` ở Car (`n=135`, `3,54 × 1,49 × 1,27 m`, 0% trong Bảng 4.3) | Sau khi D đẩy `lo4_fixed.json`, mở ≥ 2 box khác ở Job 74 và kiểm `batch_report_sau_sua.json` |
+| Cảnh báo script tôi cho là nhầm | **Xác nhận cả 2 cờ `L-Z` và `L-SIZE` ở Pedestrian `lo5` là cảnh báo nhầm cấp lô** | `batch_report.json` báo `lo5` Pedestrian (`n=10`): `base - ground = +0,494 m` (`L-Z`) và dài `0,98 m`, `20%` trong Bảng 4.3 (`L-SIZE`). Mở `cam01` (`s01f18/p21`) và `cam07/08` (`s01f40/p29`) thấy cả 2 là **box ma (`E6`) ôm thân cây/cọc trên dải phân cách cao** — nên vừa cao hơn mặt đường vừa dài quá chuẩn người đi bộ | Đã xác minh trực quan; đưa vào báo cáo lỗi model T5 thay vì sửa cả lô |
+| Box tôi định giữ nhưng sau đó phải sửa | chưa gặp ở `lo5` (không sửa cả lô; các lỗi lẻ `E6` để ghi ticket T5, không sửa hàng loạt) | `s01f18/p21` và `s01f40/p29` là box ma `E6` (lỗi lẻ của model) | Cập nhật thêm nếu gặp tình huống ở Vòng 3 (`lo4`) |
 
 ## 4. Một quyết định có bằng chứng của tôi
 
-- Lô / class / frame / box: *chưa kiểm (sẽ điền sau khi mở box ở Vòng 2 `lo5` hoặc Vòng 3 `lo4`)*
-- Nhận định ban đầu và cơ sở: *chưa kiểm*
-- Bằng chứng mới, cỡ mẫu và nguồn: *chưa kiểm*
-- Quyết định đã đổi sau khi mở box: *chưa có (tính đến hết Vòng 1)*
-- Tham số sửa, phạm vi, đơn vị: *chưa kiểm*
-- Chỉ số trước → sau, so với lô khác hoặc tham chiếu: *chưa kiểm*
-- Xác minh trên box khác: *chưa kiểm*
-- Giữ hay hoàn tác, lý do: *chưa kiểm*
-- Lượt soi tôi đã dùng trong ngân sách 40: **0** tính tới hết Vòng 1 (chưa mở box nào; sẽ cập nhật khớp cột `reviewer=P5`, `opened=Y` trong `ket-qua/audit_log.csv` sau Vòng 2–3, không cộng QC T6).
+- Lô / class / frame / box: **`lo5`** / Pedestrian & Car / `s01f18` (`p21`, `p26`), `s01f40` (`p29`), `s02f33` (`p11`)
+- Nhận định ban đầu và cơ sở: Script `batch_checks.py` gắn 2 cờ cấp lô cho `lo5`: **`L-Z`** (`median(base - ground) = +0,494 m`, `70%` E2, gợi ý `dz = -0,494 m`) và **`L-SIZE`** (trung vị `0,98 × 0,72 × 1,76 m`, chỉ `20%` trong Bảng 4.3), nhưng cả hai đều chỉ xảy ra trên **Pedestrian (`n = 10`)**, còn Car (`n = 123`) và Cyclist (`n = 49`) hoàn toàn bình thường.
+- Bằng chứng mới, cỡ mẫu và nguồn: Mở trực quan **4 box** trên CVAT Job 75 (`ket-qua/audit_log.csv`, `reviewer=P5`):
+  - `s01f18/p21` (`pp_id 487`, `#30003`, `score 0.22`, `14,2 m`): `cam01` và view `Side/Front` cho thấy box ôm trụ/cọc trên dải phân cách cao, không có người (`E6`).
+  - `s01f40/p29` (`pp_id 634`, `#30042`, `7,0 m`): `cam07/cam08` cho thấy box ôm thân cây trên bồn cỏ cao hơn mặt đường nhựa, không có người (`E6`).
+  - `s01f18/p26` (`pp_id 77`, `#30008`, `6,5 m`, `yaw 267,7°`) và `s02f33/p11` (`pp_id 186`, `#30062`, `7,2 m`, `yaw 91,6°`): cả 2 Car kiểm trên `cam01` đều khớp đầu–đuôi xe thật (1 đi cùng chiều, 1 đi ngược chiều) và đáy sát mặt đất trên view `Side/Front` (`OK`); tỷ lệ Cyclist ngược Car trên toàn `lo5` chỉ `3/23 = 13%`.
+- Quyết định đã đổi sau khi mở box: Từ cảnh báo kép **`L-Z` + `L-SIZE`** của script đổi sang **`L-NONE` (không sửa cả lô)**; chuyển nguyên nhân sang **lỗi lẻ của model (`E6`: nhận nhầm thân cây/cọc dải phân cách thành Pedestrian)** để ghi phiếu lỗi T5.
+- Tham số sửa, phạm vi, đơn vị: Không sửa (giữ nguyên `data/lo5/prelabel.json`, không tạo `lo5_fixed.json`).
+- Chỉ số trước → sau, so với lô khác hoặc tham chiếu: Giữ nguyên Car `base - ground = +0,143 m` (`n_ground=114`, tương đương `lo2 +0,079 m`, `lo3 +0,049 m`, thấp xa `lo6 +0,518 m`) và Cyclist `+0,026 m` (`n_ground=49`); tránh hạ `dz = -0,494 m` gây hỏng các box thật.
+- Xác minh trên box khác: Không cần mở 2 box xác minh sau sửa do không áp phép sửa cả lô (giúp tiết kiệm 2 lượt soi cho ngân sách 40 của nhóm).
+- Giữ hay hoàn tác, lý do: Giữ pre-label gốc (`L-NONE`), vì phép dịch/co theo cờ Pedestrian không xóa được box ma thân cây mà còn làm sai lệch dữ liệu thật.
+- Lượt soi tôi đã dùng trong ngân sách 40: **4** lượt (`reviewer=P5`, `opened=Y` trong `ket-qua/audit_log.csv`, toàn bộ cho Vòng 2 `lo5`, đúng trong hạn mức 3 + 1 dự phòng của `lo5`; chưa tính QC T6).
 
 ## 5. Tự đối chiếu sau T7 và phản biện
 
 - Thông tin Coach công bố liên quan phần tôi làm: *chưa kiểm (chờ T7)*
 - Một điều tôi bỏ sót, đổi ý hoặc còn phân vân: *chưa kiểm (chờ T7)*
 - Vì sao bằng chứng ban đầu chưa đủ / vì sao giữ kết luận: *chưa kiểm (chờ T7)*
-- Phần đã kiểm và phần chưa kiểm: Tính đến hết Vòng 1 đã kiểm đầy đủ số liệu script của `lo6` (`batch_report.json`, `flags.csv`, `script_note.md`) và rà soát cấu trúc `labkit`; chưa kiểm trực quan trên CVAT (`lo5` Vòng 2, `lo4` Vòng 3, QC T6) và chưa đối chiếu T1.
+- Phần đã kiểm và phần chưa kiểm: Đã hoàn tất Vòng 1 `lo6` (đọc script, 0 lượt soi) và Vòng 2 `lo5` (mở trực quan 4 box 3D + camera trên Job 75); chưa kiểm T1, Vòng 3 `lo4` (chờ D/P4 tạo `lo4_fixed.json`), và QC T6.
 - Đóng góp cho phản biện và bài học áp dụng lần sau: *chưa kiểm (chờ T7–T8)*
-- Nếu dùng AI khi được Coach cho phép: Dùng trợ lý AI để rà soát lộ trình lab, thống kê số liệu từ `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/script_note.md` và kiểm tra điều kiện trong `labkit/`; **không** đưa dữ liệu VF (BIN/PCD), ảnh camera/CVAT/BEV hay mật khẩu vào AI. Mọi số liệu trong báo cáo đều được đối chiếu trực tiếp với đầu ra JSON/CSV và mã nguồn `src/batch_checks.py`.
+- Nếu dùng AI khi được Coach cho phép: Dùng trợ lý AI để rà soát lộ trình, thống kê số liệu nhãn từ `batch_report.json`, `flags.csv`, metadata Job 75 và đối chiếu quy tắc `labkit/`; **không** đưa dữ liệu VF hay ảnh camera/CVAT lên fork public hoặc `present.pdf`. Mọi kết luận ở `lo5` đều đối chiếu trực tiếp với hình ảnh camera (`cam01`, `cam07`, `cam08`) và view 3D (`Top/Side/Front`) trong CVAT.
 
 ## 6. Exit ticket — tự trả lời đủ 3 câu
 
@@ -68,31 +71,31 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 
 Lỗi cả lô của lô khác lỗi một box thế nào? Nêu một mã `L-*` và một số đo đủ để người khác xác minh kết luận của bạn.
 
-**Trả lời:** Lỗi một box (lỗi lẻ, mã `E1`–`E8`) chỉ xảy ra rải rác trên từng vật thể đơn lẻ (ví dụ một box ma ở xa ít điểm LiDAR hay một xe bị che khuất) và xuất hiện ở mọi lô của cùng model; không nên sửa hàng loạt theo lỗi lẻ. Ngược lại, **lỗi cả lô** (mã `L-*`) là sai lệch có hệ thống lặp lại cùng chiều/cùng kiểu trên diện rộng của cả một class (đủ cỡ mẫu, `n ≥ 5`) hoặc toàn bộ lô, lệch rõ rệt so với tham chiếu và so với các lô còn lại, và thường khắc phục được bằng một phép biến đổi chung (`fix_lot.py`).
-Ví dụ xác minh được từ `ket-qua/batch_report.json` và `ket-qua/flags.csv`: ở **`lo6`**, quy tắc `batch_rule_base` phát hiện mã **`L-Z`** trên mọi class đủ mẫu trong bán kính ≤ 50 m — cụ thể **Car** (`n = 128`, `n_ground = 117`) có trung vị đáy `-1,230 m` (so với tham chiếu VF `-1,74 m`), chênh so với mặt đất cục bộ **`median(base - ground_z) = +0,518 m`** với **`78%` (91/117)** box bị cờ `E2`; **Cyclist** (`n = 59`, `n_ground = 56`) chênh **`+0,555 m`** (`71%` E2); **Pedestrian** (`n = 5`) chênh **`+0,873 m`** (`80%` E2), phủ đều cả 6/6 frame (`s01f43`–`s05f41`), cao vượt trội so với mặt bằng Car của `lo2` (`+0,079 m`), `lo3` (`+0,049 m`) và `lo5` (`+0,143 m`).
+**Trả lời:** Lỗi một box (lỗi lẻ, mã `E1`–`E8`) chỉ xảy ra rải rác trên từng đối tượng đơn lẻ (ví dụ ở `lo5`, model nhận nhầm thân cây/cọc trên dải phân cách thành Pedestrian tại `s01f18/p21` và `s01f40/p29` — lỗi `E6`) và không thể chữa bằng một phép biến đổi hình học chung cho cả lô. Ngược lại, **lỗi cả lô** (mã `L-*`) là sai lệch có hệ thống lặp lại cùng chiều/cùng kiểu trên diện rộng của cả một class đủ cỡ mẫu (`n ≥ 5`) hoặc toàn lô, tách biệt rõ so với các lô còn lại và thường sửa được bằng một phép biến đổi chung (`fix_lot.py`).
+Ví dụ xác minh được từ `ket-qua/batch_report.json` và `ket-qua/flags.csv`: ở **`lo6`**, quy tắc `batch_rule_base` ghi nhận **`L-Z`** trên mọi class đủ mẫu trong bán kính ≤ 50 m — **Car** (`n = 128`, `n_ground = 117`) có trung vị đáy `-1,230 m` (tham chiếu VF `-1,74 m`), **`median(base - ground_z) = +0,518 m`** với **`78%` (91/117)** box bị cờ `E2`; **Cyclist** (`n = 59`, `n_ground = 56`) chênh **`+0,555 m`** (`71%` E2); **Pedestrian** (`n = 5`) chênh **`+0,873 m`** (`80%` E2), xuất hiện đều trên cả 6/6 frame (`s01f43`–`s05f41`), vượt xa Car của `lo2` (`+0,079 m`), `lo3` (`+0,049 m`) và `lo5` (`+0,143 m`).
 
 ### Câu 2
 
 Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu một chỉ số trước và sau sửa, và cách xác minh trên box khác.
 
-**Trả lời:** Chỉ **giữ** phép sửa khi đồng thời thỏa hai nhóm bằng chứng: (1) trên `ket-qua/batch_report_sau_sua.json`, chỉ số cấp lô của lỗi vừa sửa giảm rõ về gần tham chiếu/mặt bằng các lô sạch (không còn kích hoạt cờ `L-*` và không làm phát sinh lỗi khác hay làm công sửa xấu đi); (2) **xác minh trực quan trên ít nhất 2 box khác** (khác những box đã dùng để chẩn đoán ở Vòng 2) trong bản đã sửa trên CVAT và ghi nhận `opened=Y` vào `ket-qua/audit_log.csv` (với `reviewer` của người phụ trách Vòng 3) cho thấy hình học/độ cao/kích thước/hướng khớp vật thật trên point cloud và ảnh camera. Nếu chỉ số xấu đi hoặc mở box xác minh thấy lệch nặng hơn thì phải **hoàn tác** (đưa tệp thử ra khỏi `ket-qua/`).
-*(Chờ bổ sung số liệu thực tế trước → sau sửa và 2 box xác minh cụ thể ngay sau khi hoàn tất Vòng 2 `lo5` / Vòng 3 `lo4` trong `ket-qua/fix_log.csv` và `ket-qua/batch_report_sau_sua.json`.)*
+**Trả lời:** Chỉ **giữ** phép sửa khi có đủ hai nhóm bằng chứng: (1) trên `ket-qua/batch_report_sau_sua.json`, chỉ số cấp lô của lỗi vừa sửa giảm rõ về ngưỡng sạch (hết cờ `L-*` và không làm công sửa hoặc chỉ số của class khác xấu đi); (2) **mở xác minh trực quan ít nhất 2 box khác** (khác những box đã mở ở Vòng 2) trên bản đã sửa trong CVAT, ghi `opened=Y` vào `ket-qua/audit_log.csv` để xác nhận hình học khớp vật thật trên point cloud và camera. Nếu chỉ số xấu đi hoặc box xác minh lệch nặng hơn thì **hoàn tác** ngay.
+Ví dụ thực tế của nhóm ở **`lo1`** (`ket-qua/fix_log.csv`, `ket-qua/batch_report_sau_sua.json`): sau phép dịch `dx = -0,35 m, dy = +0,35 m` cho toàn bộ 220 box, chỉ số `shift_cyclist` giảm từ **`0,284 m` → `0,014 m`**, hết cờ `L-XY`, trung vị số điểm/Cyclist tăng từ `51 → ~89`, và kiểm trên 2 box khác (`s01f59/p21 pp_id 447`: `2639 → 3007` điểm; `s01f59/p15 pp_id 198`: `1198 → 1428` điểm), đồng thời giao P3 mở trực quan ≥ 2 box khác ở Vòng 3. *(Sẽ bổ sung thêm số xác minh Vòng 3 `lo4` của chính P5 sau khi D/P4 hoàn tất `lo4_fixed.json`.)*
 
 ### Câu 3
 
 Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?
 
 **Trả lời:** Theo quy tắc thiếu mẫu QC ở T6 ([ngay-25/lab-25.md](../../ngay-25/lab-25.md) và `require_sparse_hold` trong [labkit/qc_contract.py](../../labkit/qc_contract.py)), vì lô có dưới 8 box hợp lệ trong bán kính ngang 50 m:
-1. Nhóm phải chọn quyết định **`Hold`** cho lô đó và **giữ nguyên `Hold` đến tận lúc nộp `submit-d25`** (không được đổi trong `verdict_revised.json`).
-2. Vẫn xem hết cả 7 box đủ điều kiện trong `ket-qua/qc.csv` (lệnh `scripts/qc_sample.py draw` sẽ lấy hết 7 box của lô này và tự bù thêm từ các lô khác cho đủ tối thiểu 60 box).
-3. Ghi rõ trường **`"qc_shortfall"`** (ví dụ `"Còn 7 box trong bán kính 50 m sau sửa"`) cùng trường **`"root_cause"`** hợp lệ (`nhãn`, `model`, `cảm biến` hoặc `quy trình`) trong mục của lô đó tại **`ket-qua/diagnosis.json`**, và ghi lý do tương ứng trong **`ket-qua/decision.md`**.
+1. Nhóm phải chọn quyết định **`Hold`** cho lô đó và **giữ nguyên `Hold` đến lúc nộp `submit-d25`** (không được đổi trong `verdict_revised.json`).
+2. Vẫn xem hết cả 7 box hợp lệ của lô trong `ket-qua/qc.csv` (lệnh `scripts/qc_sample.py draw` lấy hết 7 box này và tự bù thêm từ các lô khác cho đủ tối thiểu 60 box).
+3. Ghi rõ trường **`"qc_shortfall"`** (ví dụ `"Còn 7 box trong bán kính 50 m sau sửa"`) cùng trường **`"root_cause"`** hợp lệ (`nhãn`, `model`, `cảm biến` hoặc `quy trình`) trong mục của lô đó tại **`ket-qua/diagnosis.json`**, và giải thích lý do trong **`ket-qua/decision.md`**.
 
 ## 7. Nguồn và tự soát trước nộp
 
 Nguồn: [Phiếu cá nhân](../../ngay-25/phieu-ca-nhan.md), [Lab](../../ngay-25/lab-25.md), [Quy định](../../RULES.md), [Nộp bài](../../SUBMISSION.md).
 
-- [ ] Điền đủ thông tin; đổi tên tệp đúng MSSV trong TEAM (cần xác nhận định dạng MSSV với `labkit/git_gate.py`).
-- [x] Có số đo và nguồn cho kết luận Vòng 1; phần chưa làm ghi rõ “chưa kiểm”, không ghi kết quả dự kiến thành kết quả đã làm.
-- [ ] Hoàn thiện T1, đủ 3 vòng T4, tự đối chiếu sau T7 và cập nhật số thực tế cho câu 2 exit ticket.
-- [x] Log và QC dùng `P5`; số lượt cá nhân khớp nhật ký (hiện 0 lượt).
+- [ ] Điền đủ thông tin; đổi tên tệp đúng MSSV trong TEAM (chờ xác nhận regex `[0-9]+` của `labkit/git_gate.py`).
+- [x] Có số đo và nguồn cho kết luận Vòng 1 và Vòng 2; phần chưa làm ghi rõ “chưa kiểm”.
+- [ ] Hoàn thiện T1, Vòng 3 `lo4`, QC T6 và tự đối chiếu sau T7.
+- [x] Log và QC dùng `P5`; số lượt cá nhân khớp nhật ký (**4 lượt** `opened=Y` trong `ket-qua/audit_log.csv`).
 - [x] Không chèn ảnh/dữ liệu VF hoặc mật khẩu vào báo cáo.
