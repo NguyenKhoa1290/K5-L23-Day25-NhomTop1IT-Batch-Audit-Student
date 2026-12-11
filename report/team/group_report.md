@@ -17,7 +17,7 @@ Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, s�
 | Thành viên / vai | Phụ trách | Sản phẩm thực tế / commit | Báo cáo cá nhân |
 | --- | --- | --- | --- |
 | A / P1 | T1, kế hoạch và điều phối chuyên môn | Vòng 1 `lo1`–`lo2` ([A_job71_72_round1.md](A_job71_72_round1.md)); *chờ T1, T2, T4–T8* | [Mẫu A](member_A.md) |
-| B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất: `src/batch_checks.py`, `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/script_note.md` (`9c52b50`); *chờ T4–T8* | [Mẫu B](member_B.md) |
+| B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất: `src/batch_checks.py`, `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/script_note.md` (`9c52b50`); *chờ T4–T8* | [B](2A202603161_PhamVanHung.md) |
 | C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | *chờ T2, T4–T5* | [Mẫu C](member_C.md) |
 | D / P4 | QC và quyết định cho 6 lô | *chờ T4, T6* | [Mẫu D](member_D.md) |
 | E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Cập nhật `TEAM.md`, Vòng 1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), khung `group_report.md` (T3); *chờ Vòng 2 `lo5`, Vòng 3 `lo4`, T6–T8* | [Mẫu E — Bùi Văn Thắng](member_E.md) |

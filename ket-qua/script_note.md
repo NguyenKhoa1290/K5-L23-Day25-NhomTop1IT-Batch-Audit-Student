@@ -50,5 +50,9 @@ Cảnh báo nhầm đã thấy:
 - **Cyclist ngược chiều**: quy tắc (a) chỉ là dấu hiệu, vì xe đạp đi ngược chiều thật vẫn có. Phải xem ảnh camera ít nhất 2 box trước khi kết luận L-YAW. lo3 có 7 Cyclist ngược chiều để mở: s01f33 `pp_id` 802 (18,9 m), s03f45 `pp_id` 957 (22,7 m), s03f14 `pp_id` 787 (26,6 m), ngoài ra còn `pp_id` 101, 418, 882, 326.
 - **Độ dịch L-XY bị ước tính thấp**: chỉ đếm những điểm còn nằm trong box đã lệch. Trên dữ liệu giả, lệch thật 0,6 m chỉ đo được 0,28 m. Ở lo1, script gợi ý (−0,18, +0,22) nhưng độ dịch thật là (−0,35, +0,35). Cách tìm: thử dịch theo lưới 0,05 m, chọn mức làm số điểm LiDAR trong box nhiều nhất, và đối chứng với lô sạch (cùng phép dịch phải làm số điểm giảm).
 - **L-XY ở Car bị che bởi lệch do góc nhìn**: LiDAR chỉ thấy mặt xe hướng về cảm biến, nên tâm đám điểm luôn lệch về phía xe thu (0,8–1,1 m ở mọi lô). Vì vậy Car lo1 không bị cờ, dù thực tế cũng lệch. Phép thử đếm điểm sau khi dịch mới cho thấy lỗi áp cho mọi class.
+- **`suggest_dz` của L-Z bị ước tính quá tay khoảng 0,1 m**, vì ở các lô sạch, đáy box cũng cao hơn vòng mặt đất sẵn khoảng 0,08 m (Car 0,09 m, Cyclist 0,07 m ở lo2, lo3, lo5). Ở lo6, script gợi ý −0,52 m. So với lô sạch bằng hai cách đo thì mức đúng là **dz ≈ −0,40 m** (khoảng −0,35 đến −0,45):
+  - đáy − mặt đất: Car +0,12, Cyclist +0,15;
+  - khe hở với điểm thấp nhất dưới vật: Car −0,06, Cyclist −0,13.
+  Dùng −0,52 thì box chìm xuống đất: khe hở Car −0,17, Cyclist −0,25. Gửi P1 trước khi sửa lo6.
 - **Thiếu box (E5) và sai class (E4)**: script không đo được. Bù bằng QC ở T6 và khi mở box ở vòng 2.
 - **Class ít box** (dưới 5 trong một lô): không có cờ cấp lô. Ghi Hold nếu có nghi vấn.

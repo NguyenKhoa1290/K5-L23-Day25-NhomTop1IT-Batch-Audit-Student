@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Thành viên B / P2 · Day 25
 
-> Đã điền T3 và vòng 1–2 bằng số liệu thật ngày 11/12/2026. Phần chưa làm ghi “chưa kiểm”. Đổi tên thành `<MSSV>_<HoTen>.md` trước khi nộp, khớp [TEAM.md](../../TEAM.md).
+> Đã điền T3 và vòng 1–2 bằng số liệu thật ngày 11/12/2026. Phần chưa làm ghi “chưa kiểm”. Tên tệp đã khớp MSSV trong [TEAM.md](../../TEAM.md).
 
 ## 1. Thông tin và nhiệm vụ
 
