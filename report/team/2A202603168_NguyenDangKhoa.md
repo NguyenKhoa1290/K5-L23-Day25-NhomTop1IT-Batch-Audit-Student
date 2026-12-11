@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Nguyễn Đăng Khoa · 2A202603168 · A/P1 · Day 25
 
-> Báo cáo của Nguyễn Đăng Khoa / P1: gồm phân tích vòng 1 Job 71–72, lịch sử xuất bản vòng 2 lo6 và kết quả kiểm 12 mẫu QC T6. Việc kiểm được trợ lý hỗ trợ theo yêu cầu của A; các phần chưa thực hiện vẫn để trống. QC đang chờ bản qc.csv chính của D để đối chiếu SHA và ghép kết quả. Tên tệp và thông tin cá nhân đã cập nhật theo MSSV do A cung cấp, khớp [TEAM.md](../../TEAM.md).
+> Báo cáo của Nguyễn Đăng Khoa / P1: gồm phân tích vòng 1 Job 71–72, lịch sử xuất bản vòng 2 lo6 và kết quả kiểm 12 mẫu QC T6. Việc kiểm được trợ lý hỗ trợ theo yêu cầu của A; các phần chưa thực hiện vẫn để trống. Đã đối chiếu SHA và ghép đủ 12 kết quả vào qc.csv chính của D, giữ nguyên các cột định danh và SHA. Tên tệp và thông tin cá nhân khớp [TEAM.md](../../TEAM.md).
 
 ## 1. Thông tin và nhiệm vụ
 
@@ -23,7 +23,7 @@ Chủ trì prelabel_report.md và audit_plan.md; phối hợp C cân 40 lượt;
 | T4 · Vòng 1: lo2 / Job 72 | Đối chiếu annotation CVAT với nguồn; đọc giới hạn của starter | 145 box tổng, 114 trong 50 m; starter L-NONE; 21/114 box có ít nhất một cờ E2/E3/E6 | [Số liệu và bàn giao Job 71–72](A_job71_72_round1.md) | Xong phân tích vòng 1; chưa đủ kết luận lô đạt |
 | T4 · Vòng 2: lo6 | A xác nhận đã lưu CVAT; trợ lý xuất Job 76, chạy verify_fix.py và báo cáo tự động để B duyệt | Đã xuất lo6_fixed.json: 60 box/6 frame so với 192 box nguồn; còn cờ L-Z/L-YAW, Cyclist khe hở +0,48 m so với đối chứng −0,06 m; chưa xác nhận dz thực tế | [Báo cáo bàn giao vòng 2](A_lo6_round2_review.md), [bản xuất](../../ket-qua/lo6_fixed.json) | Bản xuất chờ B kiểm tra sai khác; chưa đạt tiêu chí tự động, chưa chốt bản cuối |
 | T4 · Vòng 3: lo5 | <xác minh> | <trước/sau, box khác> | <log, batch_report_sau_sua.json> | <điền> |
-| T6 · QC phần được giao | Kiểm 12 box: lo2 dòng 12–13, lo6 dòng 51–60; đúng bản gốc lo2 và bản lo6 dịch dz −0,40 m | 3 OK; 9 lỗi (6 chinh, 3 nhe); ảnh/đồ thị chỉ ở local; khóa SHA trong bản ghi QC | [Bảng QC của P1](A_QC_T6_review.md) | Xong kiểm mẫu tái lập; chờ qc.csv chính của D để đối chiếu SHA và ghép 4 cột cuối |
+| T6 · QC phần được giao | Kiểm 12 box: lo2 dòng 12–13, lo6 dòng 51–60; đúng bản gốc lo2 và bản lo6 dịch dz −0,40 m | 3 OK; 9 lỗi (6 chinh, 3 nhe); ảnh/đồ thị chỉ ở local; SHA đối chiếu khớp tệp cuối | [Bảng QC của P1](A_QC_T6_review.md), [qc.csv](../../ket-qua/qc.csv) | Hoàn thành 12 dòng P1 trong qc.csv; giữ nguyên SHA và 48 dòng khác |
 | T7–T8 · Phản biện | <câu hỏi/trả lời, slide> | <số liệu dẫn chứng> | <present.pdf / verdict_revised.json nếu có> | <điền> |
 
 Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số liệu từng lô. Nêu người phối hợp; chỉ ghi phần mình thực hiện.

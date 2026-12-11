@@ -1,7 +1,7 @@
 # E/P5 tổng hợp đầu vào cho A, C, D (trước mốc khóa `lock-d25`)
 
 - Người lập: **Bùi Văn Thắng** (`2A202603150`, `P5` — tiến độ, báo cáo chung, slide và bài nộp).
-- Ngày cập nhật: 11/12/2026 (GMT+7), đối chiếu tới commit `c0a1601` (**C/P3 đã xong T5, 4 ticket, Slide 2; D/P4 đã xong V1 `lo5` và log V2 `lo4` 3 box**).
+- Ngày cập nhật: 11/12/2026 (GMT+7), đối chiếu tới commit `1fea8b7` (**5/5 thành viên đã điền `TEAM.md` & đổi tên báo cáo; 6/6 lô đã hoàn tất T4 với `22/40` lượt soi; A đã kiểm 12 mẫu QC T6**).
 - Mục đích: gom toàn bộ số liệu thật đã có trong repo thành đầu vào sẵn để **A/P1**, **C/P3**, **D/P4** hoàn thiện nhanh các tệp bắt buộc mà `python -m labkit --checkpoint lock` đang báo thiếu (không thay thế phần ghi nhận/mở box trực quan của từng người).
 
 ---
@@ -12,13 +12,13 @@ Kết quả chạy `python -m labkit --checkpoint lock`:
 
 | Tệp / Hạng mục thiếu | Phụ trách chính | Tình trạng hiện tại & đầu vào đã có sẵn |
 | --- | :--- | --- |
-| `TEAM.md` (cột MSSV + Họ tên) | **A, D** | Đã có **B** (`2A202603161`), **C** (`2A202603121`), **E** (`2A202603150`) và đều đã đổi tên báo cáo cá nhân. Chỉ còn thiếu **A và D**. **Cảnh báo:** `labkit/git_gate.py` đang dùng regex `[0-9]+` cho MSSV → nhóm cần chốt ngay với Coach cách xử lý MSSV có chữ `A`. |
-| `ket-qua/audit_plan.md` (T2) | **A/P1** (C cân ngân sách) | Đang chặn cả 3 mốc `plan`, `script`, `lock`. Ngân sách hiện đã dùng **`16 / 40`** lượt (`P2: 7`, `P4: 3`, `P5: 6`), còn **`24`** lượt. |
+| `TEAM.md` (cột MSSV + Họ tên) | **Cả nhóm (+ Coach)** | **✅ Đủ 5/5 MSSV & 5/5 báo cáo cá nhân đã đổi tên.** **Cảnh báo chặn `lock`:** `labkit/git_gate.py` đang dùng regex `[0-9]+` cho MSSV nên cả 5 mã `2A...` đều bị báo lỗi `TEAM.md: điền MSSV...` → cần chốt ngay với Coach cách xử lý. |
+| `ket-qua/audit_plan.md` (T2) | **A/P1** | C đã soạn sẵn khung tại [C_nhap_T2_audit_plan_cho_A.md](C_nhap_T2_audit_plan_cho_A.md) — A soát lại cùng `counts`, ghi mục 5 và lưu thành `ket-qua/audit_plan.md`. Ngân sách hiện **`22 / 40`** lượt (`P2: 7, P3: 6, P4: 3, P5: 6`), còn **`18`** lượt. |
 | `ket-qua/prelabel_report.md` (T1) | **A/P1** (B chạy cost) | Cần số giữ/sửa/xóa/thêm và 3 lệnh `prelabel.py cost` trên frame Day 24. |
-| `ket-qua/model_defect_report.md` + 4 `tickets/TK-*.md` (T5) | **C/P3** | **✅ ĐÃ XONG (`783f0fc`)**: có đủ `model_defect_report.md`, `TK-1..4.md`, `C_slide2_budget.md` và `2A202603121_TrinhXuanToan.md`. |
-| Hoàn tất T4 còn sót (`lo3` V2, `lo1` V3, log V2 `lo6`) | **C, A** | **E/P5, B/P2 đã xong đủ 3 vòng; D/P4 đã xong V1 `lo5` & V2 `lo4` (`c0a1601`, `lo4` đủ 3 vòng không trùng box)**. Còn **C** mở CVAT V2 `lo3` + V3 `lo1`; **A** bổ sung log V2 `lo6` (nếu có); **D** làm V3 `lo3` sau khi C chốt `lo3`. |
-| `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json` (T6) | **D/P4** (cả nhóm chia mẫu QC) | E tổng hợp bảng trạng thái 6 lô & mã SHA-256 ở mục 3 bên dưới. Ngay khi **C** chốt `lo3`, **D** rút `qc.csv` để cả nhóm chấm. |
-| `ket-qua/present.pdf` (5 slide, xuất sau T7–T8) | **E/P5** | Đã có 3/5 slide (**Slide 2 C**, **Slide 3 B**, **Slide 5 E**) và script dựng PDF tự động [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py); chỉ còn chờ **Slide 1 (A)** và **Slide 4 (D)**. |
+| `ket-qua/model_defect_report.md` + 4 `tickets/TK-*.md` (T5) | **C/P3** | **✅ ĐÃ XONG (`783f0fc`, cập nhật `08e7a72`)**: đủ `model_defect_report.md`, `TK-1..4.md`, `C_slide2_budget.md` và `2A202603121_TrinhXuanToan.md`. |
+| Hoàn tất T4 đủ 6 lô (`22/40` lượt) | **Cả nhóm** | **✅ ĐÃ XONG 6/6 LÔ** (`lo1: 5`, `lo2: 2`, `lo3: 4`, `lo4: 5`, `lo5: 4`, `lo6: 2`). Chỉ lưu ý A bổ sung log V2 `lo6` nếu có mở thêm. |
+| `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json` (T6) | **D/P4** (chia 5 người × 12 box) | A đã kiểm xong 12 box của `P1` ([A_QC_T6_review.md](A_QC_T6_review.md)); C đã soạn khung nháp T6 tại [C_nhap_T6_diagnosis_cho_D.md](C_nhap_T6_diagnosis_cho_D.md). **Cần D đẩy gấp `ket-qua/qc.csv` (hoặc gửi danh sách 12 dòng chia cho `P5`) để E vào chấm QC ngay!** |
+| `ket-qua/present.pdf` (5 slide, xuất sau T7–T8) | **E/P5** | Đã có 3/5 slide (**Slide 2 C**, **Slide 3 B**, **Slide 5 E**) và script [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py) (đã cập nhật tới `22/40` lượt); chờ hoàn tất T6–T7 cho Slide 4 (D) và chốt Slide 1 (A). |
 
 ---
 
