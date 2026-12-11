@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Thành viên B / P2 · Day 25
 
-> Đã điền T3 và vòng 1–2 bằng số liệu thật ngày 11/12/2026. Phần chưa làm ghi “chưa kiểm”. Tên tệp đã khớp MSSV trong [TEAM.md](../../TEAM.md).
+> Đã điền T3, vòng 1–3, T6 và T7–T8 bằng số liệu thật ngày 11/12/2026. Phần chưa làm ghi “chưa kiểm” (T1). Tên tệp đã khớp MSSV trong [TEAM.md](../../TEAM.md).
 
 ## 1. Thông tin và nhiệm vụ
 
@@ -22,7 +22,7 @@ Hoàn thiện src/batch_checks.py, chạy đủ 6 lô; ghi quy tắc/ngưỡng/g
 | T4 · Vòng 2: lo1, lo2 | lo1: kiểm 3 Cyclist, đo độ dịch tối ưu, sửa cả lô. lo2: kiểm 2 box có cờ lẻ, không sửa | lo1: `--dx -0.35 --dy 0.35`, mọi class, 220 box; shift_cyclist 0,284 → 0,014 m, hết cờ L-XY. lo2: 1 E3 nhẹ, 1 OK | [audit_log.csv](../../ket-qua/audit_log.csv) 5 dòng P2, [fix_log.csv](../../ket-qua/fix_log.csv), [lo1_fixed.json](../../ket-qua/lo1_fixed.json), [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json) | Xong; chờ P3 xác minh |
 | T4 · Vòng 3: lo6 | Xác minh bản P1 xuất từ CVAT: bị xoay −90°, chỉ 60/192 box, điểm/box về 0 → không giữ. Được P1 đồng ý, thay bằng `fix_lot --dz -0.40`, xác minh lại | Car đáy − mặt đất +0,52 → +0,12 m (đối chứng +0,06), Cyclist +0,55 → +0,15 (+0,09); điểm/box 60 → 74 và 57 → 75; E2 Car 91 → 37. Còn cờ L-Z do Pedestrian n = 5 | [B_lo6_round3_review.md](B_lo6_round3_review.md), audit_log 2 dòng P2 vòng 3, fix_log dòng lo6, [lo6_fixed.json](../../ket-qua/lo6_fixed.json) | Xong |
 | T6 · QC phần được giao | 12 box: lo1 11 box trên `lo1_fixed.json` (tệp cuối), lo2 1 box trên bản gốc; đo LiDAR từng box (đáy − mặt đất, số điểm, kích thước so Bảng 4.3) | lo1: 4 OK, 7 chính (E2: 3, E3: 2, E6: 2), **0 E7** sau sửa L-XY; lo2: 1 E3 nhẹ | [qc.csv](../../ket-qua/qc.csv) dòng 2–12 và 15 (reviewer `P2`); thứ tự mẫu và `lot_sha256` khớp khi rút lại | Xong |
-| T7–T8 · Phản biện | <câu hỏi/trả lời, slide> | <số liệu dẫn chứng> | <present.pdf / verdict_revised.json nếu có> | <điền> |
+| T7–T8 · Phản biện | Coach giữ đáp án ground truth private nên nhóm tự rà soát chéo hồ sơ đã khóa ở `lock-d25`. Tôi soát lại số liệu slide 3 trong `present.pdf` với `batch_report.json` và `B_slide3_script.md`, đối chiếu kết luận các lô mình làm (lo1, lo2, lo3, lo6) với QC 60/60, và chạy `labkit --checkpoint submit` | Giữ Release 6/6 lô, không tạo `verdict_revised.json`. Số dẫn chứng: lo1 shift_cyclist 0,284 → 0,014 m và 0/11 E7 trong QC; lo6 Car +0,52 → +0,12 m; lo3 0/11 E1 bác bỏ nghi vấn L-YAW vòng 1 | [present.pdf](../../ket-qua/present.pdf) slide 3, [group_report.md](group_report.md) mục 9, mục 5 bên dưới | Xong |
 
 Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số liệu từng lô. Nêu người phối hợp; chỉ ghi phần mình thực hiện.
 
@@ -93,7 +93,7 @@ Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quy�
 Nguồn: [Phiếu cá nhân](../../ngay-25/phieu-ca-nhan.md), [Lab](../../ngay-25/lab-25.md), [Quy định](../../RULES.md), [Nộp bài](../../SUBMISSION.md).
 
 - [x] Điền thông tin; đổi tên tệp đúng MSSV trong TEAM.
-- [ ] Có số đo và nguồn cho kết luận; không ghi kết quả dự kiến thành kết quả đã làm.
-- [ ] Có T1, đủ 3 vòng, tự đối chiếu sau T7 và 3 câu exit ticket.
-- [ ] Log và QC dùng `P2`; số lượt cá nhân khớp nhật ký.
-- [ ] Không chèn ảnh/dữ liệu VF hoặc mật khẩu vào báo cáo.
+- [x] Có số đo và nguồn cho kết luận; không ghi kết quả dự kiến thành kết quả đã làm.
+- [ ] Có T1, đủ 3 vòng, tự đối chiếu sau T7 và 3 câu exit ticket. *(Đủ 3 vòng, tự đối chiếu và 3 câu; T1 chưa kiểm, ghi trung thực ở mục 2–3.)*
+- [x] Log và QC dùng `P2`; số lượt cá nhân khớp nhật ký (7 dòng `P2` trong audit_log, 12 dòng `P2` trong qc.csv).
+- [x] Không chèn ảnh/dữ liệu VF hoặc mật khẩu vào báo cáo.
