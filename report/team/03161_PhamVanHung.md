@@ -21,7 +21,7 @@ Hoàn thiện src/batch_checks.py, chạy đủ 6 lô; ghi quy tắc/ngưỡng/g
 | T4 · Vòng 1: lo3 | Đọc batch_report lo3, so với 5 lô còn lại | L-NONE. Car đáy − mặt đất +0,05 m (n = 130), size 0,91/0,96/0,96 so tham chiếu, lệch tâm 0,08 m. Dấu hiệu duy nhất: 41 % Cyclist ngược chiều Car gần nhất (7/17 cặp), các lô khác 0–37 % | batch_report.json mục lo3; script_note.md mục 3 | Xong; bàn giao P3 xem camera |
 | T4 · Vòng 2: lo1, lo2 | lo1: kiểm 3 Cyclist, đo độ dịch tối ưu, sửa cả lô. lo2: kiểm 2 box có cờ lẻ, không sửa | lo1: `--dx -0.35 --dy 0.35`, mọi class, 220 box; shift_cyclist 0,284 → 0,014 m, hết cờ L-XY. lo2: 1 E3 nhẹ, 1 OK | [audit_log.csv](../../ket-qua/audit_log.csv) 5 dòng P2, [fix_log.csv](../../ket-qua/fix_log.csv), [lo1_fixed.json](../../ket-qua/lo1_fixed.json), [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json) | Xong; chờ P3 xác minh |
 | T4 · Vòng 3: lo6 | Xác minh bản P1 xuất từ CVAT: bị xoay −90°, chỉ 60/192 box, điểm/box về 0 → không giữ. Được P1 đồng ý, thay bằng `fix_lot --dz -0.40`, xác minh lại | Car đáy − mặt đất +0,52 → +0,12 m (đối chứng +0,06), Cyclist +0,55 → +0,15 (+0,09); điểm/box 60 → 74 và 57 → 75; E2 Car 91 → 37. Còn cờ L-Z do Pedestrian n = 5 | [B_lo6_round3_review.md](B_lo6_round3_review.md), audit_log 2 dòng P2 vòng 3, fix_log dòng lo6, [lo6_fixed.json](../../ket-qua/lo6_fixed.json) | Xong |
-| T6 · QC phần được giao | <lô, tệp cuối, số box> | <OK, E1–E8, mức lỗi> | <qc.csv: dòng tôi xem> | <điền> |
+| T6 · QC phần được giao | 12 box: lo1 11 box trên `lo1_fixed.json` (tệp cuối), lo2 1 box trên bản gốc; đo LiDAR từng box (đáy − mặt đất, số điểm, kích thước so Bảng 4.3) | lo1: 4 OK, 7 chính (E2: 3, E3: 2, E6: 2), **0 E7** sau sửa L-XY; lo2: 1 E3 nhẹ | [qc.csv](../../ket-qua/qc.csv) dòng 2–12 và 15 (reviewer `P2`); thứ tự mẫu và `lot_sha256` khớp khi rút lại | Xong |
 | T7–T8 · Phản biện | <câu hỏi/trả lời, slide> | <số liệu dẫn chứng> | <present.pdf / verdict_revised.json nếu có> | <điền> |
 
 Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số liệu từng lô. Nêu người phối hợp; chỉ ghi phần mình thực hiện.
@@ -53,11 +53,19 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 
 ## 5. Tự đối chiếu sau T7 và phản biện
 
-- Thông tin Coach công bố liên quan phần tôi làm: <điền>
-- Một điều tôi bỏ sót, đổi ý hoặc còn phân vân: <điền>
-- Vì sao bằng chứng ban đầu chưa đủ / vì sao giữ kết luận: <số và nguồn>
-- Phần đã kiểm và phần chưa kiểm: <điền>
-- Đóng góp cho phản biện và bài học áp dụng lần sau: <điền cụ thể>
+- Thông tin Coach công bố liên quan phần tôi làm: Coach giữ đáp án lỗi thật của từng lô ở chế độ riêng để chấm, không công bố. Vì vậy phần này tự đối chiếu với số liệu QC 60 box (`qc.csv`) và `batch_report_sau_sua.json`, chưa phải đối chiếu với đáp án.
+- Một điều tôi bỏ sót, đổi ý hoặc còn phân vân:
+  - **Đổi ý ở lo3:** vòng 1 tôi nghi `L-YAW` Cyclist (41 % ngược Car gần nhất, 7/17 cặp). QC cho 0/11 E1 và P3 thấy 4/4 Cyclist đúng hướng, nên tín hiệu đó là nhầm: Cyclist đi ngược chiều Car là chuyện bình thường ở giao lộ.
+  - **Script bỏ sót E6 (box ma):** QC thấy 18/60 box E6 (lo3 5/11, lo4 4/9) nhưng script không có quy tắc nào bắt được, vì box ma vẫn có điểm LiDAR (hàng rào, bụi cây, tủ điện).
+  - **Script bỏ sót E1 lẻ ở Car:** lo4 s03f52 p21 ngược 180°; `batch_rule_yaw` chỉ đo trục điểm nên không phân biệt được đầu và đuôi xe.
+  - **Còn phân vân ở lo6:** Pedestrian vẫn có cờ `L-Z` sau sửa (n = 5, +0,47 m). Cỡ mẫu quá nhỏ nên nhóm vẫn Release, chưa chắc đó là lỗi thật hay nhiễu.
+- Vì sao bằng chứng ban đầu chưa đủ / vì sao giữ kết luận:
+  - **lo3:** tỉ lệ 41 % chỉ cao hơn lô khác (0–37 %) một chút, không có số đo thứ hai đi kèm, nên chưa đủ để sửa. Tôi đã bàn giao cho P3 kiểm thay vì tự sửa, đúng với kết quả QC.
+  - **Giữ lo1:** shift_cyclist 0,284 → 0,014 m; QC 11 box trên tệp cuối có 0 E7.
+  - **Giữ lo6:** Car đáy − mặt đất +0,52 → +0,12 m (đối chứng +0,06 m).
+  - **Giữ lo4:** E3 48 → 1 trong script; QC 0/9 E3.
+- Phần đã kiểm và phần chưa kiểm: đã kiểm bằng số LiDAR 7 lượt soi (audit_log) và 12 box QC. Chưa xem ảnh camera cho phần tôi chấm, nên E4/E5 (sai class, nhầm vật) ở 12 box đó có thể còn sót. Chưa kiểm T1.
+- Đóng góp cho phản biện và bài học áp dụng lần sau: chuẩn bị slide 3 (script cảnh báo đúng và nhầm ở đâu: [B_slide3_script.md](B_slide3_script.md)). Bài học: cờ của script là gợi ý chỗ cần mở, không phải kết luận. Mỗi cờ cần ít nhất hai số đo độc lập và một lô đối chứng; với lỗi script không đo được (E6, E1 lẻ), phải dựa vào QC có xem camera.
 - Nếu dùng AI khi được Coach cho phép: <nội dung hỗ trợ và cách tự kiểm quy tắc; không đưa dữ liệu VF>
 
 ## 6. Exit ticket — tự trả lời đủ 3 câu
