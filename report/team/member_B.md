@@ -1,14 +1,14 @@
 # Báo cáo cá nhân · Thành viên B / P2 · Day 25
 
-> Mẫu chưa có kết quả thực nghiệm. Điền số liệu thật và nguồn; phần chưa làm ghi “chưa kiểm”. Đổi tên thành `<MSSV>_<HoTen>.md` trước khi nộp, khớp [TEAM.md](../../TEAM.md).
+> Đã điền T3 và vòng 1–2 bằng số liệu thật ngày 11/12/2026. Phần chưa làm ghi “chưa kiểm”. Đổi tên thành `<MSSV>_<HoTen>.md` trước khi nộp, khớp [TEAM.md](../../TEAM.md).
 
 ## 1. Thông tin và nhiệm vụ
 
-- Họ và tên / MSSV: <điền>
+- Họ và tên / MSSV: Phạm Văn Hùng / 2A202603161
 - Nhóm / lớp / level: <điền>
 - Mã vai trong log và QC: `P2`
 - Trách nhiệm chính: Script đo cả lô và hỗ trợ sửa.
-- Thời gian thực hiện: <điền>
+- Thời gian thực hiện: 11/12/2026
 
 Hoàn thiện src/batch_checks.py, chạy đủ 6 lô; ghi quy tắc/ngưỡng/giới hạn trong script_note.md; hỗ trợ tham số sửa theo số đo và chạy báo cáo trước/sau; chuẩn bị slide 3.
 
@@ -16,11 +16,11 @@ Hoàn thiện src/batch_checks.py, chạy đủ 6 lô; ghi quy tắc/ngưỡng/g
 
 | Công việc | Tôi trực tiếp thực hiện | Kết quả / số liệu | Tệp, dòng log hoặc commit bằng chứng | Trạng thái |
 | --- | --- | --- | --- | --- |
-| Nhiệm vụ chuyên trách | <điền> | <điền> | <điền> | <điền> |
+| Nhiệm vụ chuyên trách · T3 script | Viết `batch_rule_size` (L-SIZE), `batch_rule_center` (L-XY), `batch_rule_yaw` (L-YAW); đổi L-Z sang so với mặt đất cục bộ; lô L-NONE vẫn ghi số đo | Chạy 6 lô: lo1 L-XY, lo4 L-SIZE (Car x0,80–0,83), lo5 L-Z + L-SIZE (Pedestrian, n = 10), lo6 L-Z (Car +0,52 m); 516 cờ box. Kiểm trên 6 lô giả: bắt đủ 4 loại lỗi, 2 lô sạch không cờ | [batch_checks.py](../../src/batch_checks.py), [batch_report.json](../../ket-qua/batch_report.json), [script_note.md](../../ket-qua/script_note.md) | Xong |
 | T1 · Frame Day 24 | <frame, thao tác> | <giữ/sửa/xóa/thêm, cost> | <prelabel_report.md / đầu ra cost> | <điền> |
-| T4 · Vòng 1: lo3 | <phân tích báo cáo> | <class, cỡ mẫu, chỉ số, tham chiếu> | <batch_report.json: lô/class/quy tắc> | <điền> |
-| T4 · Vòng 2: lo1, lo2 | <mở box / sửa / giữ> | <tham số, phạm vi, số box> | <audit_log.csv, fix_log.csv> | <điền> |
-| T4 · Vòng 3: lo6 | <xác minh> | <trước/sau, box khác> | <log, batch_report_sau_sua.json> | <điền> |
+| T4 · Vòng 1: lo3 | Đọc batch_report lo3, so với 5 lô còn lại | L-NONE. Car đáy − mặt đất +0,05 m (n = 130), size 0,91/0,96/0,96 so tham chiếu, lệch tâm 0,08 m. Dấu hiệu duy nhất: 41 % Cyclist ngược chiều Car gần nhất (7/17 cặp), các lô khác 0–37 % | batch_report.json mục lo3; script_note.md mục 3 | Xong; bàn giao P3 xem camera |
+| T4 · Vòng 2: lo1, lo2 | lo1: kiểm 3 Cyclist, đo độ dịch tối ưu, sửa cả lô. lo2: kiểm 2 box có cờ lẻ, không sửa | lo1: `--dx -0.35 --dy 0.35`, mọi class, 220 box; shift_cyclist 0,284 → 0,014 m, hết cờ L-XY. lo2: 1 E3 nhẹ, 1 OK | [audit_log.csv](../../ket-qua/audit_log.csv) 5 dòng P2, [fix_log.csv](../../ket-qua/fix_log.csv), [lo1_fixed.json](../../ket-qua/lo1_fixed.json), [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json) | Xong; chờ P3 xác minh |
+| T4 · Vòng 3: lo6 | chưa kiểm | chưa kiểm | — | Chờ P1 sửa lo6 |
 | T6 · QC phần được giao | <lô, tệp cuối, số box> | <OK, E1–E8, mức lỗi> | <qc.csv: dòng tôi xem> | <điền> |
 | T7–T8 · Phản biện | <câu hỏi/trả lời, slide> | <số liệu dẫn chứng> | <present.pdf / verdict_revised.json nếu có> | <điền> |
 
@@ -32,24 +32,24 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 
 | Phần | Kết luận của tôi | Dấu hiệu / số đo / frame / box | Cần xem thêm hoặc làm tiếp |
 | --- | --- | --- | --- |
-| T1 · Frame đo mốc đối chiếu | <điền> | <điền> | <điền> |
-| Vòng 1 · lo3 | <giả thuyết L-* hoặc chưa đủ bằng chứng> | <class, n, chỉ số, so sánh> | <điền> |
-| Vòng 2 · lo1, lo2 | <giữ/sửa, lý do> | <frame, pp_id, phép sửa> | <điền> |
+| T1 · Frame đo mốc đối chiếu | chưa kiểm | — | Theo prelabel_report.md của P1 |
+| Vòng 1 · lo3 | Chưa đủ bằng chứng; nghi L-YAW Cyclist, mức yếu | 41 % Cyclist ngược Car gần nhất (7/17 cặp) so với 0–37 % ở lô khác; mọi chỉ số L-Z/L-SIZE/L-XY dưới ngưỡng | P3 xem camera pp_id 802 (s01f33) và 957 (s03f45); nếu đúng hướng thì giữ L-NONE |
+| Vòng 2 · lo1, lo2 | lo1 sửa L-XY cả lô; lo2 giữ nguyên | lo1: s01f29 pp_id 339, 46; s05f39 pp_id 676 lệch cùng hướng (+0,2…+0,4; −0,1…−0,3) m; dịch (−0,35; +0,35) làm số điểm trong box tăng (203 → 428) trong khi lô sạch giảm. lo2: shape #29487 cao 1,15 m (E3), #29551 OK | P3 xem trực quan ≥ 2 box khác của lo1; chưa xem ảnh camera |
 | Vòng 3 · lo6 | <giữ/hoàn tác, lý do> | <số trước/sau, box khác> | <điền> |
-| Cảnh báo script tôi cho là nhầm | <điền hoặc chưa xác định> | <quy tắc, số đo, đối chứng> | <cách xác minh> |
-| Box tôi định giữ nhưng sau đó phải sửa | <điền hoặc chưa gặp> | <frame, pp_id, lỗi, bằng chứng> | <điền> |
+| Cảnh báo script tôi cho là nhầm | L-Z Cyclist lo1 sau sửa (+0,31 m) | Đáy box − điểm thấp nhất dưới xe = −0,05 m, ngang lo2–lo5; chỉ lo6 lệch thật (+0,27 m) | Đo trực tiếp điểm trong footprint thay cho vòng mặt đất 0–4 m |
+| Box tôi định giữ nhưng sau đó phải sửa | Car lo1 | Ban đầu chỉ định sửa Cyclist vì script chỉ cờ Cyclist; thử dịch thì Car cũng tăng điểm x1,40 → sửa mọi class | Ghi vào slide 3 như chỗ script bỏ sót |
 
 ## 4. Một quyết định có bằng chứng của tôi
 
-- Lô / class / frame / box: <điền>
-- Nhận định ban đầu và cơ sở: <điền>
-- Bằng chứng mới, cỡ mẫu và nguồn: <điền>
-- Quyết định đã đổi sau khi mở box: <điền; nếu chưa có, ghi đúng thực tế>
-- Tham số sửa, phạm vi, đơn vị: <điền hoặc không sửa>
-- Chỉ số trước → sau, so với lô khác hoặc tham chiếu: <điền>
-- Xác minh trên box khác: <ít nhất 2 box khác nếu đã sửa; frame/pp_id, kết quả, dòng audit_log>
-- Giữ hay hoàn tác, lý do: <điền>
-- Lượt soi tôi đã dùng trong ngân sách 40: <đếm opened=Y của P2; không cộng QC T6>
+- Lô / class / frame / box: lo1 / mọi class / s01f29 p37, p13; s05f39 p23
+- Nhận định ban đầu và cơ sở: P1 nghi L-Z ở Cyclist/Pedestrian (đáy −1,183 m so với tham chiếu −1,56 m).
+- Bằng chứng mới, cỡ mẫu và nguồn: so với mặt đất cục bộ, Cyclist lo1 chỉ +0,21 m (bằng lo4); quy tắc L-XY thấy tâm Cyclist lệch 0,28 m, 95 % cùng hướng (n = 63).
+- Quyết định đã đổi sau khi mở box: từ L-Z (Cyclist) sang L-XY cả lô, sửa mọi class chứ không chỉ Cyclist.
+- Tham số sửa, phạm vi, đơn vị: dx −0,35 m, dy +0,35 m, 220 box, mọi class.
+- Chỉ số trước → sau, so với lô khác hoặc tham chiếu: shift_cyclist 0,284 → 0,014 m; cùng phép dịch ở lo2/lo3/lo5 làm số điểm trong box giảm còn 0,3–0,7 lần (đối chứng).
+- Xác minh trên box khác: s01f59 pp_id 447 (2639 → 3007 điểm), pp_id 198 (1198 → 1428 điểm), bằng số liệu; P3 xem trực quan ở vòng 3.
+- Giữ hay hoàn tác, lý do: giữ, vì hết cờ L-XY và số điểm trong box tăng ở box đã sửa lẫn box đối chứng.
+- Lượt soi tôi đã dùng trong ngân sách 40: 5 (lo1: 3, lo2: 2).
 
 ## 5. Tự đối chiếu sau T7 và phản biện
 

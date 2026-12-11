@@ -1,0 +1,6 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p37,Cyclist,2,P2,Y,E7,chinh,lot,Y,"pp_id 339, 8.7 m: tâm box lệch (+0.39,-0.09) m so với tâm điểm LiDAR; dịch (-0.35,+0.35) thì lệch còn (0.07,0.07). Có thêm E2 lẻ (đáy cao hơn mặt đất 0.49 m)"
+lo1,s01f29,p13,Cyclist,2,P2,Y,E7,chinh,lot,Y,"pp_id 46, 14.4 m: lệch (+0.39,-0.26) m; sau dịch số điểm trong box 203 -> 428"
+lo1,s05f39,p23,Cyclist,2,P2,Y,E7,chinh,lot,Y,"pp_id 676, 19.8 m, frame khác: cùng hướng lệch (+0.23,-0.21); sau dịch 212 -> 345 điểm. Có thêm E2 lẻ (đáy cao 1.08 m) ghi phiếu"
+lo2,s01f05,p3,Cyclist,2,P2,Y,E3,nhe,box,N,"pp_id trống, CVAT shape #29487, 22.4 m: cao 1.15 m < 1.4 m (Bảng 4.3). E2 của script là do địa hình: đáy thấp hơn điểm thấp nhất trong box 0.33 m"
+lo2,s02f22,p9,Car,2,P2,Y,OK,,box,N,"pp_id trống, CVAT shape #29551, 39 m: kích thước 4.44x1.91x1.56 hợp lý; E2 của script là do dốc, điểm thấp nhất trong box cao hơn đáy 0.58 m"
