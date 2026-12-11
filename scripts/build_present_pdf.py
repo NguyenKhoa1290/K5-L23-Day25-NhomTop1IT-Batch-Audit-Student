@@ -155,7 +155,7 @@ def build_slide_1(out_dir: Path):
         0.015, 0.5,
         "Điểm nhấn chính (A/P1):\n"
         "• 3 lô mắc lỗi cả lô rõ rệt đã được sửa bằng phép biến đổi đồng nhất: lo1 (L-XY), lo4 (L-SIZE Car), lo6 (L-Z).\n"
-        "• 2 lô sạch đã xác nhận không sửa: lo2 (L-NONE) và lo5 (bác bỏ cờ nhầm L-Z/L-SIZE ở Pedestrian n=10 bằng kiểm tra camera).\n"
+        "• 3 lô sạch đã xác nhận giữ nguyên bản gốc: lo2 (L-NONE), lo3 (4/4 Cyclist frame 16–17 OK) và lo5 (bác bỏ cờ nhầm Pedestrian n=10).\n"
         "• T5 đã tách lỗi lẻ phổ biến của model (TK-1..TK-4: box ma cây/cọc, box ma vùng ego r < 2 m, Cyclist xa thiếu cao, E6 tầm 20–35 m).",
         fontsize=9.3, color=TEXT, va="center", linespacing=1.45,
     )
@@ -238,7 +238,7 @@ def build_slide_3(out_dir: Path):
         ["lo5", "L-Z, L-SIZE", "Chỉ Pedestrian n=10: +0,49 m; 20% bảng", "P5 mở 2 Ped ma E6 (cây/cọc) + 2 Car OK → L-NONE", "Báo nhầm do mẫu nhỏ + box ma"],
         ["lo6", "L-Z", "Car +0,52 m, Cyclist +0,56 m; 78% E2", "Đối chứng 2 cách đo chọn dz -0,40 m (tránh hạ quá tay -0,52 m)", "Cảnh báo đúng & mạnh"],
         ["lo2", "L-NONE", "Car lệch 0,46 m nhưng chỉ 54% cùng hướng", "P2 mở 2 box: 1 E3 nhẹ, 1 OK → đúng không có lỗi cả lô", "Loại trừ đúng (không báo nhầm)"],
-        ["lo3", "L-NONE", "41% Cyclist ngược Car (7/17 cặp)", "Dấu hiệu yếu; LiDAR không thấy đầu–đuôi Car 180°", "Cần camera bù giới hạn LiDAR"],
+        ["lo3", "L-NONE", "41% Cyclist ngược Car (7/17 cặp)", "P3 mở 4/4 Cyclist frame 16–17 OK (Job 73 mất 4 frame đầu)", "Loại trừ đúng; bù giới hạn LiDAR bằng camera"],
     ]
     ax_tbl = fig.add_axes([0.03, 0.27, 0.94, 0.54])
     style_table(ax_tbl, headers, rows, col_widths=[0.06, 0.14, 0.25, 0.34, 0.21], font_size=8.6, row_height=1.85)

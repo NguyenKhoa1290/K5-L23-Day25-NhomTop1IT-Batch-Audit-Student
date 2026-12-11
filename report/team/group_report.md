@@ -16,7 +16,7 @@ Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, s�
 
 | Thành viên / vai | Phụ trách | Sản phẩm thực tế / commit | Báo cáo cá nhân |
 | --- | --- | --- | --- |
-| A / P1 | T1, kế hoạch và điều phối chuyên môn | Vòng 1 `lo1`–`lo2` ([A_job71_72_round1.md](A_job71_72_round1.md)); thống nhất phương án `lo6` `dz -0,40` ([A_ban_giao_E_lo6.md](A_ban_giao_E_lo6.md), [A_lo6_round2_review.md](A_lo6_round2_review.md)); *chờ T1, T2, log V2 `lo6`, T6–T8* | [A — Nguyễn Đăng Khoa](2A202603168_NguyenDangKhoa.md) |
+| A / P1 | T1, kế hoạch và điều phối chuyên môn | Đã điền MSSV `TEAM.md` & đổi tên báo cáo; Vòng 1 `lo1`–`lo2` ([A_job71_72_round1.md](A_job71_72_round1.md)); thống nhất phương án `lo6` `dz -0,40` ([A_ban_giao_E_lo6.md](A_ban_giao_E_lo6.md), [A_lo6_round2_review.md](A_lo6_round2_review.md)); kiểm 12 mẫu QC T6 ([A_QC_T6_review.md](A_QC_T6_review.md)); *chờ đẩy `audit_plan.md`, `prelabel_report.md`, Slide 1* | [A — Nguyễn Đăng Khoa](2A202603168_NguyenDangKhoa.md) |
 | B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất (`9c52b50`); Vòng 1 `lo3`, Vòng 2 `lo1` & `lo2` (`673e21e`); `scripts/verify_fix.py` (`58d8826`), Vòng 3 `lo6` thay bản CVAT bằng `dz -0,40` (`7013cc3`, [B_lo6_round3_review.md](B_lo6_round3_review.md)); hỗ trợ & tạo `lo4_fixed.json` (`af51b18`, [B_ho_tro_lo4.md](B_ho_tro_lo4.md)); bảng T5 ([B_bang_class_khoang_cach.md](B_bang_class_khoang_cach.md)), nháp Slide 3 ([B_slide3_script.md](B_slide3_script.md)) | [B — Phạm Văn Hùng](2A202603161_PhamVanHung.md) |
 | C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | Hoàn tất T5 (`model_defect_report.md`, `TK-1`–`TK-4`), Vòng 1 `lo4`, mở CVAT Vòng 2 `lo3` (`4` lượt `P3`, `Job 73`) & Vòng 3 `lo1` (`2` lượt `P3`, `Job 71`), tổng hợp ngân sách `22/40` và nháp Slide 2 ([C_slide2_budget.md](C_slide2_budget.md)); *chờ T2 của A và QC T6 của D* | [C — Trịnh Xuân Toàn](2A202603121_TrinhXuanToan.md) |
 | D / P4 | QC và quyết định cho 6 lô | Đã điền MSSV `TEAM.md` & đổi tên báo cáo cá nhân; Vòng 1 `lo5` ([D_job75_round1.md](D_job75_round1.md)); Vòng 2 `lo4` (3 box `P4` trong `audit_log.csv`: `s02f06/p12`, `s03f52/p15`, `s04f07/p20`, `c0a1601`); *chuẩn bị Vòng 3 `lo3`, T6 (`qc.csv`, `decision.md`, `diagnosis.json`), Slide 4* | [D — Lê Đức Lượng](2A202603137_LeDucLuong.md) |
@@ -47,13 +47,13 @@ Công sửa = 0,3 × xóa + 1 × thêm + 0,5 × sửa theo rubric. Kết quả c
 
 | Lô | Kế hoạch lượt soi | T1 thuộc 6 lô | T4 thực dùng | Tổng opened=Y | Lý do thay đổi |
 | --- | ---: | ---: | ---: | ---: | --- |
-| lo1 | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo2 | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo3 | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo4 | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo5 | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo6 | <điền> | <điền> | <điền> | <điền> | <điền> |
-| **Cộng** | **40** | <điền> | <điền> | **<thực dùng ≤ 40>** | <điền> |
+| lo1 | 7 | 0 | 5 (`P2`: 3 V2, `P3`: 2 V3) | **5** | Trong kế hoạch (dư 2 dự phòng) |
+| lo2 | 7 | 0 | 2 (`P2`: 2 V2) | **2** | Lô sạch `L-NONE`, không sửa nên không cần V3 |
+| lo3 | 7 | 0 | 4 (`P3`: 4 V2) | **4** | Kiểm 4 Cyclist frame 16–17 `OK`, giữ gốc `L-NONE` |
+| lo4 | 7 | 0 | 5 (`P4`: 3 V2, `P5`: 2 V3) | **5** | Đủ 3 vòng, không trùng box (dư 2 dự phòng) |
+| lo5 | 6 | 0 | 4 (`P5`: 4 V2) | **4** | Dùng 3 + 1 dự phòng bác bỏ cờ nhầm `Ped`, tiết kiệm V3 |
+| lo6 | 6 | 0 | 2 (`P2`: 2 V3) | **2** | `P1` chưa bổ sung dòng V2 vào `audit_log.csv` |
+| **Cộng** | **40** | **0** | **22** | **22 / 40** | Còn **18 lượt** (`≤ 40`, đạt ngân sách) |
 
 Nguồn: [audit_plan.md](../../ket-qua/audit_plan.md), [audit_log.csv](../../ket-qua/audit_log.csv), đầu ra `python scripts/audit_report.py ket-qua/audit_log.csv`. Mọi lần mở lại ở T4 tính lượt; QC T6 không cộng ở đây. Thay đổi sau hạn ghi giờ/lý do trong kế hoạch gốc.
 
