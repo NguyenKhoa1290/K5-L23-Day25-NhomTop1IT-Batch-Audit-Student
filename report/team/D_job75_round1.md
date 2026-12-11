@@ -1,6 +1,6 @@
 # P4 · Vòng 1 · Đọc báo cáo script cho `lo5` (Task 61 / Job 75)
 
-- Người thực hiện: Thành viên D / mã vai `P4`.
+- Người thực hiện: **Lê Đức Lượng** (`2A202603137`) — Thành viên D / mã vai `P4`.
 - Ngày thực hiện: 11/12/2026 (GMT+7).
 - Phạm vi: `lo5` — Task 61 / Job 75 (`frame 24–29`: `s01f18`, `s01f40`, `s02f33`, `s04f13`, `s04f58`, `s05f19`).
 - Ngân sách đã dùng trong bước này: **0 lượt soi (`opened=Y`)**. Chỉ phân tích trên báo cáo script có sẵn (`ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/script_note.md`, `report/team/B_bang_class_khoang_cach.md`), không mở box trên CVAT ở Vòng 1.
