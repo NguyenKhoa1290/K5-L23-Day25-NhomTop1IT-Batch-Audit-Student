@@ -112,7 +112,7 @@ def build_slide_1(out_dir: Path):
             "lo1", "L-XY (mọi class)",
             fix_rows["lo1"]["param"] + " = " + fix_rows["lo1"]["value"] + " (220 box)" if "lo1" in fix_rows else "Chưa sửa",
             "shift_cyclist 0,284 → 0,014 m; điểm/Cyclist 51 → ~89; hết L-XY",
-            "P2 đối chứng số liệu; chờ P3 mở V3",
+            "P2 đối chứng số liệu; P3 mở V3 s01f59/p15, p21 (giữ)",
         ],
         [
             "lo2", "L-NONE", "Không sửa (giữ gốc)",
@@ -120,15 +120,15 @@ def build_slide_1(out_dir: Path):
             "Không cần V3",
         ],
         [
-            "lo3", "Chờ P3 chốt V2", "Chưa sửa (dấu hiệu yếu 41% Cyclist ngược Car)",
-            "Car đáy +0,049 m, size 0,91/0,96/0,96; 7/17 cặp Cyclist ngược",
-            "Chờ P3 mở camera & P4 V3",
+            "lo3", "L-NONE (giữ gốc)", "Không sửa (Job 73 mất 111+ box ở 4 frame đầu)",
+            "Car đáy +0,049 m, size 0,91/0,96/0,96; P3 mở 4 Cyclist frame 16–17 OK",
+            "P3 giữ gốc L-NONE; chờ D QC task mới",
         ],
         [
             "lo4", "L-SIZE (Car)",
             "Car × 1,18 --keep-base (135 Car)" if "lo4" in fix_rows else "Chưa sửa",
             "Car 3,54×1,49×1,27 → 4,18×1,75×1,50; Bảng 4.3 0% → 65,2%; E3 48 → 1",
-            "P5 mở 2 box Job 74 (OK → Giữ)",
+            "P4 mở 3 box V2; P5 mở 2 box V3 Job 74 (OK → Giữ)",
         ],
         [
             "lo5", "L-NONE (bác bỏ cờ)", "Không sửa (giữ gốc)",
