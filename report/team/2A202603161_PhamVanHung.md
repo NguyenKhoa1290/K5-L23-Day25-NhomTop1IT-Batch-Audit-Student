@@ -20,7 +20,7 @@ Hoàn thiện src/batch_checks.py, chạy đủ 6 lô; ghi quy tắc/ngưỡng/g
 | T1 · Frame Day 24 | <frame, thao tác> | <giữ/sửa/xóa/thêm, cost> | <prelabel_report.md / đầu ra cost> | <điền> |
 | T4 · Vòng 1: lo3 | Đọc batch_report lo3, so với 5 lô còn lại | L-NONE. Car đáy − mặt đất +0,05 m (n = 130), size 0,91/0,96/0,96 so tham chiếu, lệch tâm 0,08 m. Dấu hiệu duy nhất: 41 % Cyclist ngược chiều Car gần nhất (7/17 cặp), các lô khác 0–37 % | batch_report.json mục lo3; script_note.md mục 3 | Xong; bàn giao P3 xem camera |
 | T4 · Vòng 2: lo1, lo2 | lo1: kiểm 3 Cyclist, đo độ dịch tối ưu, sửa cả lô. lo2: kiểm 2 box có cờ lẻ, không sửa | lo1: `--dx -0.35 --dy 0.35`, mọi class, 220 box; shift_cyclist 0,284 → 0,014 m, hết cờ L-XY. lo2: 1 E3 nhẹ, 1 OK | [audit_log.csv](../../ket-qua/audit_log.csv) 5 dòng P2, [fix_log.csv](../../ket-qua/fix_log.csv), [lo1_fixed.json](../../ket-qua/lo1_fixed.json), [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json) | Xong; chờ P3 xác minh |
-| T4 · Vòng 3: lo6 | chưa kiểm | chưa kiểm | — | Chờ P1 sửa lo6 |
+| T4 · Vòng 3: lo6 | Xác minh bản P1 xuất từ CVAT: bị xoay −90°, chỉ 60/192 box, điểm/box về 0 → không giữ. Được P1 đồng ý, thay bằng `fix_lot --dz -0.40`, xác minh lại | Car đáy − mặt đất +0,52 → +0,12 m (đối chứng +0,06), Cyclist +0,55 → +0,15 (+0,09); điểm/box 60 → 74 và 57 → 75; E2 Car 91 → 37. Còn cờ L-Z do Pedestrian n = 5 | [B_lo6_round3_review.md](B_lo6_round3_review.md), audit_log 2 dòng P2 vòng 3, fix_log dòng lo6, [lo6_fixed.json](../../ket-qua/lo6_fixed.json) | Xong |
 | T6 · QC phần được giao | <lô, tệp cuối, số box> | <OK, E1–E8, mức lỗi> | <qc.csv: dòng tôi xem> | <điền> |
 | T7–T8 · Phản biện | <câu hỏi/trả lời, slide> | <số liệu dẫn chứng> | <present.pdf / verdict_revised.json nếu có> | <điền> |
 
@@ -35,7 +35,7 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 | T1 · Frame đo mốc đối chiếu | chưa kiểm | — | Theo prelabel_report.md của P1 |
 | Vòng 1 · lo3 | Chưa đủ bằng chứng; nghi L-YAW Cyclist, mức yếu | 41 % Cyclist ngược Car gần nhất (7/17 cặp) so với 0–37 % ở lô khác; mọi chỉ số L-Z/L-SIZE/L-XY dưới ngưỡng | P3 xem camera pp_id 802 (s01f33) và 957 (s03f45); nếu đúng hướng thì giữ L-NONE |
 | Vòng 2 · lo1, lo2 | lo1 sửa L-XY cả lô; lo2 giữ nguyên | lo1: s01f29 pp_id 339, 46; s05f39 pp_id 676 lệch cùng hướng (+0,2…+0,4; −0,1…−0,3) m; dịch (−0,35; +0,35) làm số điểm trong box tăng (203 → 428) trong khi lô sạch giảm. lo2: shape #29487 cao 1,15 m (E3), #29551 OK | P3 xem trực quan ≥ 2 box khác của lo1; chưa xem ảnh camera |
-| Vòng 3 · lo6 | <giữ/hoàn tác, lý do> | <số trước/sau, box khác> | <điền> |
+| Vòng 3 · lo6 | Hoàn tác bản xuất CVAT, giữ bản dz −0,40 | Bản CVAT: khớp phép xoay −90° ở 6 frame (sai số 0,09–0,26 m), mất 135 box. Bản dz −0,40: s05f41 `pp_id` 876 khe hở 0,64 → 0,24 m, `pp_id` 500 0,51 → 0,11 m, hết E2 | P4 xét Pedestrian lo6 (n = 5, còn +0,47 m) trong QC; chưa xem trực quan vì Job 76 lệch trục |
 | Cảnh báo script tôi cho là nhầm | L-Z Cyclist lo1 sau sửa (+0,31 m) | Đáy box − điểm thấp nhất dưới xe = −0,05 m, ngang lo2–lo5; chỉ lo6 lệch thật (+0,27 m) | Đo trực tiếp điểm trong footprint thay cho vòng mặt đất 0–4 m |
 | Box tôi định giữ nhưng sau đó phải sửa | Car lo1 | Ban đầu chỉ định sửa Cyclist vì script chỉ cờ Cyclist; thử dịch thì Car cũng tăng điểm x1,40 → sửa mọi class | Ghi vào slide 3 như chỗ script bỏ sót |
 
@@ -49,7 +49,7 @@ Nếu phụ trách hai lô trong một vòng, tách riêng kết luận và số
 - Chỉ số trước → sau, so với lô khác hoặc tham chiếu: shift_cyclist 0,284 → 0,014 m; cùng phép dịch ở lo2/lo3/lo5 làm số điểm trong box giảm còn 0,3–0,7 lần (đối chứng).
 - Xác minh trên box khác: s01f59 pp_id 447 (2639 → 3007 điểm), pp_id 198 (1198 → 1428 điểm), bằng số liệu; P3 xem trực quan ở vòng 3.
 - Giữ hay hoàn tác, lý do: giữ, vì hết cờ L-XY và số điểm trong box tăng ở box đã sửa lẫn box đối chứng.
-- Lượt soi tôi đã dùng trong ngân sách 40: 5 (lo1: 3, lo2: 2).
+- Lượt soi tôi đã dùng trong ngân sách 40: 7 (lo1: 3, lo2: 2, lo6: 2).
 
 ## 5. Tự đối chiếu sau T7 và phản biện
 

@@ -312,24 +312,22 @@
     "flag": true,
     "type": "L-Z",
     "evidence": {
-      "median_base_car": -1.23,
+      "median_base_car": -1.63,
       "n_car": 128,
-      "median_base_minus_ground_car": 0.518,
+      "median_base_minus_ground_car": 0.118,
       "n_ground_car": 117,
-      "share_e2_car": 0.78,
-      "suggest_dz_car": -0.518,
-      "median_base_cyclist": -0.89,
+      "share_e2_car": 0.32,
+      "median_base_cyclist": -1.29,
       "n_cyclist": 59,
-      "median_base_minus_ground_cyclist": 0.555,
+      "median_base_minus_ground_cyclist": 0.155,
       "n_ground_cyclist": 56,
-      "share_e2_cyclist": 0.71,
-      "suggest_dz_cyclist": -0.555,
-      "median_base_pedestrian": -0.852,
+      "share_e2_cyclist": 0.55,
+      "median_base_pedestrian": -1.252,
       "n_pedestrian": 5,
-      "median_base_minus_ground_pedestrian": 0.873,
+      "median_base_minus_ground_pedestrian": 0.473,
       "n_ground_pedestrian": 5,
       "share_e2_pedestrian": 0.8,
-      "suggest_dz_pedestrian": -0.873
+      "suggest_dz_pedestrian": -0.473
     },
     "rule": "batch_rule_base"
   }

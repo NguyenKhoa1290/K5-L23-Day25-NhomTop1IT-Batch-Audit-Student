@@ -35,7 +35,7 @@ Kết quả chạy trên 6 lô thật (`batch_report.json`, 516 cờ box trong `
 | lo3 | không | Mọi chỉ số dưới ngưỡng. Cyclist quay ngược so với Car: 41 % (7/17 cặp), cao nhất trong 6 lô (các lô khác 0–37 %) | Dấu hiệu yếu, xem mục 3 |
 | lo4 | L-SIZE | Car n = 135: 3,54 × 1,49 × 1,27 m, bằng 0,80/0,83/0,82 lần cỡ tham chiếu; 0 % Car nằm trong Bảng 4.3 | Mạnh |
 | lo5 | L-Z, L-SIZE | Chỉ ở Pedestrian n = 10: đáy cao hơn mặt đất 0,49 m, 20 % trong Bảng 4.3. Car và Cyclist bình thường | Yếu: mẫu nhỏ |
-| lo6 | L-Z | Mọi class đều cao hơn mặt đất: Car +0,52 m (n = 117), Cyclist +0,56 m (n = 56), Pedestrian +0,87 m (n = 5); 78 % Car có E2 | Mạnh |
+| lo6 | L-Z | Mọi class đều cao hơn mặt đất: Car +0,52 m (n = 117), Cyclist +0,56 m (n = 56), Pedestrian +0,87 m (n = 5); 78 % Car có E2 | Mạnh. Đã sửa dz −0,40: Car +0,12, Cyclist +0,15 m; còn cờ do Pedestrian n = 5 |
 
 Cảnh báo nhầm đã thấy:
 
