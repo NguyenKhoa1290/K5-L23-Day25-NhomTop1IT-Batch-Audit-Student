@@ -8,7 +8,7 @@
 - Thành viên, MSSV và lịch luân chuyển: [TEAM.md](../../TEAM.md).
 - URL fork: https://github.com/NguyenKhoa1290/K5-L23-Day25-NhomTop1IT-Batch-Audit-Student
 - Commit kế hoạch / thời điểm push: `057ad9c` (A/P1 bổ sung hồi cứu `ket-qua/audit_plan.md` và `ket-qua/prelabel_report.md` lúc 11/12/2026 23:20 GMT+7; không có bằng chứng push trước 15:00)
-- Commit tag lock-d25 / submit-d25: *chờ mốc khóa 17:25 và nộp sau T8*
+- Commit tag `lock-d25` / `submit-d25`: `lock-d25` tại commit `a5f1e2c` (đạt `python -m labkit --checkpoint lock` với đủ `data/` và `60/60` QC); `submit-d25` chuẩn bị đẩy ngay sau khi các thành viên hoàn tất mục 5 / Exit Ticket.
 
 Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, sửa khi đủ bằng chứng, xác minh và quyết định Release / Hold / Rework trên phiên bản cuối. Ngân sách T1 thuộc 6 lô và T4 ≤ 40 lượt soi; QC T6 tính riêng.
 
@@ -144,16 +144,26 @@ Root cause cho Hold/Rework thuộc `nhãn`, `model`, `cảm biến`, `quy trình
 
 ## 9. T7–T8 — Phản biện và điều bỏ sót
 
-| Lô / vấn đề | Nhận định ở lock-d25 | Thông tin mới / nguồn | Giữ hay đổi, lý do bằng số | Quyết định cuối / root_cause khi cần |
+> **Thông tin từ Coach:** Lab Coach Nguyễn Đức Minh xác nhận bộ đáp án ground truth T7 là **private** phục vụ chấm điểm nên không công bố. Nhóm tiến hành tự rà soát chéo toàn bộ hồ sơ đã khóa tại tag `lock-d25` (`a5f1e2c`) và đối chiếu ngược với `batch_report_sau_sua.json`, `audit_log.csv`, `fix_log.csv`, `qc.csv` (`60/60`) để kiểm chứng căn cứ giữ quyết định.
+
+| Lô / vấn đề | Nhận định ở `lock-d25` | Thông tin mới / nguồn rà soát | Giữ hay đổi, lý do bằng số | Quyết định cuối / `root_cause` |
 | --- | --- | --- | --- | --- |
-| <điền> | <điền> | <điền> | <điền> | <điền> |
+| `lo1` (`L-XY`) | `Release` (`lo1_fixed.json`, `dx -0,35; dy +0,35`) | `qc_sample.py summary`: `11` box (`4 OK`, `7 chinh`, `0 nang`, `0/11 E7`), `shift_cyclist 0,284 → 0,014 m`; `P3` xác minh V3 `s01f59/p15, p21` | **Giữ** — hết sạch lỗi cả lô `L-XY` (`0/11 E7` trong QC), không phát sinh lỗi nặng | `Release` / — |
+| `lo2` (`L-NONE`) | `Release` (bản gốc) | `qc_sample.py summary`: `9` box (`4 OK`, `3 nhe`, `1 chinh E7`, `1 nang E6`), không chỉ số cấp lô nào vượt ngưỡng | **Giữ** — sạch cấp lô, lỗi `E3` Cyclist tầm xa đã tách sang `TK-3` | `Release` / — |
+| `lo3` (`L-NONE`) | `Release` (bản gốc) | `qc_sample.py summary` gợi ý `Rework` chỉ do `E6 5/11 (45,5% > 30%)`; nhưng QC `11` box trên bản gốc đủ 6 frame (`P4`) có **`0/11 E1`** và V2 `P3` mở `4/4` Cyclist đúng hướng | **Giữ** — `E6` (box ma vật tĩnh ven đường) lặp đều trên cả 6 lô cùng model (`18/60 = 30%`, đã ghi `model_defect_report.md` & `TK-1..4`), không phải lỗi cả lô riêng của `lo3` | `Release` / — |
+| `lo4` (`L-SIZE` Car) | `Release` (`lo4_fixed.json`, `Car × 1,18 --keep-base`) | `qc_sample.py summary` gợi ý `Rework` chỉ do `E6 4/9 (44,4% > 30%)`; nhưng sau sửa `Car` đạt `65,2%` Bảng 4.3 (`E3 48 → 1`), `P5` xác minh V3 (`s04f07/p6, s04f27/p7`), QC `9` box có **`0/9 E3`** | **Giữ** — lỗi cả lô `L-SIZE` đã xử lý triệt để (`0/9 E3`), `4/9 E6` là lỗi chung của model lặp trên mọi lô (luật `README.md`) | `Release` / — |
+| `lo5` (`L-NONE`) | `Release` (bản gốc) | `P5` mở `4` box V2 (`2` Ped ma `E6` cây/cọc + `2` Car `OK`); QC `10` box (`P5`): `4 OK`, `1 nhe`, `4 chinh`, `1 nang`, gợi ý `Release` | **Giữ** — cờ kép `L-Z + L-SIZE` chỉ do mẫu nhỏ `Pedestrian n=10` bị box ma kéo lệch | `Release` / — |
+| `lo6` (`L-Z`) | `Release` (`lo6_fixed.json`, `dz -0,40`) | Thay bản CVAT lỗi xoay `−90°` bằng `fix_lot.py --dz -0.40`; `Car +0,52 → +0,12 m`, `E2 91 → 37`; `P2` xác minh V3 LiDAR; QC `10` box (`P1`): `3 OK`, `2 nhe`, `5 chinh`, `0 nang`, gợi ý `Release` | **Giữ** — đạt sau sửa, không còn lỗi nặng trong mẫu QC | `Release` / — |
+| Quy trình T1 & T2 | Ghi nhận thiếu nguồn T1 và T2 bổ sung hồi cứu (`057ad9c`) | `ket-qua/prelabel_report.md` & `ket-qua/audit_plan.md` | **Ghi nhận trung thực** — không dựng số liệu giả hay sửa lịch sử commit | Nêu rõ phần chưa kiểm |
 
-- Điều nhóm bỏ sót: <điền>.
-- Câu hỏi phản biện và trả lời có số: <điền; khi chất vấn, ít nhất 2 câu dẫn audit_log, batch_report hoặc qc>.
-- Phần chưa kiểm: <điền>.
-- Một bài học cụ thể về tin kết quả model: <điền>.
+- **Điều nhóm bỏ sót / hạn chế tự soát:** (1) T1 chưa có frame/CSV Day 24 để chạy 3 phép `prelabel.py cost`; (2) `ket-qua/audit_plan.md` hoàn thiện hồi cứu sau mốc 15:00 thay vì đăng ký trước khi xem dữ liệu; (3) trong lúc thao tác CVAT từng xảy ra sự cố Job 73 (`lo3` thiếu box) và bản xuất CVAT `lo6` bị xoay `−90°` — cả hai đã được phát hiện và khắc phục bằng cách quay về bản gốc `data/lo3/prelabel.json` và `fix_lot.py --dz -0.40` trước khi rút QC `60/60`; (4) một số lượt V2 của `P1` ở `lo6` không ghi dòng riêng trong `audit_log.csv` (nhật ký ghi nhận `22/40` lượt từ `P2–P5`).
+- **Câu hỏi tự phản biện và trả lời có số:**
+  1. *Tại sao nhóm chọn `Release` cho `lo3` và `lo4` trong khi `python scripts/qc_sample.py summary` gợi ý `Rework`?* — Theo đầu ra `qc_sample.py summary` trên `ket-qua/qc.csv` (`60/60`, `seed("NhomTop1IT")`), `lo3` (`E6: 5/11 = 45,5%`) và `lo4` (`E6: 4/9 = 44,4%`) chạm ngưỡng máy móc `> 30%` chỉ do mã `E6` (box ma vật tĩnh ven đường). Tuy nhiên `E6` xuất hiện đều trên **cả 6 lô của cùng model** (`lo1: 2/11`, `lo2: 1/9`, `lo3: 5/11`, `lo4: 4/9`, `lo5: 3/10`, `lo6: 3/10` — tổng `18/60 = 30%`), trong khi lỗi mục tiêu cả lô hoàn toàn sạch (`lo3`: `0/11 E1` trên `qc.csv` + `4/4` Cyclist V2 `OK` trên `audit_log.csv`; `lo4`: `0/9 E3` trên `qc.csv` + `65,2%` trong Bảng 4.3 trên `batch_report_sau_sua.json`). Theo đúng luật `README.md`, lỗi phổ biến của cùng model ghi vào T5 (`TK-1`–`TK-4`) và lô vẫn `Release`.
+  2. *Vì sao không sửa `lo5` dù `batch_report.json` báo cùng lúc cả `L-Z` (`+0,494 m`) và `L-SIZE` (`20%` Bảng 4.3)?* — Cả hai cờ chỉ xảy ra trên `Pedestrian` cỡ mẫu nhỏ (`n = 10`), còn `Car` (`n = 123`, đáy `+0,143 m`) và `Cyclist` (`n = 49`, đáy `+0,026 m`) đều sạch. Khi `P5` mở `4` box trên Job 75 (`audit_log.csv`), cả `2/2` Pedestrian bị cờ (`s01f18/p21`, `s01f40/p29`) đều là box ma `E6` ôm trụ/thân cây trên dải phân cách cao, còn `2/2` Car đều `OK`; QC độc lập `10` box `lo5` (`qc.csv`) tiếp tục xác nhận `Release` (`4 OK`, `0` lỗi cả lô lặp). Nếu hạ `dz = −0,494 m` sẽ làm hỏng toàn bộ box thật.
+- **Phần chưa kiểm:** Phép đo `prelabel.py cost` ở T1 (chưa có frame & CSV Day 24); chưa đối chiếu với bộ đáp án ground truth T7 vì Coach giữ private.
+- **Một bài học cụ thể về tin kết quả model:** Luôn coi đầu ra pre-label và cờ tự động là **giả thuyết cần kiểm chéo** theo 3 lớp: (1) kiểm cỡ mẫu & đối chứng với các lô sạch của cùng model (`lo4 ×1,18` thay vì `1,22`; `lo6 −0,40 m` thay vì `−0,52 m`), (2) mở kiểm tra trực quan để phân biệt lỗi cả lô với lỗi lẻ lặp của model (`lo5` Ped ma `E6`, `E6` ven đường `30%`), và (3) luôn xác minh độc lập trên box khác sau khi sửa (chặn kịp bản xuất CVAT `lo6` bị xoay `−90°`).
 
-Nếu đổi quyết định, ghi [verdict_revised.json](../../ket-qua/verdict_revised.json), gồm root_cause nếu quyết định cuối Hold/Rework. Không sửa diagnosis.json đã khóa. Không đổi thì nêu căn cứ giữ quyết định.
+Do nhóm **giữ nguyên toàn bộ quyết định `Release` ở `lock-d25`**, nhóm **không tạo** `ket-qua/verdict_revised.json` và giữ nguyên `ket-qua/diagnosis.json` đã khóa.
 
 ## 10. Slide và tự soát bài nộp
 
@@ -168,9 +178,9 @@ Nếu đổi quyết định, ghi [verdict_revised.json](../../ket-qua/verdict_r
 - [ ] TEAM đủ 5 MSSV (`03168`, `03161`, `03121`, `03137`, `03150`), mã vai, phần việc; 5/5 báo cáo cá nhân đúng tên (`A/P1` cần điền nốt Exit Ticket trước `submit-d25`).
 - [x] Đủ đầu ra T1–T6 theo SUBMISSION (`decision.md`, `diagnosis.json`, `60/60` `qc.csv`, `4` ticket `TK-1..4`); không dùng số liệu giả (T1 ghi rõ thiếu dữ liệu Day 24).
 - [x] Tổng soi `22/40 ≤ 40`; QC `60/60` khớp tệp cuối (`9–11` box/lô ≥ 8, seed `NhomTop1IT`).
-- [ ] Gắn và push tag `lock-d25` sau khi chạy `python -m labkit --checkpoint lock` trên máy chung có `data/`.
-- [ ] Sau phản biện chỉ bổ sung tệp được phép (`FINAL_ADDITIONS`); checkpoint `submit` đạt, tag `submit-d25`.
-- [ ] Mỗi người tự nộp URL fork public trên LMS theo hạn Coach; mặc định ca chiều là 11:59 GMT+7 ngày hôm sau nếu Coach không quy định khác.
+- [x] Gắn và push tag `lock-d25` tại commit `a5f1e2c` sau khi chạy đạt `python -m labkit --checkpoint lock` với đủ `data/`.
+- [x] Đã xuất `ket-qua/present.pdf` (5 slide vector, không ảnh VF) và hoàn thiện Mục 9 `group_report.md`; sau `lock-d25` chỉ sửa tệp thuộc `FINAL_ADDITIONS`.
+- [ ] Các thành viên bổ sung nốt Mục 5 / Exit Ticket (nhất là `A/P1` trong `03168_NguyenDangKhoa.md`), chạy `python -m labkit --checkpoint submit`, gắn tag `submit-d25` và từng người tự nộp URL fork public trên LMS.
 - [x] Slide chỉ dùng bảng, biểu đồ, sơ đồ; không đưa ảnh camera/CVAT/BEV, dữ liệu VF hoặc mật khẩu lên fork.
 
 Liên kết bằng chứng là vị trí dự kiến, có thể chưa tồn tại đến khi nhóm hoàn thành lab. Mẫu báo cáo không thay thế các đầu ra bắt buộc trong ket-qua/.
