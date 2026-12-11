@@ -24,16 +24,28 @@ Các quy tắc từng box (E2 đáy lệch mặt đất > 0,3 m, E3 kích thư�
 
 ## 2. Cảnh báo nhầm đã thấy (batch nào, vì sao)
 
-_Chưa chạy trên 6 lô thật. Điền sau khi chạy T3._ Những chỗ dự đoán có thể báo nhầm:
+Kết quả chạy trên 6 lô thật (`batch_report.json`, 516 cờ box trong `flags.csv`):
 
-- Bản starter (đáy box so với tham chiếu cố định) báo L-Z cho Cyclist ở lo1 (+0,377 m), nhưng Cyclist ở lo4 cũng cao gần bằng (−1,139 m), xem [bàn giao của P1](../report/team/A_job71_72_round1.md). Vì vậy L-Z giờ so với **mặt đất cục bộ**. Cần kiểm xem lo1 còn bị cờ không.
-- E6 (dưới 5 điểm) cũng xảy ra với vật thật ở xa hoặc bị che, nên không tính là box ma khi chưa mở xem.
-- L-Z ở class Bus (n = 2 ở lo2) không được xét vì dưới `MIN_N`.
+| Lô | Cờ | Số đo chính | Độ tin |
+| --- | --- | --- | --- |
+| lo1 | L-XY | Cyclist n = 63: tâm lệch 0,28 m (dx 0,18, dy −0,22), 95 % box lệch cùng hướng. Pedestrian n = 5: 0,37 m. Car 0,21 m nhưng chỉ 56 % cùng hướng nên không bị cờ | Vừa: cần mở box để đo độ lệch thật |
+| lo2 | không | Car lệch tâm 0,46 m nhưng hướng lệch lộn xộn (54 % cùng hướng) nên không bị cờ | — |
+| lo3 | không | Mọi chỉ số dưới ngưỡng. Cyclist quay ngược so với Car: 41 % (7/17 cặp), cao nhất trong 6 lô (các lô khác 0–37 %) | Dấu hiệu yếu, xem mục 3 |
+| lo4 | L-SIZE | Car n = 135: 3,54 × 1,49 × 1,27 m, bằng 0,80/0,83/0,82 lần cỡ tham chiếu; 0 % Car nằm trong Bảng 4.3 | Mạnh |
+| lo5 | L-Z, L-SIZE | Chỉ ở Pedestrian n = 10: đáy cao hơn mặt đất 0,49 m, 20 % trong Bảng 4.3. Car và Cyclist bình thường | Yếu: mẫu nhỏ |
+| lo6 | L-Z | Mọi class đều cao hơn mặt đất: Car +0,52 m (n = 117), Cyclist +0,56 m (n = 56), Pedestrian +0,87 m (n = 5); 78 % Car có E2 | Mạnh |
+
+Cảnh báo nhầm đã thấy:
+
+- **Bản starter báo nhầm L-Z ở lo1.** Starter so đáy box với mốc cố định nên thấy Cyclist lo1 cao +0,377 m. So với mặt đất cục bộ thì chỉ còn +0,21 m, bằng Cyclist ở lo4 (+0,21 m), nghĩa là đó là kiểu chung của model chứ không riêng lo1. Quy tắc mới không còn báo L-Z cho lo1.
+- **lo2 Car lệch tâm 0,46 m nhưng không phải L-XY.** Hướng lệch ngẫu nhiên, nên coi là sai lẻ và không sửa cả lô.
+- **Cờ L-SIZE của lo5 có thể nhầm:** trung vị dài Pedestrian là 0,98 m, chỉ vượt Bảng 4.3 (0,9 m) một chút; mẫu 10 box.
+- **E6 (dưới 5 điểm) không có nghĩa là box ma:** vật thật ở xa hoặc bị che cũng ít điểm.
 
 ## 3. Thứ script không bắt được và cách nhóm bù bằng cách mở box
 
 - **Car quay ngược 180°**: LiDAR không phân biệt được đầu và đuôi xe, nên quy tắc (b) chỉ bắt được lỗi 90°. Cần mở ảnh camera của ít nhất 2 Car mỗi lô ở vòng 2.
-- **Cyclist ngược chiều**: quy tắc (a) chỉ là dấu hiệu, vì xe đạp đi ngược chiều thật vẫn có. Phải xem ảnh camera ít nhất 2 box trước khi kết luận L-YAW.
+- **Cyclist ngược chiều**: quy tắc (a) chỉ là dấu hiệu, vì xe đạp đi ngược chiều thật vẫn có. Phải xem ảnh camera ít nhất 2 box trước khi kết luận L-YAW. lo3 có 7 Cyclist ngược chiều để mở: s01f33 `pp_id` 802 (18,9 m), s03f45 `pp_id` 957 (22,7 m), s03f14 `pp_id` 787 (26,6 m), ngoài ra còn `pp_id` 101, 418, 882, 326.
 - **Độ dịch L-XY bị ước tính thấp**: chỉ đếm những điểm còn nằm trong box đã lệch. Trên dữ liệu giả, lệch thật 0,6 m chỉ đo được 0,28 m. Cách làm: sửa theo gợi ý, chạy lại, lặp đến khi `shift` < 0,1 m, rồi mở 2 box để xác minh.
 - **Thiếu box (E5) và sai class (E4)**: script không đo được. Bù bằng QC ở T6 và khi mở box ở vòng 2.
 - **Class ít box** (dưới 5 trong một lô): không có cờ cấp lô. Ghi Hold nếu có nghi vấn.
