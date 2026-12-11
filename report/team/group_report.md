@@ -18,7 +18,7 @@ Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, s�
 | --- | --- | --- | --- |
 | A / P1 | T1, kế hoạch và điều phối chuyên môn | Vòng 1 `lo1`–`lo2` ([A_job71_72_round1.md](A_job71_72_round1.md)); thống nhất phương án `lo6` `dz -0,40` ([A_ban_giao_E_lo6.md](A_ban_giao_E_lo6.md), [A_lo6_round2_review.md](A_lo6_round2_review.md)); *chờ T1, T2, log V2 `lo6`, T6–T8* | [Mẫu A](member_A.md) |
 | B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất (`9c52b50`); Vòng 1 `lo3`, Vòng 2 `lo1` & `lo2` (`673e21e`); `scripts/verify_fix.py` (`58d8826`), Vòng 3 `lo6` thay bản CVAT bằng `dz -0,40` (`7013cc3`, [B_lo6_round3_review.md](B_lo6_round3_review.md)); hỗ trợ & tạo `lo4_fixed.json` (`af51b18`, [B_ho_tro_lo4.md](B_ho_tro_lo4.md)); bảng T5 ([B_bang_class_khoang_cach.md](B_bang_class_khoang_cach.md)), nháp Slide 3 ([B_slide3_script.md](B_slide3_script.md)) | [B — Phạm Văn Hùng](2A202603161_PhamVanHung.md) |
-| C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | *chờ T2, Vòng 1 `lo4`, Vòng 2 `lo3`, Vòng 3 `lo1`, T5 (đã có đầu vào [B_bang_class_khoang_cach.md](B_bang_class_khoang_cach.md) & [E_dau_vao_T5_T6_cho_C_D.md](E_dau_vao_T5_T6_cho_C_D.md))* | [Mẫu C](member_C.md) |
+| C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | Hoàn tất T5 (`model_defect_report.md`, `TK-1`–`TK-4`), phân tích Vòng 1 `lo4`, kiểm ngân sách `13/40` và nháp Slide 2 ([C_slide2_budget.md](C_slide2_budget.md)); *chờ T2 của A, mở CVAT Vòng 2 `lo3` & Vòng 3 `lo1` trên máy chung* | [C — Trịnh Xuân Toàn](2A202603121_TrinhXuanToan.md) |
 | D / P4 | QC và quyết định cho 6 lô | *chờ log Vòng 2 `lo4`, Vòng 3 `lo3`, T6 (đã có đầu vào [E_dau_vao_T5_T6_cho_C_D.md](E_dau_vao_T5_T6_cho_C_D.md))* | [Mẫu D](member_D.md) |
 | E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Cập nhật `TEAM.md`, xong đủ 3 vòng T4: V1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), V2 `lo5` (4 lượt `P5`, `L-NONE`), V3 `lo4` (2 lượt `P5`, giữ `lo4_fixed.json`, [E_lo4_round3_review.md](E_lo4_round3_review.md)); đầu vào T5/T6 ([E_dau_vao_T5_T6_cho_C_D.md](E_dau_vao_T5_T6_cho_C_D.md)), nháp Slide 5 ([E_slide5_lesson.md](E_slide5_lesson.md)); *chờ T6–T8* | [Mẫu E — Bùi Văn Thắng](member_E.md) |
 
@@ -92,20 +92,26 @@ Phép sửa thử bị hoàn tác và lý do bằng số: **Bản xuất CVAT ba
 
 | Lô | Class | Khoảng cách / đơn vị | Số box kiểm | Số lỗi / mã E | Tỷ lệ / mẫu số | Frame/box ví dụ | Nguồn |
 | --- | --- | --- | ---: | --- | --- | --- | --- |
-| <điền> | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> |
+| Tổng 6 lô | `Car` | `0–20` / `20–35` / `35–50 m` (cả lô `≤ 50 m`) | 726 | `E2: 249`, `E3: 52`, `E6: 41` (cờ tự động) | `E2: 34/36/33%`, `E3: 9/7/5%`, `E6: 3/9/5%` | `lo5 s02f33/p2, p3, p9` (`E6`, dải `20–35 m` `lo5`: `20%`) | `flags.csv`, `B_bang_class_khoang_cach.md` |
+| Tổng 6 lô | `Cyclist` | `0–20` / `20–35` / `35–50 m` (cả lô `≤ 50 m`) | 275 | `E2: 126`, `E3: 8`, `E6: 4` (cờ tự động) | `E2: 66/43/25%`, `E3: 0/3/5%`, `E6: 0/2/2%` | `lo2 s01f05/p3` (`#29487`, `22,4 m`, cao `1,15 m` `E3`) | `flags.csv`, `B_bang_class_khoang_cach.md`, `audit_log.csv` |
+| Tổng 6 lô | `Pedestrian` | `0–20` / `20–35` / `35–50 m` (cả lô `≤ 50 m`) | 49 | `E2: 22`, `E3: 6`, `E6: 3` (cờ tự động) | `E2: 38/52/38%`, `E3: 8/9/23%`, `E6: 0/4/15%` | `lo5 s01f18/p21` (`#30003`), `s01f40/p29` (`#30042` `E6` xác nhận) | `flags.csv`, `B_bang_class_khoang_cach.md`, `audit_log.csv` |
+| `lo2` | `Cyclist` | `20–35` & `35–50 m` (cả lô `≤ 50 m`) | 22 (`30` cả lô) | `8 E3` (cờ); `1 E3` mở CVAT (`P2`) | `38%` (`5/13`) & `33%` (`3/9`) | `s01f05/p3` (`#29487`, `E3 nhe`) | `B_bang_class_khoang_cach.md`, `audit_log.csv` |
+| `lo5` | `Pedestrian` | `0–20 m` (cả lô `≤ 50 m`) | 3 (`10` cả lô) | `3 E2`, `1 E3` (cờ); `2 E6` mở CVAT (`P5`) | `100% E2`, `33% E3`; `2/2` mở là box ma | `s01f18/p21` (`pp_id 487`), `s01f40/p29` (`pp_id 634`) | `B_bang_class_khoang_cach.md`, `audit_log.csv` |
+| `lo1, lo4, lo5, lo6` | `Car` (ego) | `r < 2,0 m` quanh gốc LiDAR | 23 box | `23` box ma vùng thân xe ego (`lo5`: 5/6 frame; `lo1`: 6; `lo4`: 5; `lo6`: 7) | Lặp ở `16/18` frame của `lo1/lo4/lo6` & `5/6` frame `lo5` | `lo5 s01f18/p16` (`r=1,3 m`), `lo4 s02f27/p12` (`r=0,28 m`), `lo6 s05f41/p23` (`r=0,29 m`) | `E_dau_vao_T5_T6_cho_C_D.md`, `lo*_fixed.json` |
 
-Thêm dòng theo số liệu thật. Nêu cách chia khoảng cách và tính tỷ lệ; phân biệt thống kê cả lô với mẫu chọn để soi.
+Chia khoảng cách ngang `hypot(x, y)` thành 3 dải `0–20 m`, `20–35 m`, `35–50 m` (loại `Truck n=8`, `Bus n=2` vì quá ít mẫu); tỷ lệ trong bảng là **cờ tự động** trên toàn bộ pre-label gốc (tách riêng với số box đã mở soi xác nhận trong `audit_log.csv`).
 
 | Điểm yếu Day 24 | Nguồn Day 24 | Bằng chứng Day 25 | Nguyên nhân gốc / giới hạn kết luận |
 | --- | --- | --- | --- |
-| 1. <điền> | <điền> | <điền> | <điền> |
-| 2. <điền> | <điền> | <điền> | <điền> |
+| 1. Hộp ma `E6` vùng thân xe ego (`R_EGO`, `7/7` hộp `1,1–1,4 m`) và nền cây/cột (`49/115 = 42,6%` V1; riêng `E` `L5` sót `41 E6`) | `Day 24: member_report_v0.md`, `script_report.md`, `audit_log_r1.csv` | `lo5` (`s01f18/p21`, `s01f40/p29` là cọc/cây trên dải phân cách); box `Car` vùng ego `r < 2,0 m` lặp ở `lo5` (`5` box) và `lo1/lo4/lo6` (`18` box) | `model` + `quy trình` (thiếu hard-negative trụ/cây và thiếu bước lọc ego `|x|≤1,2, |y|≤3,0` trước khi xuất pre-label) |
+| 2. Hụt kích thước `E3` (`12/115 = 10,4%` V1, `11` ca `PL` cắt nóc V2 `h=1,40–1,66 m`) & giới hạn PCA với `E1` ngược `180°` (`recall 1/12 = 0,083`) | `Day 24: audit_report_r1.json`, `audit_log_r2.csv`, `script_report.md` | `lo4` bị hụt kích thước cả lô `Car × 0,80–0,83` (`48 E3`, `s04f07/p6` cắt nóc & cản); `lo2 Cyclist 20–50 m` (`33–38% E3`); `batch_rule_yaw` vẫn không bắt được `Car` ngược `180°` | `quy trình`/`model` (`lo4` scale sai cả lô, `Cyclist` xa thiếu chiều cao); giới hạn vật lý LiDAR ở góc ngược `180°` phải bù bằng camera |
 
 | Ticket | Vấn đề riêng | Số liệu / frame / box | Đề xuất xử lý |
 | --- | --- | --- | --- |
-| [TK-1](../../ket-qua/tickets/TK-1.md) | <điền> | <điền> | <điền> |
-| [TK-2](../../ket-qua/tickets/TK-2.md) | <điền> | <điền> | <điền> |
-| [TK-3](../../ket-qua/tickets/TK-3.md) | <điền> | <điền> | <điền> |
+| [TK-1](../../ket-qua/tickets/TK-1.md) | Box ma `E6` nhận nhầm trụ/thân cây dải phân cách thành `Pedestrian` (gây cờ nhầm `L-Z`/`L-SIZE` ở `lo5`) | `lo5 Pedestrian n=10`: `70% E2`, `20%` Bảng 4.3; xác nhận `s01f18/p21` (`#30003`), `s01f40/p29` (`#30042`) bởi `P5` | Bổ sung negative trụ/cây và lọc `score` thấp (`~0,22`) ở vùng dải phân cách |
+| [TK-2](../../ket-qua/tickets/TK-2.md) | Box `Car` ma sát gốc cảm biến (`r < 2,0 m`, trùng thân xe ego) lặp lại nhiều lô | `lo5`: `5/6` frame (`r=0,4–1,3 m`, `s01f18/p16` `#29998`); `lo1/lo4/lo6`: `18` box trên `16/18` frame (`r=0,28–1,83 m`) | Thêm bộ lọc hình học vùng xe ego (`|x|≤1,2, |y|≤3,0 m` hoặc `r < 2,0 m`) ở pipeline xuất pre-label |
+| [TK-3](../../ket-qua/tickets/TK-3.md) | `Cyclist` cự ly `20–50 m` trên lô sạch `lo2` bị dự đoán thiếu chiều cao (`E3`) | `lo2 Cyclist`: `20–35 m` `5/13 (38%)`, `35–50 m` `3/9 (33%)` `E3`; xác nhận `s01f05/p3` (`#29487`, cao `1,15 m < 1,40 m`) | Hiệu chỉnh anchor/đặc trưng chiều cao `Cyclist` ở tầm `> 20 m` khi điểm thưa |
+| [TK-4](../../ket-qua/tickets/TK-4.md) | Mật độ cờ thưa điểm `E6` (`< 5` điểm) cao ở `Car 20–35 m` (`9%`, `lo5 20%`) & `Pedestrian 35–50 m` (`15%`) | `50` cờ `E6` trên 6 lô (`lo5 Car`: `8/40 = 20%`, vd `s02f33/p2, p3, p9`, `s04f13/p7, p21, p28`) | Rà camera ở QC T6 để tách vật bị che khuất khỏi box ma và tinh chỉnh ngưỡng `score` tầm trung–xa |
 
 Chi tiết: [model_defect_report.md](../../ket-qua/model_defect_report.md). Phân biệt lỗi lẻ phổ biến của model với lỗi cả lô lệch rõ so với các lô còn lại.
 
@@ -149,7 +155,7 @@ Nếu đổi quyết định, ghi [verdict_revised.json](../../ket-qua/verdict_r
 [present.pdf](../../ket-qua/present.pdf) gồm đúng 5 slide:
 
 1. Lô hỏng và số liệu — A.
-2. Ngân sách đã dùng — C.
+2. Ngân sách đã dùng — C ([C_slide2_budget.md](C_slide2_budget.md)).
 3. Script cảnh báo đúng và nhầm — B.
 4. Quyết định, nguyên nhân gốc, điều bỏ sót, số liệu giải thích giữ/đổi — D, nhận ý kiến tất cả thành viên.
 5. Một bài học về tin kết quả model — E; E tổng hợp và xuất PDF.
