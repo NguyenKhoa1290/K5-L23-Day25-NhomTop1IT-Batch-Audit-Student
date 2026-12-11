@@ -17,8 +17,8 @@ lo2,s01f44,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6
 lo2,s02f22,p18,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,E6,nang,"CVAT #29560 (27.8m): cam03/cam07 cho thay thung rac xanh va cot bien bao tram xe buyt tren via he, khong phai nguoi di bo"
 lo2,s04f12,p9,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"CVAT #29582 (8.1m, 4.17x1.80x1.54m): sedan trang/bac lan phai, dau X dung huong cam01/cam07, day sat mat duong, 1860 diem khop than xe"
 lo2,s05f28,p1,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P4,OK,,"CVAT #29596 (43.1m, 3.94x1.83x1.59m): xe that lan nguoc chieu tren cam05/cam09, dau X dung huong, day sat dat (base-ground +0.05m)"
-lo2,s05f28,p18,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p24,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
+lo2,s05f28,p18,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P5,OK,,"pp_id trong, CVAT #29613, 42.8 m: cam05/cam09 nguoi di xe hai banh that o nhanh ngang giao lo phia sau di ve huong -x (X vang dung huong, yaw 179.2 deg); 1.94x0.78x1.51 m trong Bang 4.3, day -1.910 m sat mat duong, cum diem can giua hop tren Top/Side/Front."
+lo2,s05f28,p24,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P5,OK,,"pp_id trong, CVAT #29619, 46.9 m: cam05/cam09 xe hai banh that di sau #29613 tren cung nhanh ngang huong ve giao lo (-x, X vang dung huong, yaw 164.4 deg); 1.85x0.85x1.80 m trong Bang 4.3, day -1.995 m phu hop cao do mat duong cung khu vuc, khong thay lech lon."
 lo3,s01f33,p4,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
 lo3,s01f33,p10,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
 lo3,s01f33,p22,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
