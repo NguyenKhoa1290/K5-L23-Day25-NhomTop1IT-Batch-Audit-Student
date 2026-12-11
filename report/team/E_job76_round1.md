@@ -1,5 +1,7 @@
 # P5 · Vòng 1 · Đọc báo cáo script cho `lo6` (Task 61 / Job 76)
 
+> Cập nhật bàn giao từ A/P1 ngày 11/12/2026: dùng **dz = −0,40 m**, khoảng đối chiếu −0,35 đến −0,45 m theo phân tích bổ sung của B trong script_note.md mục 3. Các số đo vòng 1 bên dưới được giữ làm bằng chứng ban đầu. Gợi ý sửa −0,52 đến −0,55 m đã được thay thế. Xem [ghi chú A gửi E](A_ban_giao_E_lo6.md); chưa có kết quả sửa/xác minh chỉ từ cập nhật tài liệu này.
+
 - Người thực hiện: **Bùi Văn Thắng** (`2A202603150`) — Thành viên E / mã vai `P5`.
 - Ngày thực hiện: 11/12/2026 (GMT+7).
 - Phạm vi: `lo6` — Task 61 / Job 76 (`frame 30–35`: `s01f43`, `s01f56`, `s02f34`, `s03f57`, `s04f47`, `s05f41`).
@@ -54,7 +56,7 @@ Theo [`ket-qua/batch_report.json`](../../ket-qua/batch_report.json) (quy tắc `
 **Kết luận giả thuyết Vòng 1 (chưa mở box):**
 - **Giả thuyết chính:** `lo6` có khả năng rất cao mắc **lỗi cả lô `L-Z`** (toàn bộ các class đều bị nâng cao hơn mặt đất cục bộ khoảng `+0,52 m` đến `+0,56 m`, đồng đều trên cả 6 frame, khác biệt rõ rệt so với mặt bằng `+0,05` đến `+0,14 m` của Car ở các lô `lo2`, `lo3`, `lo5`).
 - **Điểm cần làm rõ ở Vòng 2:**
-  1. Giá trị `median(base - ground)` giữa Car (`+0,518 m`, n=117) và Cyclist (`+0,555 m`, n=56) rất gần nhau; riêng Pedestrian (`+0,873 m`, n=5) cao hơn nhưng mẫu nhỏ — cần kiểm tra trực tiếp xem lỗi nâng Z có đồng đều toàn lô (dùng một phép `fix_lot.py --dz` quanh `-0,52` đến `-0,55 m`) hay Pedestrian lệch thêm.
+  1. Giá trị `median(base - ground)` giữa Car (`+0,518 m`, n=117) và Cyclist (`+0,555 m`, n=56) rất gần nhau; riêng Pedestrian (`+0,873 m`, n=5) cao hơn nhưng mẫu nhỏ. Theo bổ sung của B, vòng mặt đất có sai lệch nền; phương án sửa thống nhất là `--dz -0.40`, sau đó kiểm tra từng class và đối chiếu lô sạch, không lấy âm của số đo vòng mặt đất làm tham số sửa trực tiếp.
   2. Vì `src/batch_checks.py` chỉ ghi phần `evidence` của quy tắc bị cờ khi lô có cờ, báo cáo JSON không in chi tiết số đo `size/center/yaw` của `lo6` (dù không vượt ngưỡng cờ). Hơn nữa script không bắt được lỗi **Car quay ngược 180°** trên LiDAR và **lỗi lẻ `E4`/`E5`** — cần kiểm thêm ảnh camera khi mở box ở Vòng 2.
 
 ---
@@ -65,18 +67,20 @@ Ngân sách dự kiến theo `TEAM.md` cho `lo6` ở Vòng 2 là **3 lượt soi
 
 | Ưu tiên | Frame | `box_id` nguồn | Class | Cờ tự động | Mục đích kiểm tra ở Vòng 2 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `s01f43` | `p3` | Car | `E2` | Xem side view đo độ cao đáy box so với mặt đường (xác nhận nâng ~0,52 m) + xem ảnh camera kiểm đầu/đuôi Car (loại trừ lỗi 180°). |
-| 2 | `s03f57` | `p3` | Cyclist | `E2` | Xem side view xác nhận Cyclist ở frame khác cũng bị nâng ~0,55 m đồng đều với Car + xem ảnh camera kiểm hướng. |
+| 1 | `s01f43` | `p3` | Car | `E2` | Xem side view xác minh lỗi độ cao và đối chiếu khe hở dưới vật; xem ảnh camera kiểm đầu/đuôi Car. Không mặc định độ dịch bằng số đo vòng mặt đất. |
+| 2 | `s03f57` | `p3` | Cyclist | `E2` | Xem side view, so với mặt đất tại vật và lô đối chứng; xem camera kiểm hướng. Đánh giá phương án dz = −0,40 m theo ghi chú bổ sung của B. |
 | 3 | `s02f34` | `p7` | Car | `E2` | Xem side view ở frame thứ 3 + đủ ≥ 2 ảnh camera Car kiểm lỗi quay ngược 180° theo khuyến nghị trong `script_note.md`. |
-| Dự phòng (chỉ mở nếu cần) | `s01f43` | `p1` | Pedestrian | `E2` | Chỉ mở nếu sau khi thử `--dz` quanh `-0,52` đến `-0,55 m` mà Pedestrian vẫn còn lệch cao bất thường. |
+| Dự phòng (chỉ mở nếu cần) | `s01f43` | `p1` | Pedestrian | `E2` | Chỉ mở trong ngân sách còn lại nếu sau sửa dz = −0,40 m, Pedestrian vẫn có dấu hiệu lệch cao cần làm rõ. |
 
 **Gợi ý quy trình sửa & bàn giao tiếp cho B/P2 ở Vòng 3:**
-1. Sau khi xác nhận trực quan lỗi `L-Z` (tối đa 3 lượt soi), thử chạy `scripts/fix_lot.py` với `--dz` trong khoảng đo được (ban đầu thử quanh `-0,52` hoặc `-0,53` m, xuất ra `local/` trước hoặc kiểm bằng `batch_checks.py --fixed`), rồi ghi `ket-qua/lo6_fixed.json` và `ket-qua/fix_log.csv`.
+1. Sau khi xác nhận trực quan lỗi `L-Z` theo kế hoạch/ngân sách, chạy `scripts/fix_lot.py` trên pre-label gốc với `--dz -0.40` theo phương án A thống nhất từ kết quả B; chạy lại `batch_checks.py --fixed`, ghi `ket-qua/lo6_fixed.json` và `ket-qua/fix_log.csv`. Khoảng −0,35 đến −0,45 m dùng để đối chiếu khi cần, không cộng dồn các phép dịch.
 2. Bàn giao `ket-qua/lo6_fixed.json` về máy chung để **B/P2** mở **ít nhất 2 box khác** ở Vòng 3 xác minh sau sửa.
 
 ---
 
 ## 5. Nguồn và dấu vân tay tái lập (SHA-256)
+
+Các SHA dưới đây là dấu vân tay của tài liệu ở lần phân tích vòng 1 ban đầu; script_note.md đã có bổ sung sau đó. Cập nhật phương án sửa tham chiếu mục 3 của script_note.md hiện tại và ghi chú A gửi E, không coi các SHA lịch sử là dấu vân tay phiên bản hiện tại.
 
 - `src/batch_checks.py`: `355fc6432f31e19b3f6d02f6cdeecdf46005e8b4482dec006549932df85aa2b4`
 - `ket-qua/batch_report.json`: `be78f4e43ddbbb9fecb32afa91176fa5af4be0ebe0e4342164c7d4071e371f91`
