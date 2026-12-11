@@ -17,10 +17,10 @@ Mục tiêu: kiểm định 6 lô, nhận diện lỗi lặp theo class/lô, s�
 | Thành viên / vai | Phụ trách | Sản phẩm thực tế / commit | Báo cáo cá nhân |
 | --- | --- | --- | --- |
 | A / P1 | T1, kế hoạch và điều phối chuyên môn | Vòng 1 `lo1`–`lo2` ([A_job71_72_round1.md](A_job71_72_round1.md)); thống nhất `lo6` `dz -0,40` ([A_ban_giao_E_lo6.md](A_ban_giao_E_lo6.md), [A_lo6_round2_review.md](A_lo6_round2_review.md)); chấm đủ **12/12** mẫu QC `P1` trong `qc.csv` ([A_QC_T6_review.md](A_QC_T6_review.md)); bổ sung hồi cứu `audit_plan.md` & ghi nhận thiếu bằng chứng T1 trong `prelabel_report.md` (`057ad9c`); *chờ hoàn thiện Exit Ticket & Slide 1* | [A — Nguyễn Đăng Khoa](03168_NguyenDangKhoa.md) |
-| B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất (`9c52b50`); Vòng 1 `lo3`, Vòng 2 `lo1` & `lo2` (`673e21e`); `scripts/verify_fix.py` (`aa2c28d`), Vòng 3 `lo6` thay bản CVAT bằng `dz -0,40` (`6339cae`, [B_lo6_round3_review.md](B_lo6_round3_review.md)); hỗ trợ & tạo `lo4_fixed.json` (`6de0dc4`, [B_ho_tro_lo4.md](B_ho_tro_lo4.md)); bảng T5 ([B_bang_class_khoang_cach.md](B_bang_class_khoang_cach.md)), nháp Slide 3 ([B_slide3_script.md](B_slide3_script.md)); *chờ chấm 12 mẫu QC `P2` trong `qc.csv`* | [B — Phạm Văn Hùng](03161_PhamVanHung.md) |
-| C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | Hoàn tất T5 (`model_defect_report.md`, `TK-1`–`TK-4`), Vòng 1 `lo4`, mở CVAT Vòng 2 `lo3` (`4` lượt `P3`, `Job 73`) & Vòng 3 `lo1` (`2` lượt `P3`, `Job 71`), tổng hợp ngân sách `22/40` và nháp Slide 2 ([C_slide2_budget.md](C_slide2_budget.md)); *chờ chấm 12 mẫu QC `P3` trong `qc.csv`* | [C — Trịnh Xuân Toàn](03121_TrinhXuanToan.md) |
-| D / P4 | QC và quyết định cho 6 lô | Vòng 1 `lo5` ([D_job75_round1.md](D_job75_round1.md)); Vòng 2 `lo4` (3 box `P4`: `s02f06/p12`, `s03f52/p15`, `s04f07/p20`, `2e591c5`); rút `ket-qua/qc.csv` (60 mẫu, seed `NhomTop1IT`) và chấm đủ **12/12** mẫu QC `P4`; *chờ B & C chấm nốt 24 mẫu để xuất `decision.md`, `diagnosis.json`, Slide 4* | [D — Lê Đức Lượng](03137_LeDucLuong.md) |
-| E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Chuẩn hóa `TEAM.md` (5 số cuối MSSV); xong đủ 3 vòng T4: V1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), V2 `lo5` (4 lượt `P5`, `L-NONE`), V3 `lo4` (2 lượt `P5`, giữ `lo4_fixed.json`, [E_lo4_round3_review.md](E_lo4_round3_review.md)); chấm đủ **12/12** mẫu QC `P5` (`10` `lo5` + `2` `lo2`, `490ffd5`); đầu vào T5/T6 ([E_dau_vao_T5_T6_cho_C_D.md](E_dau_vao_T5_T6_cho_C_D.md)), nháp Slide 5 ([E_slide5_lesson.md](E_slide5_lesson.md)), `scripts/build_present_pdf.py`; *chờ T6 hoàn tất để `lock-d25` và xuất `present.pdf` sau T7–T8* | [E — Bùi Văn Thắng](03150_BuiVanThang.md) |
+| B / P2 | Script đo cả lô và hỗ trợ sửa | T3 hoàn tất (`9c52b50`); Vòng 1 `lo3`, Vòng 2 `lo1` & `lo2` (`673e21e`); `scripts/verify_fix.py` (`aa2c28d`), Vòng 3 `lo6` thay bản CVAT bằng `dz -0,40` (`6339cae`, [B_lo6_round3_review.md](B_lo6_round3_review.md)); hỗ trợ & tạo `lo4_fixed.json` (`6de0dc4`, [B_ho_tro_lo4.md](B_ho_tro_lo4.md)); bảng T5 ([B_bang_class_khoang_cach.md](B_bang_class_khoang_cach.md)), nháp Slide 3 ([B_slide3_script.md](B_slide3_script.md)); chấm đủ **12/12** mẫu QC `P2` (`lo1` + `lo2`, `8d1b38a`) | [B — Phạm Văn Hùng](03161_PhamVanHung.md) |
+| C / P3 | Nhật ký, ngân sách và báo cáo lỗi model | Hoàn tất T5 (`model_defect_report.md`, `TK-1`–`TK-4`), Vòng 1 `lo4`, mở CVAT Vòng 2 `lo3` (`4` lượt `P3`, `Job 73`) & Vòng 3 `lo1` (`2` lượt `P3`, `Job 71`), tổng hợp ngân sách `22/40`, nháp T2/T6 & Slide 2 ([C_slide2_budget.md](C_slide2_budget.md)) | [C — Trịnh Xuân Toàn](03121_TrinhXuanToan.md) |
+| D / P4 | QC và quyết định cho 6 lô | Vòng 1 `lo5` ([D_job75_round1.md](D_job75_round1.md)); Vòng 2 `lo4` (3 box `P4`, `2e591c5`); rút `ket-qua/qc.csv` (60 mẫu, seed `NhomTop1IT`), chấm **24/60** mẫu QC `P4` (gồm 12 box ban đầu + 12 box `lo2`/`lo3` trên bản gốc đủ 6 frame), chốt `decision.md`, `diagnosis.json`, nháp Slide 4 ([D_slide4_decision.md](D_slide4_decision.md)) và đạt `checkpoint lock` (`82ec0a6`) | [D — Lê Đức Lượng](03137_LeDucLuong.md) |
+| E / P5 | Tiến độ, báo cáo chung, slide và bài nộp | Chuẩn hóa `TEAM.md` (5 số cuối MSSV, `9ae7e1b`); xong đủ 3 vòng T4: V1 `lo6` ([E_job76_round1.md](E_job76_round1.md)), V2 `lo5` (4 lượt `P5`, `L-NONE`), V3 `lo4` (2 lượt `P5`, giữ `lo4_fixed.json`, [E_lo4_round3_review.md](E_lo4_round3_review.md)); chấm đủ **12/12** mẫu QC `P5` (`10` `lo5` + `2` `lo2`, `490ffd5`); đầu vào T5/T6 ([E_dau_vao_T5_T6_cho_C_D.md](E_dau_vao_T5_T6_cho_C_D.md)), nháp Slide 5 ([E_slide5_lesson.md](E_slide5_lesson.md)), cập nhật `group_report.md` & `scripts/build_present_pdf.py` sẵn sàng `lock-d25` và xuất `present.pdf` sau T7–T8 | [E — Bùi Văn Thắng](03150_BuiVanThang.md) |
 
 Đổi tên mẫu cá nhân thành `<MSSV>_<HoTen>.md` và cập nhật liên kết trước nộp. Phân biệt người đọc script, người sửa và người xác minh theo TEAM.
 
@@ -120,19 +120,21 @@ Chi tiết: [model_defect_report.md](../../ket-qua/model_defect_report.md). Phâ
 
 ## 8. T6 — QC và quyết định trên tệp cuối
 
-- Seed QC / mã nhóm: `random.seed("NhomTop1IT")` (đã rút `ket-qua/qc.csv` gồm **60 box**: `lo1: 11, lo2: 9, lo3: 11, lo4: 9, lo5: 10, lo6: 10`, bán kính ngang `≤ 50 m`).
-- Tiến độ chấm QC hiện tại: **`36 / 60`** dòng hợp lệ (`P1: 12`, `P4: 12`, `P5: 12`; xong đủ `lo4`, `lo5`, `lo6` và `7/9` `lo2`); còn **`24`** dòng chờ **B (`P2`: 12 box)** và **C (`P3`: 12 box)** (`lo1: 11`, `lo2: 2`, `lo3: 11`).
-- Tổng box QC hợp lệ, không trùng: *đang hoàn tất (`36/60` hợp lệ qua `labkit.qc_contract.valid_reviews`; chờ đủ `60/60` để chạy `qc_sample.py summary` và xuất `decision.md`, `diagnosis.json`)*.
-- Đối chiếu `lot_sha256` với tệp cuối: *chờ hoàn tất đủ 60 dòng và chạy `labkit --checkpoint lock` trên máy chung có `data/`*.
+- Seed QC / mã nhóm: `random.seed("NhomTop1IT")` (`NhomTop1IT`).
+- Lệnh draw/summary đã chạy: `python scripts/qc_sample.py draw data --group NhomTop1IT --fixed ket-qua --out ket-qua/qc.csv` và `python scripts/qc_sample.py summary ket-qua/qc.csv --data data --fixed ket-qua` (0 dòng lỗi/bỏ, commit `82ec0a6`, tệp cuối: `lo1_fixed.json`, `lo4_fixed.json`, `lo6_fixed.json`, và bản gốc cho `lo2`, `lo3`, `lo5`).
+- Tổng box QC hợp lệ, không trùng: **60 / 60** box (`P1: 12`, `P2: 12`, `P4: 24`, `P5: 12`; mỗi lô từ 9–11 box ≥ 8; bán kính ngang `≤ 50 m`).
+- Đối chiếu `lot_sha256` với tệp cuối: **ĐẠT 6/6 lô** trên máy chung có `data/` (commit `82ec0a6` vượt `python -m labkit --checkpoint lock`).
 
 | Lô | Số box QC | OK | Lỗi nhe / chinh / nang | Lỗi cả lô còn lại và số đo | Quyết định | Root cause nếu Hold/Rework | final_file / qc_shortfall |
 | --- | ---: | ---: | --- | --- | --- | --- | --- |
-| lo1 | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo2 | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo3 | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo4 | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo5 | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> |
-| lo6 | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> | <điền> |
+| lo1 | 11 | 4 | `0 / 7 / 0` (`E2: 3, E3: 2, E6: 2, 0 E7`) | Hết `L-XY` (`shift_cyclist 0,284 → 0,014 m`), `0/11 E7` trong QC | **Release** | — | `lo1_fixed.json` |
+| lo2 | 9 | 4 | `3 / 1 / 1` (`E3: 3, E7: 1, E6: 1`) | Không có (`L-NONE`, Car `4,39×1,83×1,56 m`, đáy `+0,079 m`) | **Release** | — | `""` *(gốc)* |
+| lo3 | 11 | 3 | `0 / 4 / 4` (`E6: 5, E2: 2, E7: 1, 0 E1`) | Không có (`L-NONE`, bác `L-YAW`: `0/11 E1` trên đủ 6 frame gốc; `5/11 E6` là lỗi chung model) | **Release** | — | `""` *(gốc)* |
+| lo4 | 9 | 4 | `0 / 0 / 5` (`E6: 4, E1: 1, 0 E3`) | Hết `L-SIZE` (`Car 4,18×1,75×1,50 m`, `65,2%` Bảng 4.3, `0/9 E3` trong QC; `4/9 E6` là lỗi chung model) | **Release** | — | `lo4_fixed.json` |
+| lo5 | 10 | 4 | `1 / 4 / 1` (`E6: 3, E1: 1, E2: 1, E3: 1`) | Không có (`L-NONE`, bác cờ nhầm Pedestrian `n=10`) | **Release** | — | `""` *(gốc)* |
+| lo6 | 10 | 3 | `2 / 5 / 0` (`E6: 3, E2: 2, E3: 2`) | Đạt sau sửa `dz -0,40` (Car `+0,52 → +0,12 m`, Cyclist `+0,55 → +0,15 m`, `E2` Car `91 → 37`) | **Release** | — | `lo6_fixed.json` |
+
+**Giải trình chỗ khác gợi ý cơ học của `qc_sample.py summary` (`lo3` & `lo4`):** công cụ gợi ý `Rework` do tỷ lệ `E6 > 30%` (`lo3: 5/11 = 45,5%`, `lo4: 4/9 = 44,4%`), nhưng đối chiếu 6 lô cho thấy `E6` (box ma vật tĩnh ven đường: cây, cột, tủ điện, nhà chờ buýt, hàng rào) lặp đều trên **cả 6 lô của cùng model** (`18/60 = 30%`, đã ghi `model_defect_report.md` & `TK-1`–`TK-4`), trong khi lỗi mục tiêu cả lô đều sạch (`lo3: 0/11 E1`, `lo4: 0/9 E3`) → chốt **`Release`** theo đúng luật `README.md`.
 
 Áp dụng luật README: sửa làm xấu đi thì hoàn tác; bằng chứng chưa đủ thì Hold; còn lỗi cả lô lệch rõ so với các lô khác thì Rework; lô đạt sau sửa có thể Release dù còn lỗi lẻ đã ghi ticket. Sai lệch phổ biến của cùng model cần ghi trong báo cáo lỗi model theo hướng dẫn đề.
 
@@ -157,19 +159,19 @@ Nếu đổi quyết định, ghi [verdict_revised.json](../../ket-qua/verdict_r
 
 [present.pdf](../../ket-qua/present.pdf) gồm đúng 5 slide:
 
-1. Lô hỏng và số liệu — A *(chờ nháp Slide 1)*.
+1. Lô hỏng và số liệu — A *(đã có bảng tổng hợp tự động trong `scripts/build_present_pdf.py`; chờ A soát nội dung Slide 1)*.
 2. Ngân sách đã dùng — C ([C_slide2_budget.md](C_slide2_budget.md)).
 3. Script cảnh báo đúng và nhầm — B ([B_slide3_script.md](B_slide3_script.md)).
-4. Quyết định, nguyên nhân gốc, điều bỏ sót, số liệu giải thích giữ/đổi — D *(chờ nháp Slide 4 & T6–T7)*, nhận ý kiến tất cả thành viên.
+4. Quyết định, nguyên nhân gốc, điều bỏ sót, số liệu giải thích giữ/đổi — D ([D_slide4_decision.md](D_slide4_decision.md)), đã tổng hợp ý kiến đổi quyết định của cả 5 thành viên A–E; chờ điền mục bỏ sót sau T7.
 5. Một bài học về tin kết quả model — E ([E_slide5_lesson.md](E_slide5_lesson.md)); E tổng hợp và xuất PDF bằng [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py) sau T7–T8.
 
-- [ ] TEAM đủ 5 MSSV, mã vai, phần việc; báo cáo cá nhân đúng tên và đủ exit ticket.
-- [ ] Đủ đầu ra T1–T6 theo SUBMISSION, ≥ 3 ticket; không dùng số liệu giả.
-- [ ] Tổng soi ≤ 40; QC khớp tệp cuối, đủ mẫu hoặc ghi thiếu mẫu đúng quy tắc.
-- [ ] Kế hoạch push trước 15:00; checkpoint lock đạt, tag lock-d25 lúc 17:25 theo lịch lab.
-- [ ] Sau phản biện chỉ bổ sung tệp được phép; checkpoint submit đạt, tag submit-d25.
+- [ ] TEAM đủ 5 MSSV (`03168`, `03161`, `03121`, `03137`, `03150`), mã vai, phần việc; 5/5 báo cáo cá nhân đúng tên (`A/P1` cần điền nốt Exit Ticket trước `submit-d25`).
+- [x] Đủ đầu ra T1–T6 theo SUBMISSION (`decision.md`, `diagnosis.json`, `60/60` `qc.csv`, `4` ticket `TK-1..4`); không dùng số liệu giả (T1 ghi rõ thiếu dữ liệu Day 24).
+- [x] Tổng soi `22/40 ≤ 40`; QC `60/60` khớp tệp cuối (`9–11` box/lô ≥ 8, seed `NhomTop1IT`).
+- [ ] Gắn và push tag `lock-d25` sau khi chạy `python -m labkit --checkpoint lock` trên máy chung có `data/`.
+- [ ] Sau phản biện chỉ bổ sung tệp được phép (`FINAL_ADDITIONS`); checkpoint `submit` đạt, tag `submit-d25`.
 - [ ] Mỗi người tự nộp URL fork public trên LMS theo hạn Coach; mặc định ca chiều là 11:59 GMT+7 ngày hôm sau nếu Coach không quy định khác.
-- [ ] Slide chỉ dùng bảng, biểu đồ, sơ đồ; không đưa ảnh camera/CVAT/BEV, dữ liệu VF hoặc mật khẩu lên fork.
+- [x] Slide chỉ dùng bảng, biểu đồ, sơ đồ; không đưa ảnh camera/CVAT/BEV, dữ liệu VF hoặc mật khẩu lên fork.
 
 Liên kết bằng chứng là vị trí dự kiến, có thể chưa tồn tại đến khi nhóm hoàn thành lab. Mẫu báo cáo không thay thế các đầu ra bắt buộc trong ket-qua/.
 

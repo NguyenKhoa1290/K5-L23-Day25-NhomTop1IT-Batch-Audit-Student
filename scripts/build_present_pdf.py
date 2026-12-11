@@ -120,9 +120,9 @@ def build_slide_1(out_dir: Path):
             "Không cần V3",
         ],
         [
-            "lo3", "L-NONE (giữ gốc)", "Không sửa (Job 73 mất 111+ box ở 4 frame đầu)",
-            "Car đáy +0,049 m, size 0,91/0,96/0,96; P3 mở 4 Cyclist frame 16–17 OK",
-            "P3 giữ gốc L-NONE; chờ D QC task mới",
+            "lo3", "L-NONE (giữ gốc)", "Không sửa (giữ prelabel gốc, bỏ Job 73 hỏng)",
+            "Car đáy +0,049 m, size 0,91/0,96/0,96; P3 mở 4/4 Cyclist OK",
+            "D QC 11/11 đủ 6 frame gốc (0/11 E1 → Release)",
         ],
         [
             "lo4", "L-SIZE (Car)",
@@ -154,9 +154,9 @@ def build_slide_1(out_dir: Path):
     ax_note.text(
         0.015, 0.5,
         "Điểm nhấn chính (A/P1):\n"
-        "• 3 lô mắc lỗi cả lô rõ rệt đã được sửa bằng phép biến đổi đồng nhất: lo1 (L-XY), lo4 (L-SIZE Car), lo6 (L-Z).\n"
-        "• 3 lô sạch đã xác nhận giữ nguyên bản gốc: lo2 (L-NONE), lo3 (4/4 Cyclist frame 16–17 OK) và lo5 (bác bỏ cờ nhầm Pedestrian n=10).\n"
-        "• T5 đã tách lỗi lẻ phổ biến của model (TK-1..TK-4: box ma cây/cọc, box ma vùng ego r < 2 m, Cyclist xa thiếu cao, E6 tầm 20–35 m).",
+        "• 3 lô mắc lỗi cả lô rõ rệt đã sửa đồng nhất & sạch lỗi mục tiêu trong QC: lo1 (L-XY, 0/11 E7), lo4 (L-SIZE Car, 0/9 E3), lo6 (L-Z, E2 Car 91→37).\n"
+        "• 3 lô sạch đã xác nhận giữ bản gốc: lo2 (L-NONE), lo3 (4/4 Cyclist V2 OK & 0/11 E1 trong QC 6 frame) và lo5 (bác cờ nhầm Pedestrian n=10).\n"
+        "• T5 tách lỗi lẻ chung của model (TK-1..TK-4: box ma cây/cọc & vật tĩnh E6 18/60=30% trên cả 6 lô, box ma ego r < 2 m, Cyclist xa thiếu cao).",
         fontsize=9.3, color=TEXT, va="center", linespacing=1.45,
     )
     return fig
@@ -267,13 +267,16 @@ def build_slide_4(out_dir: Path, missed_note: str):
     qc_rows = read_csv_rows(out_dir / "qc.csv")
     qc_by_lot = Counter(r.get("lot", "") for r in qc_rows if (r.get("code") or "").strip())
     qc_ok_by_lot = Counter(r.get("lot", "") for r in qc_rows if (r.get("code") or "").strip().upper() == "OK")
+    qc_chinh = Counter(r.get("lot", "") for r in qc_rows if (r.get("level") or "").strip().lower() == "chinh")
+    qc_nang = Counter(r.get("lot", "") for r in qc_rows if (r.get("level") or "").strip().lower() == "nang")
+    qc_e6 = Counter(r.get("lot", "") for r in qc_rows if (r.get("code") or "").strip().upper() == "E6")
 
     fig = new_slide(
         4,
         "Quyết định 6 lô, nguyên nhân gốc, điều bỏ sót & căn cứ giữ/đổi",
-        "Nguồn: ket-qua/diagnosis.json, ket-qua/qc.csv, ket-qua/decision.md, ket-qua/verdict_revised.json (nếu có)",
+        "Nguồn: ket-qua/diagnosis.json, ket-qua/qc.csv (60/60, seed NhomTop1IT), ket-qua/decision.md, D_slide4_decision.md",
     )
-    headers = ["Lô", "Tệp cuối", "QC (OK/tổng)", "Quyết định lock", "Root cause", "Sau T7–T8 (Giữ / Đổi)"]
+    headers = ["Lô", "Tệp cuối", "QC (OK/tổng)", "Chinh / Nặng (E6)", "Quyết định lock", "Root cause", "Sau T7–T8 (Giữ / Đổi)"]
     rows = []
     lots_diag = (diag or {}).get("lots", {})
     lots_rev = (rev or {}).get("lots", {})
@@ -283,6 +286,7 @@ def build_slide_4(out_dir: Path, missed_note: str):
         f_file = d.get("final_file", "") or "(gốc)"
         n_qc = qc_by_lot[lot]
         qc_str = f"{qc_ok_by_lot[lot]}/{n_qc}" if n_qc else "Chờ QC"
+        err_str = f"{qc_chinh[lot]} / {qc_nang[lot]} (E6: {qc_e6[lot]})" if n_qc else "—"
         verdict = d.get("verdict", "Chờ T6")
         rc = d.get("root_cause") or "—"
         if r:
@@ -291,12 +295,14 @@ def build_slide_4(out_dir: Path, missed_note: str):
             after_str = "Giữ nguyên"
         else:
             after_str = "Chờ T6–T8"
-        rows.append([lot, f_file, qc_str, verdict, rc, after_str])
+        rows.append([lot, f_file, qc_str, err_str, verdict, rc, after_str])
 
-    ax_tbl = fig.add_axes([0.03, 0.30, 0.94, 0.51])
-    style_table(ax_tbl, headers, rows, col_widths=[0.07, 0.16, 0.12, 0.15, 0.14, 0.36], font_size=9.0, row_height=1.85)
+    ax_tbl = fig.add_axes([0.03, 0.33, 0.94, 0.48])
+    style_table(ax_tbl, headers, rows, col_widths=[0.06, 0.14, 0.11, 0.16, 0.13, 0.10, 0.30], font_size=8.6, row_height=1.80)
 
-    ax_box = fig.add_axes([0.03, 0.06, 0.94, 0.20])
+    total_qc = sum(qc_by_lot.values())
+    total_e6 = sum(qc_e6.values())
+    ax_box = fig.add_axes([0.03, 0.05, 0.94, 0.24])
     ax_box.set_facecolor("#fff8f1")
     ax_box.set_xticks([])
     ax_box.set_yticks([])
@@ -304,11 +310,11 @@ def build_slide_4(out_dir: Path, missed_note: str):
         sp.set_edgecolor(AMBER)
     ax_box.text(
         0.015, 0.5,
-        f"Điều nhóm bỏ sót (ghi sau T7): {missed_note}\n"
-        "• Quy tắc quyết định: áp dụng cho tệp cuối sau sửa; Hold/Rework bắt buộc có root_cause (nhãn / model / cảm biến / quy trình).\n"
-        "• Thay đổi sau khi mở box tiêu biểu của thành viên: P2 đổi lo1 từ nghi L-Z sang L-XY mọi class; P5 đổi lo5 từ L-Z+L-SIZE sang L-NONE.\n"
-        f"• Tổng mẫu QC hợp lệ hiện ghi nhận trong qc.csv: {sum(qc_by_lot.values())} box (mục tiêu ≥ 60, ≥ 8/lô, seed = NhomTop1IT).",
-        fontsize=9.1, color=TEXT, va="center", linespacing=1.45,
+        f"• Điều nhóm bỏ sót (T7): {missed_note}\n"
+        f"• Căn cứ Release lo3 & lo4 (dù qc_sample gợi ý Rework vì E6 > 30%): E6 ({total_e6}/{total_qc} = {total_e6/max(total_qc,1)*100:.0f}%) lặp đều cả 6 lô của cùng model (T5 TK-1..4), trong khi lỗi mục tiêu sạch (lo3: 0/11 E1; lo4: 0/9 E3; lo1: 0/11 E7) → Release theo luật README.\n"
+        "• Đổi quyết định sau khi mở box (A–E): A hủy bản CVAT lo6 → dz -0,40; B đổi lo1 sang L-XY mọi class; C giữ lo3 gốc & lo1_fixed;\n"
+        "  D chốt lo4 ×1,18 giữ đáy & tách lỗi chung model E6 ở T6; E đổi lo5 từ L-Z+L-SIZE sang L-NONE (2 Ped ma E6 + 2 Car OK).",
+        fontsize=8.6, color=TEXT, va="center", linespacing=1.42,
     )
     return fig
 

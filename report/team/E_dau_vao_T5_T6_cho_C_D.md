@@ -1,7 +1,7 @@
 # E/P5 tổng hợp đầu vào cho A, C, D (trước mốc khóa `lock-d25`)
 
 - Người lập: **Bùi Văn Thắng** (`03150` / `2A202603150`, `P5` — tiến độ, báo cáo chung, slide và bài nộp).
-- Ngày cập nhật: 11/12/2026 (GMT+7), đối chiếu tới commit `057ad9c` (**`checkpoint audit` ĐẠT; 5/5 MSSV & báo cáo đã chuẩn hóa 5 số cuối `031xx`; T4 xong 6/6 lô với `22/40` lượt soi; QC T6 đạt `36/60` với `P1, P4, P5` xong đủ 12/12**).
+- Ngày cập nhật: 12/12/2026 (GMT+7), đối chiếu tới commit `82ec0a6` (**T1–T6 ĐÃ ĐỦ 100% HỒ SƠ `lock-d25`: `checkpoint audit` ĐẠT, 5/5 MSSV chuẩn hóa `031xx`, T4 `22/40` lượt, QC `60/60`, `decision.md`, `diagnosis.json`, Slide 2–5 đã có, sẵn sàng gắn tag `lock-d25` trên máy chung**).
 - Mục đích: gom toàn bộ số liệu thật đã có trong repo thành đầu vào sẵn để **A/P1**, **C/P3**, **D/P4** hoàn thiện nhanh các tệp bắt buộc mà `python -m labkit --checkpoint lock` đang báo thiếu (không thay thế phần ghi nhận/mở box trực quan của từng người).
 
 ---
@@ -17,8 +17,8 @@ Kết quả chạy `python -m labkit --checkpoint lock`:
 | `ket-qua/prelabel_report.md` (T1) | **A/P1** (B chạy cost) | **⚠️ ĐÃ ĐẨY (`057ad9c`, đạt gate tệp):** hiện ghi nhận thiếu frame/CSV Day 24 nên chưa có phép đo `cost` hợp lệ (nếu A/B tìm được nguồn Day 24 thì bổ sung trước `lock-d25`). |
 | `ket-qua/model_defect_report.md` + 4 `tickets/TK-*.md` (T5) | **C/P3** | **✅ ĐÃ XONG (`b892344`, cập nhật `9af27fb`)**: đủ `model_defect_report.md`, `TK-1..4.md`, `C_slide2_budget.md` và `03121_TrinhXuanToan.md`. |
 | Hoàn tất T4 đủ 6 lô (`22/40` lượt) | **Cả nhóm** | **✅ ĐÃ XONG 6/6 LÔ** (`lo1: 5`, `lo2: 2`, `lo3: 4`, `lo4: 5`, `lo5: 4`, `lo6: 2`). |
-| `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json` (T6) | **D/P4** (B & C chấm 24 box còn lại) | **Đang chặn `lock-d25`:** `qc.csv` đã xong **`36 / 60`** (`P1: 12`, `P4: 12`, `P5: 12`). **Cần B (`P2`, 12 box) và C (`P3`, 12 box)** chấm nốt 24 dòng (`lo1: 11`, `lo2: 2`, `lo3: 11`) → D chạy `qc_sample.py summary` và đẩy `decision.md` + `diagnosis.json`. |
-| `ket-qua/present.pdf` (5 slide, xuất sau T7–T8) | **E/P5** | Đã có 3/5 slide (**Slide 2 C**, **Slide 3 B**, **Slide 5 E**) và script [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py); chờ A (Slide 1) và D (Slide 4 sau T6–T7). |
+| `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json` (T6) | **D/P4** (+ A, B, E) | **✅ ĐÃ XONG (`8d1b38a` + `82ec0a6`):** đủ **`60 / 60`** box hợp lệ (`P1: 12`, `P2: 12`, `P4: 24`, `P5: 12`), `decision.md`, `diagnosis.json` (`Release` cả 6 lô kèm giải trình `E6 18/60=30%` lỗi chung model), đạt `labkit --checkpoint lock` trên máy chung. |
+| `ket-qua/present.pdf` (5 slide, xuất sau T7–T8) | **E/P5** | Đã có **4/5 nháp slide** (Slide 2 C, Slide 3 B, Slide 4 D, Slide 5 E) và nâng cấp [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py) đọc trực tiếp `diagnosis.json` & `qc.csv` (đủ 5 slide); chờ A rà Slide 1 và điền mục bỏ sót sau T7 để xuất `ket-qua/present.pdf` trước `submit-d25`. |
 
 ---
 
