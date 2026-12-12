@@ -1,14 +1,14 @@
-# Báo cáo cá nhân · Lê Đức Lượng (`2A202603137`) · Thành viên D / P4 · Day 25
+# Báo cáo cá nhân · Lê Đức Lượng (`03137` / `2A202603137`) · Thành viên D / P4 · Day 25
 
-> Đã cập nhật số liệu thực tế theo tiến độ nhóm tới trước T6–T8; các phần chưa thực hiện (T1 đối chiếu sau khi A nộp, Vòng 3 `lo3` sau khi C chốt V2, T6 QC/quyết định và T7–T8) ghi rõ "chưa kiểm / chờ bước trước". Khớp [TEAM.md](../../TEAM.md).
+> Đã hoàn thiện toàn bộ số liệu thực tế từ T1–T8 khớp [TEAM.md](../../TEAM.md) (5 số cuối MSSV `03137` theo chuẩn `labkit`) và bản đã khóa tại `lock-d25` (`a5f1e2c`). Các phần thiếu dữ liệu nguồn (T1 Day 24 v1) hoặc Coach giữ private (đáp án T7) được ghi rõ trung thực.
 
 ## 1. Thông tin và nhiệm vụ
 
-- Họ và tên / MSSV: **Lê Đức Lượng** / `2A202603137`
+- Họ và tên / MSSV: **Lê Đức Lượng** / `03137` (`2A202603137`)
 - Nhóm / lớp / level: `NhomTop1IT` / `K5-L23`
 - Mã vai trong log và QC: `P4`
 - Trách nhiệm chính: QC và quyết định cho 6 lô.
-- Thời gian thực hiện: 11/12/2026 (GMT+7).
+- Thời gian thực hiện: 11–12/12/2026 (GMT+7).
 
 Rút mẫu QC từ tệp cuối bằng seed mã nhóm (`NhomTop1IT`), chia mẫu cho cả nhóm; kiểm số box, reviewer và SHA (`lot_sha256`); tổng hợp `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json` đủ 6 lô; chuẩn bị nội dung Slide 4.
 
@@ -16,13 +16,13 @@ Rút mẫu QC từ tệp cuối bằng seed mã nhóm (`NhomTop1IT`), chia mẫu
 
 | Công việc | Tôi trực tiếp thực hiện | Kết quả / số liệu | Tệp, dòng log hoặc commit bằng chứng | Trạng thái |
 | --- | --- | --- | --- | --- |
-| Nhiệm vụ chuyên trách | Rút mẫu `ket-qua/qc.csv` (60 box, `seed("NhomTop1IT")`), chia đều cho nhóm; trực tiếp chấm 24/60 box (12 box `P4` + hỗ trợ nốt 12 box của `P3`); tổng hợp `qc_sample.py summary`, hoàn thiện `ket-qua/decision.md`, `ket-qua/diagnosis.json` và nháp Slide 4 (`D_slide4_decision.md`) | Đủ `60/60` box QC hợp lệ (`P1: 12`, `P2: 12`, `P4: 24`, `P5: 12`; mỗi lô 9–11 box ≥ 8); chốt `Release` cho cả 6 lô (3 lô đã sửa `lo1/lo4/lo6` + 3 lô gốc `lo2/lo3/lo5`) với giải trình tách lỗi chung model `E6` | `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json`, `report/team/D_slide4_decision.md` | Hoàn thành (chờ E khóa `lock-d25`) |
+| Nhiệm vụ chuyên trách | Rút mẫu `ket-qua/qc.csv` (60 box, `seed("NhomTop1IT")`), chia đều cho nhóm; trực tiếp chấm 24/60 box (12 box `P4` + hỗ trợ nốt 12 box của `P3`); tổng hợp `qc_sample.py summary`, hoàn thiện `ket-qua/decision.md`, `ket-qua/diagnosis.json` và nháp Slide 4 (`D_slide4_decision.md`) | Đủ `60/60` box QC hợp lệ (`P1: 12`, `P2: 12`, `P4: 24`, `P5: 12`; mỗi lô 9–11 box ≥ 8); chốt `Release` cho cả 6 lô (3 lô đã sửa `lo1/lo4/lo6` + 3 lô gốc `lo2/lo3/lo5`) với giải trình tách lỗi chung model `E6` | `ket-qua/qc.csv`, `ket-qua/decision.md`, `ket-qua/diagnosis.json`, `report/team/D_slide4_decision.md` (`82ec0a6`) | Hoàn thành (đã khóa `lock-d25` tại `a5f1e2c`) |
 | T1 · Frame Day 24 | Đã đối chiếu `ket-qua/prelabel_report.md` do A/P1 tổng hợp (`057ad9c`): ghi nhận chưa đủ dữ liệu xác định frame T1 và bản v1 chuẩn từ Day 24 | Chưa có số liệu thực nghiệm (không ghi số giả) | `ket-qua/prelabel_report.md` | Đã đối chiếu tình trạng thiếu nguồn |
 | T4 · Vòng 1: lo5 | Đọc `batch_report.json`, `flags.csv`, `B_bang_class_khoang_cach.md` (0 lượt soi), lập báo cáo bàn giao E | Car (n=123) & Cyclist (n=49) sạch (0% E3, đáy +0,14/+0,03 m); 2 cờ `L-Z` (+0,494 m) & `L-SIZE` (dài 0,98 m, 20% trong bảng) chỉ ở Pedestrian n=10 (20–50 m đáy -0,01/+0,04 m) → nghi cờ yếu/nhầm, đề xuất E soi Ped + camera Car (E mở 4 box Job 75 xác nhận 2 Ped là box ma E6, 2 Car OK → `L-NONE`) | `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `report/team/D_job75_round1.md` (`2e591c5`) | Hoàn thành |
 | T4 · Vòng 2: lo4 | Mở 3 box `Car` ở 3 frame trong Job 74 (`s02f06/p12` `pp_id 726`, `s03f52/p15` `pp_id 31`, `s04f07/p20` `pp_id 238`), xác nhận `L-SIZE` trên `Car`; phối hợp P2 đối chiếu `lo4_fixed.json` (`--class Car --scale-l/w/h 1.18 --keep-base`) | Cả 3 box nhỏ hơn thân xe cả 3 chiều (`3,35×1,62×1,17→3,96×1,91×1,38`; `3,55×1,55×1,28→4,19×1,82×1,51`; `3,86×1,56×1,37→4,55×1,84×1,62` m), hướng camera 3/3 đúng; toàn lô Car n=135 từ `0%` → `65%` Bảng 4.3, `E3` `48→1`, hết cờ `L-SIZE` | `ket-qua/audit_log.csv` (3 lượt `P4`, `2e591c5`), `ket-qua/fix_log.csv`, `ket-qua/lo4_fixed.json`, `ket-qua/batch_report_sau_sua.json` | Hoàn thành (P5 đã xác minh V3 → giữ) |
 | T4 · Vòng 3: lo3 | Xác minh `lo3` giữ bản gốc (`L-NONE`, không sửa sau khi C kiểm 4/4 Cyclist Job 73 đúng hướng) và kiểm trực quan toàn diện 11 box mẫu QC của `lo3` trên bản gốc `data/lo3/prelabel.json` (chiếu camera + LiDAR cục bộ bù 4 frame bị thiếu trên Job 73) | `0/11` lỗi ngược hướng `E1` (cả 2 Cyclist thật `s03f45/p5`, `s05f24/p29` và 4 Car thật đều đúng hướng camera); `5/11 E6` là box ma vỉa hè/bụi cây/hàng rào/cột (lỗi chung model) → xác nhận giữ gốc `L-NONE` | `ket-qua/qc.csv` (11 dòng `lo3` của `P4`), `ket-qua/decision.md` | Hoàn thành |
 | T6 · QC phần được giao | Rút mẫu `ket-qua/qc.csv` (60 box, `seed("NhomTop1IT")`), chia nhóm; trực tiếp chấm **24 box** (`lo4_fixed.json`: 9 box; `lo2` gốc: 4 box; `lo3` gốc: 11 box — gồm phần hỗ trợ C) bằng LiDAR + CVAT/camera; tổng hợp `qc_sample.py summary` đủ 60/60 và chốt `decision.md`, `diagnosis.json` | `lo4` (9): `4 OK`, `4 E6 nang`, `1 E1 nang`, `0 E3`; `lo2` (4 box `P4`): `2 OK`, `1 E6 nang`, `1 E3 nhe`; `lo3` (11): `3 OK`, `5 E6`, `2 E2 chinh`, `1 E7 chinh`, `0 E1`. Tổng 6 lô: `60/60` hợp lệ → `6/6 Release` | `ket-qua/qc.csv` (24 dòng `P4`), `ket-qua/decision.md`, `ket-qua/diagnosis.json` | Hoàn thành |
-| T7–T8 · Phản biện | Chưa kiểm (chuẩn bị nội dung Slide 4 cho `scripts/build_present_pdf.py` sau T6–T7) | Chưa kiểm | Chờ `ket-qua/present.pdf` | Chờ T7–T8 |
+| T7–T8 · Phản biện | Chuẩn bị nội dung Slide 4 (`D_slide4_decision.md`), rà soát `ket-qua/present.pdf` (5 slide do E xuất tại `055b715`); tự đối chiếu chéo số liệu đã khóa do Coach giữ đáp án T7 ở chế độ private | Giữ nguyên phán quyết `6/6 Release` (không tạo `verdict_revised.json`), dẫn chứng `60/60` box `qc.csv`, `22/40` `audit_log.csv`, `batch_report_sau_sua.json` | `report/team/D_slide4_decision.md`, `ket-qua/present.pdf`, `report/team/group_report.md` | Hoàn thành |
 
 ## 3. Phiếu ghi nhận trước T7
 
@@ -51,12 +51,15 @@ Rút mẫu QC từ tệp cuối bằng seed mã nhóm (`NhomTop1IT`), chia mẫu
 
 ## 5. Tự đối chiếu sau T7 và phản biện
 
-- Thông tin Coach công bố liên quan phần tôi làm: *Chưa kiểm (cập nhật sau T7).*
-- Một điều tôi bỏ sót, đổi ý hoặc còn phân vân: *Chưa kiểm (cập nhật sau T7).*
-- Vì sao bằng chứng ban đầu chưa đủ / vì sao giữ kết luận: *Chưa kiểm (cập nhật sau T7–T8).*
-- Phần đã kiểm và phần chưa kiểm: Đã kiểm định lượng V1 `lo5`, trực quan V2 `lo4` (3 box `Car` Job 74), xác minh `lo3` giữ gốc, chấm 24/60 box QC (`lo4`, `lo2`, `lo3`) và hoàn thiện `decision.md`, `diagnosis.json`, `D_slide4_decision.md`; chưa kiểm phần đối chiếu đáp án sau T7–T8 và số liệu thực nghiệm T1 (do thiếu dữ liệu frame Day 24 v1).
-- Đóng góp cho phản biện và bài học áp dụng lần sau: *Cập nhật sau T8.*
-- Nếu dùng AI khi được Coach cho phép: Dùng AI tổng hợp số liệu từ `batch_report.json`/`flags.csv`, đối chiếu công thức hệ số phóng `lo4` và tự kiểm lại bằng số đo thực tế trong `lo4_fixed.json`, `audit_report.py` và xác minh độc lập của P5; không đưa dữ liệu VF hay ảnh camera lên fork public.
+- Thông tin Coach công bố liên quan phần tôi làm: **Coach giữ bộ đáp án ground truth T7 ở chế độ private** phục vụ chấm điểm nên không công bố. Tôi tự rà soát, đối chiếu chéo toàn bộ phần việc đã khóa tại mốc `lock-d25` (`a5f1e2c`) dựa trên `ket-qua/batch_report_sau_sua.json`, `ket-qua/audit_log.csv` (`22/40`), `ket-qua/fix_log.csv` và `60/60` mẫu `ket-qua/qc.csv`.
+- Một điều tôi bỏ sót, đổi ý hoặc còn phân vân:
+  - **Đổi phương án chọn tham số sửa ở `lo4`:** ban đầu nếu tính theo chuẩn VF cố định (`4,42 × 1,80 × 1,55 m`) thì hệ số phóng là `1,21–1,25×`, nhưng sau khi mở 3 box `Car` Job 74 và đối chiếu mặt bằng lô sạch cùng model (`lo2/lo3/lo5`: `4,18 × 1,77 × 1,52 m`) cùng độ cao đáy `+0,09 m`, nhóm chốt `×1,18 --keep-base` để `lo4` khớp lô sạch (`65,2%` trong Bảng 4.3, `0/9 E3` trên QC) thay vì làm box to quá mức hoặc tụt đáy xuống đất.
+  - **Bỏ sót nếu chỉ dựa vào thống kê LiDAR trước khi soi camera QC:** quy tắc tự động không bắt được tỷ lệ box ma `E6` cao trên vật tĩnh ven đường (`lo3`: `5/11`, `lo4`: `4/9`, toàn 6 lô `18/60 = 30%`) và `1` lỗi ngược đầu `E1` lẻ ở `lo4 s03f52/p21` (`pp_id 1`) — chỉ phát hiện khi chiếu camera và xem trực quan 3D trong QC.
+  - **Điểm còn phân vân:** `qc_sample.py summary` gợi ý cơ học `Rework` cho `lo3` (`E6 5/11`) và `lo4` (`E6 4/9`) do vượt `30%`, tuy nhiên đối chiếu cả 6 lô thấy `E6` lặp đều trên toàn model (`18/60`) chứ không riêng 1 lô nên vẫn giữ `Release`. Ngoài ra nhóm còn thiếu số liệu thực nghiệm T1 (chưa có frame/CSV Day 24 v1) và `audit_plan.md` bổ sung hồi cứu sau 15:00.
+- Vì sao bằng chứng ban đầu chưa đủ / vì sao giữ kết luận: **Giữ nguyên phán quyết `6/6 Release`** đã khóa tại `lock-d25` (không tạo `ket-qua/verdict_revised.json`) vì mọi kết luận đều có 2 lớp bằng chứng độc lập: (1) 3 lô sửa đều sạch lỗi mục tiêu cả trên `batch_report_sau_sua.json` lẫn QC (`lo1`: `shift_cyclist 0,284 → 0,014 m`, QC `0/11 E7`; `lo4`: Bảng 4.3 `0% → 65,2%`, `E3 48 → 1`, QC `0/9 E3`; `lo6`: Car `+0,52 → +0,12 m`, QC `2/10 E2` lẻ); (2) 3 lô giữ gốc (`lo2`, `lo3`, `lo5`) không có lỗi cả lô (`lo3` có `0/11 E1` trên QC + `4/4` Cyclist V2 đúng hướng; `lo5` cờ Ped `n=10` đã chứng minh là 2 box ma cây/cọc `E6`); (3) lỗi `E6` rải đều trên cả 6 lô (`18/60 = 30%`) là lỗi chung của model PointPillars đã ghi trong `model_defect_report.md` và `TK-1`–`TK-4`, theo luật README không làm lô hỏng.
+- Phần đã kiểm và phần chưa kiểm: Đã kiểm định lượng V1 `lo5` (`D_job75_round1.md`), trực quan V2 `lo4` (3 box `Car` Job 74), xác minh `lo3` giữ gốc, chấm trực quan + LiDAR **24/60 box QC** (`lo4`: 9, `lo2`: 4, `lo3`: 11), tổng hợp `60/60` `ket-qua/qc.csv`, hoàn thiện `decision.md`, `diagnosis.json`, `D_slide4_decision.md` và rà soát `ket-qua/present.pdf`. Chưa kiểm được phép đo `cost` T1 (thiếu dữ liệu Day 24 v1 theo `ket-qua/prelabel_report.md`) và không có bộ đáp án ground truth T7 (Coach giữ private) để đối chiếu trực tiếp.
+- Đóng góp cho phản biện và bài học áp dụng lần sau: Chủ trì T6 (`qc.csv` 60/60, `decision.md`, `diagnosis.json`), biên soạn nội dung Slide 4 (`D_slide4_decision.md` ghép vào `ket-qua/present.pdf`) và chuẩn bị lập luận bằng số bảo vệ quyết định `Release` cho `lo3`/`lo4` trước gợi ý cơ học `Rework` của `qc_sample.py`. Bài học áp dụng lần sau: không bao giờ ra quyết định máy móc theo một ngưỡng tự động đơn lẻ; luôn đối chứng chéo trên toàn bộ các lô của cùng model kèm ảnh camera để phân biệt lỗi cả lô (`L-*`) với lỗi chung của model (`E6`), và chạy `labkit` soát cấu trúc sớm trước mốc khóa.
+- Nếu dùng AI khi được Coach cho phép: Dùng AI hỗ trợ tổng hợp số liệu từ `batch_report.json`/`flags.csv`/`qc.csv`, đối chiếu công thức hệ số phóng `lo4`, dựng ảnh chiếu camera/LiDAR cục bộ trong `local/` cho 12 box QC bổ sung (`lo2/lo3`) và tự kiểm lại bằng `audit_report.py`, `qc_sample.py summary`, `labkit --checkpoint lock` cùng xác minh độc lập của P5; tuyệt đối không đưa dữ liệu VF, ảnh camera/CVAT hay mật khẩu lên fork public hoặc `present.pdf`.
 
 ## 6. Exit ticket — tự trả lời đủ 3 câu
 
@@ -82,8 +85,8 @@ Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quy�
 
 Nguồn: [Phiếu cá nhân](../../ngay-25/phieu-ca-nhan.md), [Lab](../../ngay-25/lab-25.md), [Quy định](../../RULES.md), [Nộp bài](../../SUBMISSION.md).
 
-- [x] Điền thông tin; đổi tên tệp đúng MSSV trong TEAM (`2A202603137_LeDucLuong.md`).
+- [x] Điền thông tin; đổi tên tệp đúng MSSV trong TEAM (`03137_LeDucLuong.md`).
 - [x] Có số đo và nguồn cho kết luận; không ghi kết quả dự kiến thành kết quả đã làm.
-- [ ] Có T1, đủ 3 vòng, tự đối chiếu sau T7 và 3 câu exit ticket *(đã xong V1 `lo5`, V2 `lo4` và 3 câu Exit Ticket; bổ sung T1, V3 `lo3`, T6 và đối chiếu sau T7)*.
-- [x] Log và QC dùng `P4`; số lượt cá nhân khớp nhật ký (`3` lượt `P4` trong `audit_log.csv`).
+- [x] Có T1 (ghi nhận thiếu nguồn theo `prelabel_report.md`), đủ 3 vòng T4, QC T6, tự đối chiếu sau T7 (ghi rõ Coach giữ đáp án private) và đủ 3 câu exit ticket.
+- [x] Log và QC dùng `P4`; số lượt cá nhân khớp nhật ký (`3` lượt `P4` trong `audit_log.csv`, `24` dòng `P4` trong `qc.csv`).
 - [x] Không chèn ảnh/dữ liệu VF hoặc mật khẩu vào báo cáo.
