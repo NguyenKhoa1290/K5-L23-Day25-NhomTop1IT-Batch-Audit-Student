@@ -169,18 +169,19 @@ Do nhóm **giữ nguyên toàn bộ quyết định `Release` ở `lock-d25`**, 
 
 [present.pdf](../../ket-qua/present.pdf) gồm đúng 5 slide:
 
-1. Lô hỏng và số liệu — A *(đã có bảng tổng hợp tự động trong `scripts/build_present_pdf.py`; chờ A soát nội dung Slide 1)*.
+1. Lô hỏng và số liệu — A *(đã có bảng tổng hợp tự động trong `scripts/build_present_pdf.py`; A đã soát bảng số liệu Slide 1 với fix_log và báo cáo xác minh)*.
 2. Ngân sách đã dùng — C ([C_slide2_budget.md](C_slide2_budget.md)).
 3. Script cảnh báo đúng và nhầm — B ([B_slide3_script.md](B_slide3_script.md)).
 4. Quyết định, nguyên nhân gốc, điều bỏ sót, số liệu giải thích giữ/đổi — D ([D_slide4_decision.md](D_slide4_decision.md)), đã tổng hợp ý kiến đổi quyết định của cả 5 thành viên A–E; chờ điền mục bỏ sót sau T7.
 5. Một bài học về tin kết quả model — E ([E_slide5_lesson.md](E_slide5_lesson.md)); E tổng hợp và xuất PDF bằng [`scripts/build_present_pdf.py`](../../scripts/build_present_pdf.py) sau T7–T8.
 
-- [ ] TEAM đủ 5 MSSV (`03168`, `03161`, `03121`, `03137`, `03150`), mã vai, phần việc; 5/5 báo cáo cá nhân đúng tên (`A/P1` cần điền nốt Exit Ticket trước `submit-d25`).
+- [x] TEAM đủ 5 MSSV (`03168`, `03161`, `03121`, `03137`, `03150`), mã vai, phần việc; 5/5 báo cáo cá nhân đúng tên (A/P1 đã hoàn thiện Exit Ticket và tự đối chiếu, giữ rõ giới hạn T1/T2).
 - [x] Đủ đầu ra T1–T6 theo SUBMISSION (`decision.md`, `diagnosis.json`, `60/60` `qc.csv`, `4` ticket `TK-1..4`); không dùng số liệu giả (T1 ghi rõ thiếu dữ liệu Day 24).
 - [x] Tổng soi `22/40 ≤ 40`; QC `60/60` khớp tệp cuối (`9–11` box/lô ≥ 8, seed `NhomTop1IT`).
 - [x] Gắn và push tag `lock-d25` tại commit `a5f1e2c` sau khi chạy đạt `python -m labkit --checkpoint lock` với đủ `data/`.
 - [x] Đã xuất `ket-qua/present.pdf` (5 slide vector, không ảnh VF) và hoàn thiện Mục 9 `group_report.md`; sau `lock-d25` chỉ sửa tệp thuộc `FINAL_ADDITIONS`.
-- [ ] Các thành viên bổ sung nốt Mục 5 / Exit Ticket (nhất là `A/P1` trong `03168_NguyenDangKhoa.md`), chạy `python -m labkit --checkpoint submit`, gắn tag `submit-d25` và từng người tự nộp URL fork public trên LMS.
+- [x] A/P1 đã hoàn thiện Mục 4–7 và 3 Exit Ticket trong `03168_NguyenDangKhoa.md`, cập nhật trạng thái lo6 và không áp bước xác minh sau sửa cho lo5 giữ gốc.
+- [ ] Hoàn tất kiểm tra commit nộp, gắn/push `submit-d25`; từng thành viên tự nộp URL fork public trên LMS (chưa có bằng chứng nộp LMS trong repo).
 - [x] Slide chỉ dùng bảng, biểu đồ, sơ đồ; không đưa ảnh camera/CVAT/BEV, dữ liệu VF hoặc mật khẩu lên fork.
 
 Liên kết bằng chứng là vị trí dự kiến, có thể chưa tồn tại đến khi nhóm hoàn thành lab. Mẫu báo cáo không thay thế các đầu ra bắt buộc trong ket-qua/.
